@@ -1,11 +1,11 @@
 [package]
 name = "ss58-registry"
 authors = ["Parity Technologies <admin@parity.io>"]
-version = "1.51.0"
+version = "1.51.1"
 edition = "2021"
-description = "Registry of known SS58 address types"
+description = "CC58 registry for CitizenChain networks; SS58-compatible wire format"
 license = "Apache-2.0"
-repository = "https://github.com/paritytech/ss58-registry/"
+repository = "https://github.com/crcfrcn/cc58"
 
 [features]
 default = ["std"]

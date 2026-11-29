@@ -42,10 +42,10 @@ impl Token {
 	/// # use ss58_registry::{Token, TokenRegistry};
 	/// # #[cfg(feature = "std")]
 	/// # fn x() {
-	/// let token: Token = TokenRegistry::Dot.into();
-	/// let my_amount = token.amount(100_000_000);
-	/// assert_eq!(format!("{}", my_amount), "0.010 DOT");
-	/// assert_eq!(format!("{:?}", my_amount), "0.010 DOT (100,000,000)");
+	/// let token: Token = TokenRegistry::Gmb.into();
+	/// let my_amount = token.amount(100);
+	/// assert_eq!(format!("{}", my_amount), "1.000 GMB");
+	/// assert_eq!(format!("{:?}", my_amount), "1.000 GMB (100)");
 	/// # }
 	/// # #[cfg(not(feature = "std"))]
 	/// # fn x() {}
@@ -88,7 +88,11 @@ impl std::fmt::Display for TokenAmount {
 			f,
 			"{}.{:0>3} {}",
 			(self.amount / multiplier).to_formatted_string(&Locale::en),
-			self.amount % multiplier / (multiplier / 1000),
+			if multiplier >= 1000 {
+				self.amount % multiplier / (multiplier / 1000)
+			} else {
+				(self.amount % multiplier) * (1000 / multiplier)
+			},
 			self.token.name
 		)
 	}
@@ -102,7 +106,11 @@ impl std::fmt::Debug for TokenAmount {
 			f,
 			"{}.{:0>3} {} ({})",
 			self.amount / multiplier,
-			self.amount % multiplier / (multiplier / 1000),
+			if multiplier >= 1000 {
+				self.amount % multiplier / (multiplier / 1000)
+			} else {
+				(self.amount % multiplier) * (1000 / multiplier)
+			},
 			self.token.name,
 			self.amount.to_formatted_string(&Locale::en),
 		)

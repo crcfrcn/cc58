@@ -25,9 +25,13 @@ use std::{
 use unicode_xid::UnicodeXID;
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct Registry {
 	#[serde(rename = "registry")]
 	accounts: Vec<AccountType>,
+	reserved_prefixes: Vec<u16>,
+	allocation_start: u16,
+	retired_prefixes: Vec<u16>,
 }
 
 fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
@@ -35,7 +39,7 @@ fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
 		if ch.is_xid_start() {
 			for ch in id.chars().skip(1) {
 				if !ch.is_xid_continue() {
-					return Err(format!("Invalid char `{}` in `{}`", ch, id))
+					return Err(format!("Invalid char `{}` in `{}`", ch, id));
 				}
 			}
 			Ok(())
@@ -49,10 +53,34 @@ fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
 
 impl Registry {
 	pub fn validate(self) -> Result<(Vec<AccountType>, Vec<TokenType>), String> {
+		if self.allocation_start != 1 || self.reserved_prefixes != [0, 46, 47] {
+			return Err("allocation starts at 1; wire-format reservations are 0, 46 and 47".into());
+		}
+		if !self.accounts.iter().any(|a| a.prefix == 2027 && a.network == "citizenchain-cn") {
+			return Err("CitizenChain CN must remain registered at 2027".into());
+		}
 		let mut tokens = BTreeMap::<String, TokenType>::new();
 		let mut used_prefixes = HashMap::<u16, AccountType>::new();
 		let mut used_networks = HashMap::<String, AccountType>::new();
 		for account_type in &self.accounts {
+			if account_type.prefix > 16383
+				|| self.reserved_prefixes.contains(&account_type.prefix)
+				|| self.retired_prefixes.contains(&account_type.prefix)
+			{
+				return Err(format!(
+					"prefix {} is outside the allocatable CC58 range",
+					account_type.prefix
+				));
+			}
+			if (account_type.prefix == 2027) != (account_type.network == "citizenchain-cn") {
+				return Err("CitizenChain CN and prefix 2027 are permanently paired".into());
+			}
+			if account_type.standard_account.is_none() {
+				return Err(
+					"protocol reservations belong in reservedPrefixes, not the network registry"
+						.into(),
+				);
+			}
 			if let Some(clash) = used_prefixes.insert(account_type.prefix, (*account_type).clone())
 			{
 				return Err(format!(
@@ -69,17 +97,17 @@ impl Registry {
                 ));
 			}
 			if account_type.network.is_empty() {
-				return Err("network is mandatory.".into())
+				return Err("network is mandatory.".into());
 			}
 
 			if let Err(err) = is_valid_rust_identifier(&account_type.name()) {
-				return Err(format!("network not valid: {} for {:#?}", err, account_type))
+				return Err(format!("network not valid: {} for {:#?}", err, account_type));
 			}
 			if account_type.decimals.len() != account_type.symbols.len() {
 				return Err(format!(
 					"decimals must be specified for each symbol: {:?}",
 					account_type
-				))
+				));
 			}
 			for (name, decimals) in account_type.symbols.iter().zip(&account_type.decimals) {
 				use Entry::*;
@@ -92,7 +120,7 @@ impl Registry {
 								name,
 								e.get().networks.join(", "),
 								network,
-							))
+							));
 						}
 						e.get_mut().networks.push(network);
 					},
@@ -144,10 +172,6 @@ impl AccountType {
 	fn tokens(&self) -> impl Iterator<Item = Ident> + '_ {
 		self.symbols.iter().map(|s| token_symbol_to_variant(s))
 	}
-
-	fn is_reserved(&self) -> bool {
-		self.standard_account.is_none()
-	}
 }
 
 fn token_symbol_to_variant(symbol: &str) -> Ident {
@@ -168,7 +192,7 @@ impl TokenType {
 }
 
 fn consecutive_runs(data: &[u16]) -> (Vec<u16>, Vec<u16>) {
-	let mut slice_start = 0_u16;
+	let mut slice_start = data.first().copied().unwrap_or(0);
 	let (mut starts, mut ends) = (Vec::new(), Vec::new());
 	for i in 1..data.len() {
 		if data[i - 1] + 1 != data[i] {
@@ -188,6 +212,7 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 	let registry: Registry =
 		serde_json::from_str(json).map_err(|e| format!("json parsing error: {}", e))?;
 
+	let retired_prefixes = registry.retired_prefixes.clone();
 	let (mut accounts, tokens) = registry.validate()?;
 
 	// Sort by name so that we can later binary search by network
@@ -220,7 +245,8 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 		})
 		.collect();
 
-	let reserved_prefixes = accounts.iter().filter(|r| r.is_reserved()).map(|r| r.prefix);
+	// Format reservations do not register other networks.
+	let reserved_prefixes = [0u16, 46, 47];
 
 	let mut ordered_prefixes = accounts.iter().map(|i| i.prefix).collect::<Vec<_>>();
 	ordered_prefixes.sort_unstable();
@@ -232,6 +258,8 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 	let token_decimals = tokens.iter().map(|t| t.decimals);
 
 	Ok(quote! {
+		/// Permanently retired CC58 prefixes; never assigned to another network.
+		pub const RETIRED_PREFIXES: &[u16] = &[#(#retired_prefixes),*];
 		/// A known address (sub)format/network ID for SS58.
 		#[non_exhaustive]
 		#[repr(u16)]
@@ -268,7 +296,7 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 		impl Ss58AddressFormat {
 			/// Network/AddressType is reserved for future use.
 			pub fn is_reserved(&self) -> bool {
-				self.prefix() > 16384 || matches!(self.prefix(), #(#reserved_prefixes)|*)
+				self.prefix() > 16383 || matches!(self.prefix(), #(#reserved_prefixes)|*)
 			}
 
 			/// A custom format is one that is not already known.
@@ -299,11 +327,11 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 
 fn main() {
 	println!("cargo:rerun-if-changed=build.rs");
-	println!("cargo:rerun-if-changed=ss58-registry.json");
+	println!("cargo:rerun-if-changed=cc58-registry.json");
 
 	let out_dir = env::var_os("OUT_DIR").expect("OUT_DIR should exist");
 
-	let code = match create_ss58_registry(include_str!("ss58-registry.json")) {
+	let code = match create_ss58_registry(include_str!("cc58-registry.json")) {
 		Ok(result) => result.to_string(),
 		Err(msg) => {
 			eprintln!("failed to generate code from json: {}", &msg);

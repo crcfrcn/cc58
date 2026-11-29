@@ -57,7 +57,7 @@ function adjustPkg (pkgJson, obj) {
 function main () {
 	const typesD = fs.readFileSync('types.d.ts', 'utf-8');
 	const pkgJson = JSON.parse(fs.readFileSync('package.json', 'utf-8'));
-	const all = JSON.parse(fs.readFileSync('ss58-registry.json', 'utf-8'));
+	const all = JSON.parse(fs.readFileSync('cc58-registry.json', 'utf-8'));
 	const code = JSON.stringify(all.registry, null, '\t');
 
 	adjustPkg(pkgJson, {
@@ -79,6 +79,7 @@ function main () {
 		devDependencies: undefined
 	});
 
+	fs.mkdirSync(OUTPUT, { recursive: true });
 	mkdirs('cjs', 'esm');
 
 	writeWithHeader('cjs/index.js', `module.exports = ${code};\n`);

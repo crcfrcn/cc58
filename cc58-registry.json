@@ -1,0 +1,34 @@
+{
+  "specification": "https://github.com/crcfrcn/cc58#address-format",
+  "schema": {
+    "prefix": "The address prefix. Must be an integer and unique.",
+    "network": "Unique identifier for the network that will use this prefix, string, no spaces. To integrate with CLI tools, e.g. `--network citizenchain-cn`.",
+    "displayName": "The name of the network that will use this prefix, in a format friendly for display.",
+    "symbols": "Array of symbols of any tokens the chain uses, usually 2-5 characters. Most chains will only have one. Chains that have multiple instances of the Balances pallet should order the array by instance.",
+    "decimals": "Array of integers representing the number of decimals that represent a single unit to the end user. Must be same length as `symbols` to represent each token's denomination.",
+    "standardAccount": "Signing curve for standard account. Substrate supports ed25519, sr25519, and secp256k1.",
+    "website": "A website or Github repo associated with the network."
+  },
+  "registry": [
+    {
+      "prefix": 2027,
+      "network": "citizenchain-cn",
+      "displayName": "CitizenChain CN",
+      "symbols": [
+        "GMB"
+      ],
+      "decimals": [
+        2
+      ],
+      "standardAccount": "*25519",
+      "website": "https://github.com/crcfrcn/citizenchain"
+    }
+  ],
+  "reservedPrefixes": [
+    0,
+    46,
+    47
+  ],
+  "allocationStart": 1,
+  "retiredPrefixes": []
+}
