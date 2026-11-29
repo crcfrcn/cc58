@@ -39,7 +39,7 @@ impl Token {
 	/// [`TokenRegistry`] variant.
 	///
 	/// ```
-	/// # use ss58_registry::{Token, TokenRegistry};
+	/// # use cc58::{Token, TokenRegistry};
 	/// # #[cfg(feature = "std")]
 	/// # fn x() {
 	/// let token: Token = TokenRegistry::Gmb.into();
@@ -60,7 +60,7 @@ impl Token {
 /// different amounts.
 ///
 /// ```
-/// # use ss58_registry::{Token, TokenAmount};
+/// # use cc58::{Token, TokenAmount};
 /// # #[cfg(feature = "std")]
 /// # fn x() {
 /// let token = Token { name: "I❤U", decimals: 8 };

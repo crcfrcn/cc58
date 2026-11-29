@@ -1,9 +1,9 @@
 [package]
-name = "ss58-registry"
+name = "cc58"
 authors = ["Parity Technologies <admin@parity.io>"]
-version = "1.51.1"
+version = "1.51.2"
 edition = "2021"
-description = "CC58 registry for CitizenChain networks; SS58-compatible wire format"
+description = "CC58 registry for CitizenChain networks; CC58-compatible wire format"
 license = "Apache-2.0"
 repository = "https://github.com/crcfrcn/cc58"
 

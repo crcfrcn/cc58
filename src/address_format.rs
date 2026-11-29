@@ -15,19 +15,19 @@
 
 use super::*;
 
-/// A custom address format. See also [`Ss58AddressFormatRegistry`]
+/// A custom address format. See also [`Cc58AddressFormatRegistry`]
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
-pub struct Ss58AddressFormat {
+pub struct Cc58AddressFormat {
 	prefix: u16,
 }
 
 /// An enumeration of unique networks.
 /// Some are reserved.
-impl Ss58AddressFormat {
+impl Cc58AddressFormat {
 	/// Custom constructor
 	#[inline]
 	pub fn custom(prefix: u16) -> Self {
-		Ss58AddressFormat { prefix }
+		Cc58AddressFormat { prefix }
 	}
 
 	/// Address prefix used on the network
@@ -37,91 +37,91 @@ impl Ss58AddressFormat {
 
 	/// names of all address formats
 	pub fn all_names() -> &'static [&'static str] {
-		&ALL_SS58_ADDRESS_FORMAT_NAMES
+		&ALL_CC58_ADDRESS_FORMAT_NAMES
 	}
 
 	/// All known address formats.
-	pub fn all() -> &'static [Ss58AddressFormatRegistry] {
-		&ALL_SS58_ADDRESS_FORMATS
+	pub fn all() -> &'static [Cc58AddressFormatRegistry] {
+		&ALL_CC58_ADDRESS_FORMATS
 	}
 }
 
 /// Display the name of the address format (not the description).
 #[cfg(feature = "std")]
-impl std::fmt::Display for Ss58AddressFormat {
+impl std::fmt::Display for Cc58AddressFormat {
 	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
 		if let Ok(lookup) =
 			PREFIX_TO_INDEX.binary_search_by_key(&self.prefix, |(prefix, _)| *prefix)
 		{
 			let (_, idx) = PREFIX_TO_INDEX[lookup];
-			write!(f, "{}", ALL_SS58_ADDRESS_FORMAT_NAMES[idx])
+			write!(f, "{}", ALL_CC58_ADDRESS_FORMAT_NAMES[idx])
 		} else {
 			write!(f, "{}", self.prefix)
 		}
 	}
 }
 
-/// const function to convert [`Ss58AddressFormat`] to u16
-pub const fn from_address_format(x: Ss58AddressFormat) -> u16 {
+/// const function to convert [`Cc58AddressFormat`] to u16
+pub const fn from_address_format(x: Cc58AddressFormat) -> u16 {
 	x.prefix
 }
 
-impl From<Ss58AddressFormatRegistry> for Ss58AddressFormat {
-	fn from(x: Ss58AddressFormatRegistry) -> Ss58AddressFormat {
-		Ss58AddressFormat { prefix: x as u16 }
+impl From<Cc58AddressFormatRegistry> for Cc58AddressFormat {
+	fn from(x: Cc58AddressFormatRegistry) -> Cc58AddressFormat {
+		Cc58AddressFormat { prefix: x as u16 }
 	}
 }
 
-impl From<u8> for Ss58AddressFormat {
+impl From<u8> for Cc58AddressFormat {
 	#[inline]
-	fn from(x: u8) -> Ss58AddressFormat {
-		Ss58AddressFormat::from(u16::from(x))
+	fn from(x: u8) -> Cc58AddressFormat {
+		Cc58AddressFormat::from(u16::from(x))
 	}
 }
 
-impl From<Ss58AddressFormat> for u16 {
+impl From<Cc58AddressFormat> for u16 {
 	#[inline]
-	fn from(x: Ss58AddressFormat) -> u16 {
+	fn from(x: Cc58AddressFormat) -> u16 {
 		from_address_format(x)
 	}
 }
 
-impl From<u16> for Ss58AddressFormat {
+impl From<u16> for Cc58AddressFormat {
 	#[inline]
-	fn from(prefix: u16) -> Ss58AddressFormat {
-		Ss58AddressFormat { prefix }
+	fn from(prefix: u16) -> Cc58AddressFormat {
+		Cc58AddressFormat { prefix }
 	}
 }
 
-impl<'a> TryFrom<&'a str> for Ss58AddressFormat {
+impl<'a> TryFrom<&'a str> for Cc58AddressFormat {
 	type Error = ParseError;
 
-	fn try_from(x: &'a str) -> Result<Ss58AddressFormat, Self::Error> {
-		Ss58AddressFormatRegistry::try_from(x).map(|a| a.into())
+	fn try_from(x: &'a str) -> Result<Cc58AddressFormat, Self::Error> {
+		Cc58AddressFormatRegistry::try_from(x).map(|a| a.into())
 	}
 }
 
-impl<'a> TryFrom<&'a str> for Ss58AddressFormatRegistry {
+impl<'a> TryFrom<&'a str> for Cc58AddressFormatRegistry {
 	type Error = ParseError;
 
-	fn try_from(x: &'a str) -> Result<Ss58AddressFormatRegistry, Self::Error> {
-		ALL_SS58_ADDRESS_FORMAT_NAMES
+	fn try_from(x: &'a str) -> Result<Cc58AddressFormatRegistry, Self::Error> {
+		ALL_CC58_ADDRESS_FORMAT_NAMES
 			.into_iter()
 			.position(|n| n.eq_ignore_ascii_case(x))
-			.map(|lookup| ALL_SS58_ADDRESS_FORMATS[lookup])
+			.map(|lookup| ALL_CC58_ADDRESS_FORMATS[lookup])
 			.ok_or(ParseError)
 	}
 }
 
 #[cfg(feature = "std")]
-impl From<Ss58AddressFormat> for String {
-	fn from(x: Ss58AddressFormat) -> String {
+impl From<Cc58AddressFormat> for String {
+	fn from(x: Cc58AddressFormat) -> String {
 		x.to_string()
 	}
 }
 
 #[cfg(feature = "std")]
-impl std::str::FromStr for Ss58AddressFormatRegistry {
+impl std::str::FromStr for Cc58AddressFormatRegistry {
 	type Err = ParseError;
 
 	fn from_str(data: &str) -> Result<Self, Self::Err> {

@@ -25,10 +25,9 @@
     }
   ],
   "reservedPrefixes": [
-    0,
-    46,
-    47
+    0
   ],
   "allocationStart": 1,
-  "retiredPrefixes": []
+  "retiredPrefixes": [],
+  "allocationEnd": 2027
 }

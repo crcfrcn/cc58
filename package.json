@@ -1,14 +1,15 @@
 {
   "name": "@crcfrcn/cc58",
-  "version": "1.51.1",
+  "version": "1.51.2",
   "license": "Apache-2.0",
   "description": "CC58 registry for CitizenChain networks",
   "author": "Parity Technologies <admin@parity.io>",
   "main": "cc58-registry.json",
   "repository": "https://github.com/crcfrcn/cc58",
   "scripts": {
-    "build": "node scripts/js/build_js.mjs",
-    "next-prefix": "node scripts/next-prefix.mjs"
+    "build": "node scripts/build.mjs",
+    "next-prefix": "node scripts/build.mjs --next",
+    "test": "node --test scripts/build.test.mjs"
   },
   "dependencies": {}
 }

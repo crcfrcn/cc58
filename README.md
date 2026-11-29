@@ -1,34 +1,20 @@
 # CC58
 
-CC58 is the CitizenChain network address-prefix registry maintained by crcfrcn.
-It is forked from [paritytech/ss58-registry](https://github.com/paritytech/ss58-registry), upstream commit `57344a5258f1abff8fdb4689e91ff594ca54f02d`.
+crcfrcn 维护的公民链地址编号注册表。源自 Parity Technologies 的地址注册库，保留原有许可证和版权，源提交为 `57344a5258f1abff8fdb4689e91ff594ca54f02d`。
 
-The only initially registered network is **CitizenChain CN**, network `citizenchain-cn`, prefix **2027**, currency **GMB**, native decimals **2**. Other upstream network registrations have been removed.
+中国公民链永久使用 **2027**，币种 **GMB**，精度 **2**。其他链严格依次分配 **1、2、3……2026**；**禁止 0，最大 2027**。46、47 正常参与连续分配。注销编号放入 `retiredPrefixes` 永久占位、不复用。有效与注销编号合并必须从 1 连续，2027 是唯一例外。
 
-## Address format
+`cc58-registry.json` 是唯一注册数据源。`scripts/build.mjs` 负责校验、JavaScript 构建和查询下一编号，不另设校验或分配脚本。Cargo 包和 Rust API 分别为 `cc58`、`Cc58AddressFormat`、`Cc58Codec`（由 SDK 提供）；不保留旧名字的兼容别名。
 
-CC58 preserves the SS58 wire format: Base58 encoding, 14-bit prefix encoding, 32-byte AccountId and the existing Blake2b-512 checksum domain `SS58PRE`. Renaming the registry does not change existing China addresses. It does not change account derivation, balances, frozen genesis JSON or the genesis WASM. CC58 is an independently managed namespace, not a wire-level distinction from other SS58 ecosystems.
-
-The Cargo package remains named `ss58-registry` so existing SDK dependency graphs can be patched without changing their types or account encoding. Its source must be pinned to this repository. Both `Cc58AddressFormat` / `Cc58AddressFormatRegistry` and existing `Ss58*` Rust names are available. The compatibility constant `Ss58AddressFormatRegistry::SubstrateAccount` resolves to China/2027, **not** Substrate/42; it exists only to satisfy existing SDK defaults and does not add a registry entry. JavaScript consumers use `@crcfrcn/cc58`.
-
-## Allocation
-
-`cc58-registry.json` is the single source of truth. New networks receive the smallest available prefix starting at **1**, skipping permanently allocated 2027, retired prefixes and format reservations **0, 46, 47**. The supported range is 1–16383. Reservations are format policy, not network registrations. Run `npm run --silent next-prefix` or Rust `next_available_prefix()` to find the next available value. Currently both return **1**.
-
-A network identifier and prefix must be unique. China/2027 is permanent. Once a prefix is assigned it must never be renumbered or reassigned; removed networks must move to `retiredPrefixes`. Registration is reviewed through a pull request; it does not create a blockchain connection, trust relationship or bridge. Clients must verify network identity including genesis hash, rather than relying on the address prefix alone. Registry membership is not an address-decoding allowlist.
-
-## Verification
+地址仍使用原 Base58、14 位前缀编码和 32 字节账户，历史校验域字节 `53533538505245` 不变。编号管理收紧到 1–2027 不改变中国地址、账户派生或冻结创世。登记不代表跨链连接或资产互通。
 
 ```sh
+node scripts/build.mjs --check
+node scripts/build.mjs --next
+npm test
+npm run build
 cargo test
 cargo check --no-default-features
-npm ci --ignore-scripts
-npm run build
-npm run --silent next-prefix
 ```
 
-Consumers replace the crates.io package using a root `[patch.crates-io]` entry pinned to a full commit of `https://github.com/crcfrcn/cc58.git`. Cargo patches are not inherited through path dependencies, so each independent consuming workspace needs its own patch. The China chain keeps the original frozen chain spec and genesis WASM.
-
-## License
-
-Apache-2.0. Upstream copyright and license notices are retained.
+许可证：Apache-2.0。

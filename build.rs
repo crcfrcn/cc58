@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! Enumerations of well-known SS58 account types and tokens used in the Polkadot ecosystem.
+//! Enumerations of well-known CC58 account types and tokens used in the Polkadot ecosystem.
 use proc_macro2::Ident;
 use quote::{format_ident, quote};
 use serde::Deserialize;
@@ -31,6 +31,7 @@ struct Registry {
 	accounts: Vec<AccountType>,
 	reserved_prefixes: Vec<u16>,
 	allocation_start: u16,
+	allocation_end: u16,
 	retired_prefixes: Vec<u16>,
 }
 
@@ -53,8 +54,11 @@ fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
 
 impl Registry {
 	pub fn validate(self) -> Result<(Vec<AccountType>, Vec<TokenType>), String> {
-		if self.allocation_start != 1 || self.reserved_prefixes != [0, 46, 47] {
-			return Err("allocation starts at 1; wire-format reservations are 0, 46 and 47".into());
+		if self.allocation_start != 1
+			|| self.allocation_end != 2027
+			|| self.reserved_prefixes != [0]
+		{
+			return Err("CC58 allocation must start at 1, end at 2027 and forbid 0".into());
 		}
 		if !self.accounts.iter().any(|a| a.prefix == 2027 && a.network == "citizenchain-cn") {
 			return Err("CitizenChain CN must remain registered at 2027".into());
@@ -63,7 +67,7 @@ impl Registry {
 		let mut used_prefixes = HashMap::<u16, AccountType>::new();
 		let mut used_networks = HashMap::<String, AccountType>::new();
 		for account_type in &self.accounts {
-			if account_type.prefix > 16383
+			if account_type.prefix > 2027
 				|| self.reserved_prefixes.contains(&account_type.prefix)
 				|| self.retired_prefixes.contains(&account_type.prefix)
 			{
@@ -133,6 +137,19 @@ impl Registry {
 					},
 				}
 			}
+		}
+		let mut issued: Vec<_> = self
+			.accounts
+			.iter()
+			.map(|a| a.prefix)
+			.filter(|p| *p != 2027)
+			.chain(self.retired_prefixes.iter().copied())
+			.collect();
+		issued.sort_unstable();
+		if issued.iter().enumerate().any(|(i, p)| usize::from(*p) != i + 1 || *p >= 2027) {
+			return Err(
+				"CC58 issued prefixes must be consecutive from 1 through at most 2026".into()
+			);
 		}
 		let tokens = tokens.into_values().collect();
 		Ok((self.accounts, tokens))
@@ -208,7 +225,7 @@ fn consecutive_runs(data: &[u16]) -> (Vec<u16>, Vec<u16>) {
 	(starts, ends)
 }
 
-fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> {
+fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	let registry: Registry =
 		serde_json::from_str(json).map_err(|e| format!("json parsing error: {}", e))?;
 
@@ -246,7 +263,7 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 		.collect();
 
 	// Format reservations do not register other networks.
-	let reserved_prefixes = [0u16, 46, 47];
+	let reserved_prefixes = [0u16];
 
 	let mut ordered_prefixes = accounts.iter().map(|i| i.prefix).collect::<Vec<_>>();
 	ordered_prefixes.sort_unstable();
@@ -260,43 +277,43 @@ fn create_ss58_registry(json: &str) -> Result<proc_macro2::TokenStream, String> 
 	Ok(quote! {
 		/// Permanently retired CC58 prefixes; never assigned to another network.
 		pub const RETIRED_PREFIXES: &[u16] = &[#(#retired_prefixes),*];
-		/// A known address (sub)format/network ID for SS58.
+		/// A known address (sub)format/network ID for CC58.
 		#[non_exhaustive]
 		#[repr(u16)]
 		#[derive(Copy, Clone, PartialEq, Eq, Debug)]
-		pub enum Ss58AddressFormatRegistry {
+		pub enum Cc58AddressFormatRegistry {
 			#(#[doc = #desc] #identifier = #prefix),*,
 		}
 
 		/// All non-custom address formats (Sorted by network)
-		pub(crate) static ALL_SS58_ADDRESS_FORMATS: [Ss58AddressFormatRegistry; #count] = [
-			 #(Ss58AddressFormatRegistry::#identifier),*,
+		pub(crate) static ALL_CC58_ADDRESS_FORMATS: [Cc58AddressFormatRegistry; #count] = [
+			 #(Cc58AddressFormatRegistry::#identifier),*,
 		];
 
 		/// Names of all address formats (Sorted by network)
-		pub(crate) static ALL_SS58_ADDRESS_FORMAT_NAMES: [&str; #count] = [
+		pub(crate) static ALL_CC58_ADDRESS_FORMAT_NAMES: [&str; #count] = [
 			#(#name),*,
 		];
 
-		/// (Sorted) prefixes to index of ALL_SS58_ADDRESS_FORMATS
+		/// (Sorted) prefixes to index of ALL_CC58_ADDRESS_FORMATS
 		pub(crate) static PREFIX_TO_INDEX: [(u16, usize); #count] = [
 			#(#prefix_to_idx),*,
 		];
 
-		impl Ss58AddressFormatRegistry {
+		impl Cc58AddressFormatRegistry {
 			/// Tokens used on the given network.
 			pub fn tokens(&self) -> &'static[TokenRegistry] {
 				match self {
-					#(Ss58AddressFormatRegistry::#identifier => &[#ident_to_tokens],)*
+					#(Cc58AddressFormatRegistry::#identifier => &[#ident_to_tokens],)*
 				}
 			}
 
 		}
 
-		impl Ss58AddressFormat {
+		impl Cc58AddressFormat {
 			/// Network/AddressType is reserved for future use.
 			pub fn is_reserved(&self) -> bool {
-				self.prefix() > 16383 || matches!(self.prefix(), #(#reserved_prefixes)|*)
+				self.prefix() > 2027 || matches!(self.prefix(), #(#reserved_prefixes)|*)
 			}
 
 			/// A custom format is one that is not already known.
@@ -331,7 +348,7 @@ fn main() {
 
 	let out_dir = env::var_os("OUT_DIR").expect("OUT_DIR should exist");
 
-	let code = match create_ss58_registry(include_str!("cc58-registry.json")) {
+	let code = match create_cc58(include_str!("cc58-registry.json")) {
 		Ok(result) => result.to_string(),
 		Err(msg) => {
 			eprintln!("failed to generate code from json: {}", &msg);

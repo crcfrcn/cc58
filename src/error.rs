@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-/// Error encountered while parsing `Ss58AddressFormat` from &'_ str
+/// Error encountered while parsing `Cc58AddressFormat` from &'_ str
 /// unit struct for now.
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub struct ParseError;
