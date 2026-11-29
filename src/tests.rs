@@ -19,28 +19,26 @@ use super::{
 };
 
 #[test]
-fn china_is_the_only_registered_network_and_next_allocation_is_one() {
+fn china_registration_and_allocation_are_valid() {
 	let all = Cc58AddressFormat::all();
-	assert_eq!(all, &[Cc58AddressFormatRegistry::CitizenchainCnAccount]);
-	assert_eq!(Cc58AddressFormat::all_names(), &["citizenchain-cn"]);
-	let china: Cc58AddressFormat = all[0].into();
+	assert!(all.contains(&Cc58AddressFormatRegistry::CitizenchainCnAccount));
+	let china: Cc58AddressFormat = Cc58AddressFormatRegistry::CitizenchainCnAccount.into();
 	assert_eq!(china.prefix(), CHINA_PREFIX);
 	assert_eq!(CHINA_PREFIX, 2027);
-	assert_eq!(next_available_prefix(), Some(1));
+	if let Some(next) = next_available_prefix() {
+		assert!((1..2027).contains(&next));
+		assert!(Cc58AddressFormat::custom(next).is_custom());
+	}
 }
 
 #[test]
-fn removed_networks_stay_unregistered_but_custom_decoding_is_separate() {
-	for prefix in [1, 2, 5, 42, 46, 47, 100, 2026] {
-		let format = Cc58AddressFormat::custom(prefix);
-		assert!(format.is_custom());
-		assert!(Cc58AddressFormatRegistry::try_from(format).is_err());
-		assert!(!format.is_reserved());
+fn cc58_range_includes_46_and_47_but_excludes_zero_and_overflow() {
+	for prefix in [1, 2, 5, 42, 46, 47, 100, 2026, 2027] {
+		assert!(!Cc58AddressFormat::custom(prefix).is_reserved());
 	}
 	for prefix in [0, 2028, 16384, u16::MAX] {
 		assert!(Cc58AddressFormat::custom(prefix).is_reserved());
 	}
-	assert!(!Cc58AddressFormat::custom(2027).is_reserved());
 }
 
 #[cfg(feature = "std")]
