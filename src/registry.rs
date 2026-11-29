@@ -15,6 +15,49 @@
 
 use super::*;
 
+/// Complete registered chain identity and capabilities.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegistryEntry {
+	/// Chain spec name.
+	pub name: &'static str,
+	/// Chain spec identifier.
+	pub id: &'static str,
+	/// Chain spec type.
+	pub chain_type: &'static str,
+	/// Peer protocol identifier.
+	pub protocol_id: &'static str,
+	/// Two-letter country code.
+	pub country_code: &'static str,
+	/// Frozen genesis hash.
+	pub genesis_hash: &'static str,
+	/// Address and native token properties.
+	pub properties: RegistryProperties,
+	/// Signature capabilities, separated by purpose.
+	pub signature_algorithms: SignatureAlgorithms,
+	/// Official website.
+	pub website: &'static str,
+}
+
+/// Properties shared with the chain spec.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegistryProperties {
+	/// Registered CC58 format number.
+	pub cc58_format: u16,
+	/// Native token symbol.
+	pub token_symbol: &'static str,
+	/// Native ledger decimal precision.
+	pub token_decimals: u8,
+}
+
+/// Supported signatures; current chain state determines actual authorization.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SignatureAlgorithms {
+	/// Native transaction algorithms.
+	pub transaction: &'static [&'static str],
+	/// Finality algorithms.
+	pub finality: &'static [&'static str],
+}
+
 include!(concat!(env!("OUT_DIR"), "/registry_gen.rs"));
 
 #[cfg(feature = "std")]

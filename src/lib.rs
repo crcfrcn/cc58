@@ -16,7 +16,7 @@
 #![warn(missing_docs)]
 #![deny(unsafe_code)]
 
-//! CC58 network registry. CitizenChain CN stays at 2027; the address wire format is unchanged.
+//! CC58 network registry. CitizenChainCN stays at 2027; the address wire format is unchanged.
 use core::convert::TryFrom;
 mod address_format;
 mod error;
@@ -28,7 +28,8 @@ mod token;
 pub use address_format::{from_address_format, Cc58AddressFormat};
 pub use error::ParseError;
 pub use registry::{
-	from_known_address_format, Cc58AddressFormatRegistry, TokenRegistry, RETIRED_PREFIXES,
+	from_known_address_format, Cc58AddressFormatRegistry, RegistryEntry, RegistryProperties,
+	SignatureAlgorithms, TokenRegistry, REGISTRY, RETIRED_PREFIXES,
 };
 pub use token::{Token, TokenAmount};
 

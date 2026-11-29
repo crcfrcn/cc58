@@ -14,13 +14,22 @@
 // limitations under the License.
 
 export interface RegistryEntry {
-	decimals: number[],
-	displayName: string;
-	network: string;
-	prefix: number;
-	standardAccount: '*25519' | 'Ed25519' | 'Sr25519' | 'secp256k1' | null;
-	symbols: string[];
-	website: string | null;
+  name: string;
+  id: string;
+  chainType: 'Live' | 'Development' | 'Local';
+  protocolId: string;
+  countryCode: string;
+  genesisHash: string;
+  properties: {
+    cc58Format: number;
+    tokenSymbol: string;
+    tokenDecimals: number;
+  };
+  signatureAlgorithms: {
+    transaction: string[];
+    finality: string[];
+  };
+  website: string;
 }
 
 export type Registry = RegistryEntry[];

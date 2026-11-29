@@ -18,17 +18,20 @@ use proc_macro2::Ident;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 use std::{
-	collections::{btree_map::Entry, BTreeMap, HashMap},
+	collections::{btree_map::Entry, BTreeMap, BTreeSet},
 	env, fs,
 	path::Path,
 };
 use unicode_xid::UnicodeXID;
 
 #[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Registry {
-	#[serde(rename = "registry")]
-	accounts: Vec<AccountType>,
+	#[serde(rename = "specification")]
+	_specification: String,
+	#[serde(rename = "schema")]
+	_schema: serde_json::Value,
+	registry: Vec<ChainEntry>,
 	reserved_prefixes: Vec<u16>,
 	allocation_start: u16,
 	allocation_end: u16,
@@ -36,158 +39,173 @@ struct Registry {
 }
 
 fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
-	if let Some(ch) = id.chars().next() {
-		if ch.is_xid_start() {
-			for ch in id.chars().skip(1) {
-				if !ch.is_xid_continue() {
-					return Err(format!("Invalid char `{}` in `{}`", ch, id));
-				}
-			}
-			Ok(())
-		} else {
-			Err(format!("`{}` starts with `{}` which is not valid at the start", id, ch))
-		}
-	} else {
-		Err("empty identifier".into())
+	let mut chars = id.chars();
+	if !chars.next().is_some_and(|c| c.is_xid_start()) || !chars.all(|c| c.is_xid_continue()) {
+		return Err(format!("Invalid Rust identifier: {id}"));
 	}
+	Ok(())
+}
+
+fn text(value: &str) -> bool {
+	!value.is_empty() && !value.chars().any(char::is_whitespace)
+}
+
+fn identifier(value: &str) -> bool {
+	value.as_bytes().first().is_some_and(u8::is_ascii_lowercase)
+		&& value.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-')
+		&& !value.ends_with('-')
+		&& !value.contains("--")
 }
 
 impl Registry {
-	pub fn validate(self) -> Result<(Vec<AccountType>, Vec<TokenType>), String> {
+	fn validate(self) -> Result<(Vec<ChainEntry>, Vec<TokenType>), String> {
 		if self.allocation_start != 1
 			|| self.allocation_end != 2027
 			|| self.reserved_prefixes != [0]
 		{
-			return Err("CC58 allocation must start at 1, end at 2027 and forbid 0".into());
-		}
-		if !self.accounts.iter().any(|a| a.prefix == 2027 && a.network == "citizenchain-cn") {
-			return Err("CitizenChain CN must remain registered at 2027".into());
+			return Err("CC58 range must be 1–2027; 0 is forbidden".into());
 		}
 		let mut tokens = BTreeMap::<String, TokenType>::new();
-		let mut used_prefixes = HashMap::<u16, AccountType>::new();
-		let mut used_networks = HashMap::<String, AccountType>::new();
-		for account_type in &self.accounts {
-			if account_type.prefix > 2027
-				|| self.reserved_prefixes.contains(&account_type.prefix)
-				|| self.retired_prefixes.contains(&account_type.prefix)
+		let (mut formats, mut ids, mut hashes, mut variants) =
+			(BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+		for row in &self.registry {
+			let p = &row.properties;
+			if !text(&row.name)
+				|| !identifier(&row.id)
+				|| !identifier(&row.protocol_id)
+				|| !["Live", "Development", "Local"].contains(&row.chain_type.as_str())
+				|| row.country_code.len() != 2
+				|| !row.country_code.bytes().all(|c| c.is_ascii_uppercase())
+				|| row.genesis_hash.len() != 66
+				|| !row.genesis_hash.starts_with("0x")
+				|| !row.genesis_hash[2..]
+					.bytes()
+					.all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+				|| !text(&row.website)
+				|| !row.website.starts_with("https://")
 			{
-				return Err(format!(
-					"prefix {} is outside the allocatable CC58 range",
-					account_type.prefix
-				));
+				return Err("Invalid CC58 chain identity".into());
 			}
-			if (account_type.prefix == 2027) != (account_type.network == "citizenchain-cn") {
-				return Err("CitizenChain CN and prefix 2027 are permanently paired".into());
+			if !(1..=2027).contains(&p.cc58_format) || !text(&p.token_symbol) {
+				return Err("Invalid CC58 properties".into());
 			}
-			if account_type.standard_account.is_none() {
-				return Err(
-					"protocol reservations belong in reservedPrefixes, not the network registry"
-						.into(),
-				);
-			}
-			if let Some(clash) = used_prefixes.insert(account_type.prefix, (*account_type).clone())
+			for algorithms in
+				[&row.signature_algorithms.transaction, &row.signature_algorithms.finality]
 			{
-				return Err(format!(
-                    "prefixes must be unique but this account's prefix:\n{:#?}\nclashed with\n{:#?}",
-                    account_type,
-                    clash
-                ));
-			}
-			if let Some(clash) = used_networks.insert(account_type.name(), account_type.clone()) {
-				return Err(format!(
-                    "networks must be unique but this account's network:\n{:#?}\nclashed with\n:{:#?}",
-                    account_type,
-                    clash
-                ));
-			}
-			if account_type.network.is_empty() {
-				return Err("network is mandatory.".into());
-			}
-
-			if let Err(err) = is_valid_rust_identifier(&account_type.name()) {
-				return Err(format!("network not valid: {} for {:#?}", err, account_type));
-			}
-			if account_type.decimals.len() != account_type.symbols.len() {
-				return Err(format!(
-					"decimals must be specified for each symbol: {:?}",
-					account_type
-				));
-			}
-			for (name, decimals) in account_type.symbols.iter().zip(&account_type.decimals) {
-				use Entry::*;
-				let network = account_type.display_name.clone();
-				match tokens.entry(name.to_owned()) {
-					Occupied(mut e) => {
-						if e.get().decimals != *decimals {
-							return Err(format!(
-								"Inconsistent decimals specified for token {}.\nPrevious networks: {}\nCurrent network: {}",
-								name,
-								e.get().networks.join(", "),
-								network,
-							));
-						}
-						e.get_mut().networks.push(network);
-					},
-					Vacant(e) => {
-						e.insert(TokenType {
-							symbol: name.to_owned(),
-							decimals: *decimals,
-							networks: vec![network],
-						});
-					},
+				if algorithms.is_empty()
+					|| algorithms.iter().any(|a| !identifier(a))
+					|| algorithms.iter().collect::<BTreeSet<_>>().len() != algorithms.len()
+				{
+					return Err("Invalid CC58 signature algorithms".into());
 				}
 			}
+			if (p.cc58_format == 2027) != (row.id == "citizenchain-cn")
+				|| (row.id == "citizenchain-cn"
+					&& (row.name != "CitizenChainCN"
+						|| row.country_code != "CN"
+						|| row.protocol_id != row.id
+						|| p.token_symbol != "GMB"
+						|| p.token_decimals != 2))
+			{
+				return Err("CitizenChainCN must retain its registered identity and 2027".into());
+			}
+			if !formats.insert(p.cc58_format)
+				|| !ids.insert(row.id.clone())
+				|| !hashes.insert(row.genesis_hash.clone())
+				|| !variants.insert(row.variant_name())
+			{
+				return Err("Duplicate CC58 identity".into());
+			}
+			is_valid_rust_identifier(&row.variant_name())?;
+			is_valid_rust_identifier(&inflector::cases::pascalcase::to_pascal_case(
+				&p.token_symbol,
+			))?;
+			match tokens.entry(p.token_symbol.clone()) {
+				Entry::Occupied(mut entry) => {
+					if entry.get().decimals != p.token_decimals {
+						return Err("Inconsistent native token precision".into());
+					}
+					entry.get_mut().chains.push(row.name.clone());
+				},
+				Entry::Vacant(entry) => {
+					entry.insert(TokenType {
+						symbol: p.token_symbol.clone(),
+						decimals: p.token_decimals,
+						chains: vec![row.name.clone()],
+					});
+				},
+			}
 		}
-		let mut issued: Vec<_> = self
-			.accounts
-			.iter()
-			.map(|a| a.prefix)
+		if !ids.contains("citizenchain-cn") {
+			return Err("CitizenChainCN is required".into());
+		}
+		let mut issued: Vec<_> = formats
+			.into_iter()
 			.filter(|p| *p != 2027)
 			.chain(self.retired_prefixes.iter().copied())
 			.collect();
 		issued.sort_unstable();
 		if issued.iter().enumerate().any(|(i, p)| usize::from(*p) != i + 1 || *p >= 2027) {
 			return Err(
-				"CC58 issued prefixes must be consecutive from 1 through at most 2026".into()
+				"CC58 formats must be consecutive from 1; retired formats stay occupied".into()
 			);
 		}
-		let tokens = tokens.into_values().collect();
-		Ok((self.accounts, tokens))
+		Ok((self.registry, tokens.into_values().collect()))
 	}
 }
 
-#[derive(Deserialize, Debug, Clone, Copy)]
-enum SignatureType {
-	#[serde(rename = "Sr25519")]
-	Sr25519,
-	#[serde(rename = "Ed25519")]
-	Ed25519,
-	#[serde(rename = "secp256k1")]
-	Secp256k1,
-	#[serde(rename = "*25519")]
-	Any25519,
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct ChainEntry {
+	name: String,
+	id: String,
+	chain_type: String,
+	protocol_id: String,
+	country_code: String,
+	genesis_hash: String,
+	properties: EntryProperties,
+	signature_algorithms: EntryAlgorithms,
+	website: String,
 }
 
-#[derive(Deserialize, Debug, Clone)]
-#[serde(rename_all = "camelCase")]
-struct AccountType {
-	prefix: u16,
-	network: String,
-	display_name: String,
-	/// If standard account is None then the network is reserved.
-	standard_account: Option<SignatureType>,
-	symbols: Vec<String>,
-	decimals: Vec<u8>,
-	website: Option<String>,
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct EntryProperties {
+	cc58_format: u16,
+	token_symbol: String,
+	token_decimals: u8,
 }
 
-impl AccountType {
-	fn name(&self) -> String {
-		format!("{}Account", inflector::cases::pascalcase::to_pascal_case(&self.network))
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+struct EntryAlgorithms {
+	transaction: Vec<String>,
+	finality: Vec<String>,
+}
+
+impl ChainEntry {
+	fn variant_name(&self) -> String {
+		format!("{}Account", inflector::cases::pascalcase::to_pascal_case(&self.id))
 	}
 
 	fn tokens(&self) -> impl Iterator<Item = Ident> + '_ {
-		self.symbols.iter().map(|s| token_symbol_to_variant(s))
+		core::iter::once(token_symbol_to_variant(&self.properties.token_symbol))
+	}
+
+	fn definition(&self) -> proc_macro2::TokenStream {
+		let Self { name, id, chain_type, protocol_id, country_code, genesis_hash, website, .. } =
+			self;
+		let EntryProperties { cc58_format, token_symbol, token_decimals } = &self.properties;
+		let EntryAlgorithms { transaction, finality } = &self.signature_algorithms;
+		quote! {
+			RegistryEntry {
+				name: #name, id: #id, chain_type: #chain_type, protocol_id: #protocol_id,
+				country_code: #country_code, genesis_hash: #genesis_hash,
+				properties: RegistryProperties { cc58_format: #cc58_format, token_symbol: #token_symbol, token_decimals: #token_decimals },
+				signature_algorithms: SignatureAlgorithms { transaction: &[#(#transaction),*], finality: &[#(#finality),*] },
+				website: #website,
+			}
+		}
 	}
 }
 
@@ -195,16 +213,15 @@ fn token_symbol_to_variant(symbol: &str) -> Ident {
 	format_ident!("{}", inflector::cases::pascalcase::to_pascal_case(symbol))
 }
 
-#[derive(Debug)]
 struct TokenType {
 	symbol: String,
 	decimals: u8,
-	networks: Vec<String>,
+	chains: Vec<String>,
 }
 
 impl TokenType {
 	fn doc_string(&self) -> String {
-		format!("{} token used on {}", self.symbol, self.networks.join(", "))
+		format!("{} token used on {}", self.symbol, self.chains.join(", "))
 	}
 }
 
@@ -232,23 +249,20 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	let retired_prefixes = registry.retired_prefixes.clone();
 	let (mut accounts, tokens) = registry.validate()?;
 
-	// Sort by name so that we can later binary search by network
-	accounts.sort_by_key(|a| a.network.clone());
+	// Keep string lookup and complete entries sorted by chain id.
+	accounts.sort_by_key(|a| a.id.clone());
 
 	// Variables to insert into quote template:
-	let identifier: Vec<_> = accounts.iter().map(|r| format_ident!("{}", r.name())).collect();
+	let identifier: Vec<_> =
+		accounts.iter().map(|r| format_ident!("{}", r.variant_name())).collect();
 
 	let count = accounts.len();
-	let prefix: Vec<_> = accounts.iter().map(|r| r.prefix).collect();
+	let prefix: Vec<_> = accounts.iter().map(|r| r.properties.cc58_format).collect();
 
-	let name = accounts.iter().map(|r| r.network.clone());
-	let desc = accounts.iter().map(|r| {
-		if let Some(website) = &r.website {
-			format!("{} - <{}>", r.display_name, website)
-		} else {
-			r.display_name.clone()
-		}
-	});
+	let name = accounts.iter().map(|r| r.id.clone());
+	let desc = accounts.iter().map(|r| format!("{} - <{}>", r.name, r.website));
+	let entries = accounts.iter().map(ChainEntry::definition);
+	let indices = 0..count;
 
 	let mut prefix_to_idx: Vec<_> = prefix.iter().enumerate().map(|(a, b)| (b, a)).collect();
 	prefix_to_idx.sort_by_key(|(prefix, _)| *prefix);
@@ -265,7 +279,8 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	// Format reservations do not register other networks.
 	let reserved_prefixes = [0u16];
 
-	let mut ordered_prefixes = accounts.iter().map(|i| i.prefix).collect::<Vec<_>>();
+	let mut ordered_prefixes =
+		accounts.iter().map(|i| i.properties.cc58_format).collect::<Vec<_>>();
 	ordered_prefixes.sort_unstable();
 	let (prefix_starts, prefix_ends) = consecutive_runs(ordered_prefixes.as_slice());
 
@@ -275,9 +290,11 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	let token_decimals = tokens.iter().map(|t| t.decimals);
 
 	Ok(quote! {
-		/// Permanently retired CC58 prefixes; never assigned to another network.
+		/// Complete entries sorted by chain id.
+		pub static REGISTRY: [RegistryEntry; #count] = [#(#entries),*];
+		/// Permanently retired CC58 numbers; never reassigned.
 		pub const RETIRED_PREFIXES: &[u16] = &[#(#retired_prefixes),*];
-		/// A known address (sub)format/network ID for CC58.
+		/// A registered CC58 format number.
 		#[non_exhaustive]
 		#[repr(u16)]
 		#[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -285,12 +302,12 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 			#(#[doc = #desc] #identifier = #prefix),*,
 		}
 
-		/// All non-custom address formats (Sorted by network)
+		/// All non-custom address formats (Sorted by chain id)
 		pub(crate) static ALL_CC58_ADDRESS_FORMATS: [Cc58AddressFormatRegistry; #count] = [
 			 #(Cc58AddressFormatRegistry::#identifier),*,
 		];
 
-		/// Names of all address formats (Sorted by network)
+		/// Names of all address formats (Sorted by chain id)
 		pub(crate) static ALL_CC58_ADDRESS_FORMAT_NAMES: [&str; #count] = [
 			#(#name),*,
 		];
@@ -301,6 +318,13 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 		];
 
 		impl Cc58AddressFormatRegistry {
+			/// Complete registration for this address format.
+			pub fn entry(&self) -> &'static RegistryEntry {
+				match self {
+					#(Cc58AddressFormatRegistry::#identifier => &REGISTRY[#indices],)*
+				}
+			}
+
 			/// Tokens used on the given network.
 			pub fn tokens(&self) -> &'static[TokenRegistry] {
 				match self {

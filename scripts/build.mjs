@@ -3,15 +3,35 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const keys = (value, expected) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== expected.length || expected.some(key => !Object.hasOwn(value, key))) throw Error('Invalid CC58 fields');
+};
+const text = value => typeof value === 'string' && value.length > 0 && !/\s/u.test(value);
+const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u.test(value);
 export function validate(data) {
+  keys(data, ['specification', 'schema', 'registry', 'reservedPrefixes', 'allocationStart', 'allocationEnd', 'retiredPrefixes']);
   const rows = data.registry;
   if (data.allocationStart !== 1 || data.allocationEnd !== 2027 || JSON.stringify(data.reservedPrefixes) !== '[0]') throw Error('CC58 range must be 1–2027; 0 is forbidden');
   if (!Array.isArray(rows) || !Array.isArray(data.retiredPrefixes)) throw Error('Invalid CC58 registry');
-  const china = rows.filter(r => r.prefix === 2027 && r.network === 'citizenchain-cn');
-  if (china.length !== 1 || rows.some(r => !Number.isInteger(r.prefix) || r.prefix < 1 || r.prefix > 2027 || (r.prefix === 2027) !== (r.network === 'citizenchain-cn'))) throw Error('China must remain at 2027; other prefixes must be 1–2026');
-  if (new Set(rows.map(r => r.prefix)).size !== rows.length || new Set(rows.map(r => r.network)).size !== rows.length) throw Error('Duplicate prefix or network');
-  const issued = [...rows.filter(r => r.prefix !== 2027).map(r => r.prefix), ...data.retiredPrefixes].sort((a, b) => a - b);
-  if (issued.some((p, i) => !Number.isInteger(p) || p !== i + 1 || p >= 2027)) throw Error('CC58 prefixes must be consecutive from 1; retired prefixes stay occupied');
+  for (const row of rows) {
+    keys(row, ['name', 'id', 'chainType', 'protocolId', 'countryCode', 'genesisHash', 'properties', 'signatureAlgorithms', 'website']);
+    keys(row.properties, ['cc58Format', 'tokenSymbol', 'tokenDecimals']);
+    keys(row.signatureAlgorithms, ['transaction', 'finality']);
+    const p = row.properties;
+    if (!text(row.name) || !identifier(row.id) || !identifier(row.protocolId) || !['Live', 'Development', 'Local'].includes(row.chainType) || (typeof row.countryCode !== 'string' || !/^[A-Z]{2}$/u.test(row.countryCode)) || (typeof row.genesisHash !== 'string' || !/^0x[0-9a-f]{64}$/u.test(row.genesisHash)) || !text(row.website) || !row.website.startsWith('https://')) throw Error('Invalid CC58 chain identity');
+    if (!Number.isInteger(p.cc58Format) || p.cc58Format < 1 || p.cc58Format > 2027 || !text(p.tokenSymbol) || !Number.isInteger(p.tokenDecimals) || p.tokenDecimals < 0 || p.tokenDecimals > 255) throw Error('Invalid CC58 properties');
+    for (const algorithms of Object.values(row.signatureAlgorithms)) if (!Array.isArray(algorithms) || !algorithms.length || algorithms.some(value => !identifier(value)) || new Set(algorithms).size !== algorithms.length) throw Error('Invalid CC58 signature algorithms');
+    if ((p.cc58Format === 2027) !== (row.id === 'citizenchain-cn') || (row.id === 'citizenchain-cn' && (row.name !== 'CitizenChainCN' || row.countryCode !== 'CN' || row.protocolId !== row.id || p.tokenSymbol !== 'GMB' || p.tokenDecimals !== 2))) throw Error('CitizenChainCN must retain its registered identity and 2027');
+  }
+  if (rows.filter(row => row.id === 'citizenchain-cn').length !== 1) throw Error('CitizenChainCN is required');
+  for (const values of [rows.map(row => row.id), rows.map(row => row.genesisHash), rows.map(row => row.properties.cc58Format)]) if (new Set(values).size !== rows.length) throw Error('Duplicate CC58 identity');
+  const tokens = new Map();
+  for (const { properties: p } of rows) {
+    if (tokens.has(p.tokenSymbol) && tokens.get(p.tokenSymbol) !== p.tokenDecimals) throw Error('Inconsistent native token precision');
+    tokens.set(p.tokenSymbol, p.tokenDecimals);
+  }
+  const issued = [...rows.filter(row => row.properties.cc58Format !== 2027).map(row => row.properties.cc58Format), ...data.retiredPrefixes].sort((a, b) => a - b);
+  if (issued.some((p, i) => !Number.isInteger(p) || p !== i + 1 || p >= 2027)) throw Error('CC58 formats must be consecutive from 1; retired formats stay occupied');
   return issued.length < 2026 ? issued.length + 1 : null;
 }
 

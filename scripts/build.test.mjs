@@ -1,8 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate } from './build.mjs';
-const row = prefix => ({ prefix, network: prefix === 2027 ? 'citizenchain-cn' : `chain-${prefix}` });
-const data = (prefixes = [], retiredPrefixes = []) => ({ allocationStart: 1, allocationEnd: 2027, reservedPrefixes: [0], retiredPrefixes, registry: [...prefixes, 2027].map(row) });
+import fs from 'node:fs';
+const source = JSON.parse(fs.readFileSync(new URL('../cc58-registry.json', import.meta.url)));
+const row = number => ({ ...source.registry[0],
+  id: number === 2027 ? 'citizenchain-cn' : `chain-${number}`,
+  genesisHash: '0x' + number.toString(16).padStart(64, '0'),
+  properties: { ...source.registry[0].properties, cc58Format: number }
+});
+const data = (prefixes = [], retiredPrefixes = []) => ({ ...source, allocationStart: 1, allocationEnd: 2027, reservedPrefixes: [0], retiredPrefixes, registry: [...prefixes, 2027].map(row) });
 test('consecutive allocation and permanent China exception', () => {
   assert.equal(validate(data()), 1);
   assert.equal(validate(data([1, 2])), 3);
@@ -14,5 +20,5 @@ test('reject zero, gaps, duplicates, overflow and invalid retirement', () => {
   for (const prefixes of [[0], [2], [1, 3], [1, 1], [2028], [2027]]) assert.throws(() => validate(data(prefixes)));
   for (const retired of [[0], [2], [2027], [1, 1]]) assert.throws(() => validate(data([], retired)));
   assert.throws(() => validate(data([1], [1])));
-  const moved = data(); moved.registry[0].prefix = 1; assert.throws(() => validate(moved));
+  const moved = data(); moved.registry[0].properties.cc58Format = 1; assert.throws(() => validate(moved));
 });

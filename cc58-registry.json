@@ -1,27 +1,46 @@
 {
   "specification": "https://github.com/crcfrcn/cc58#address-format",
   "schema": {
-    "prefix": "The address prefix. Must be an integer and unique.",
-    "network": "Unique identifier for the network that will use this prefix, string, no spaces. To integrate with CLI tools, e.g. `--network citizenchain-cn`.",
-    "displayName": "The name of the network that will use this prefix, in a format friendly for display.",
-    "symbols": "Array of symbols of any tokens the chain uses, usually 2-5 characters. Most chains will only have one. Chains that have multiple instances of the Balances pallet should order the array by instance.",
-    "decimals": "Array of integers representing the number of decimals that represent a single unit to the end user. Must be same length as `symbols` to represent each token's denomination.",
-    "standardAccount": "Signing curve for standard account. Substrate supports ed25519, sr25519, and secp256k1.",
-    "website": "A website or Github repo associated with the network."
+    "name": "Chain name, using the chain spec field name.",
+    "id": "Unique chain identifier, using the chain spec field name.",
+    "chainType": "Chain type, using the chain spec field name.",
+    "protocolId": "Peer protocol identifier, using the chain spec field name.",
+    "countryCode": "Two uppercase country-code letters.",
+    "genesisHash": "Unique frozen genesis hash, 0x followed by 64 lowercase hexadecimal digits.",
+    "properties": {
+      "cc58Format": "Unique integer from 1 through 2027. China stays at 2027.",
+      "tokenSymbol": "Native token symbol.",
+      "tokenDecimals": "Native ledger decimal precision."
+    },
+    "signatureAlgorithms": {
+      "transaction": "Native transaction signature capabilities; active chain policy still applies.",
+      "finality": "Finality signature capabilities."
+    },
+    "website": "Official chain website."
   },
   "registry": [
     {
-      "prefix": 2027,
-      "network": "citizenchain-cn",
-      "displayName": "CitizenChain CN",
-      "symbols": [
-        "GMB"
-      ],
-      "decimals": [
-        2
-      ],
-      "standardAccount": "*25519",
-      "website": "https://github.com/crcfrcn/citizenchain"
+      "name": "CitizenChainCN",
+      "id": "citizenchain-cn",
+      "chainType": "Live",
+      "protocolId": "citizenchain-cn",
+      "countryCode": "CN",
+      "genesisHash": "0x18847a5dfd263272f2e7727836fe6582f8c4463ff48609df7b96d5e4d9dd24dd",
+      "properties": {
+        "cc58Format": 2027,
+        "tokenSymbol": "GMB",
+        "tokenDecimals": 2
+      },
+      "signatureAlgorithms": {
+        "transaction": [
+          "sr25519",
+          "ml-dsa-65"
+        ],
+        "finality": [
+          "ed25519"
+        ]
+      },
+      "website": "https://www.crcfrcn.com"
     }
   ],
   "reservedPrefixes": [
