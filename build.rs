@@ -18,7 +18,7 @@ use proc_macro2::Ident;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 use std::{
-	collections::{btree_map::Entry, BTreeMap, BTreeSet},
+	collections::{BTreeMap, BTreeSet},
 	env, fs,
 	path::Path,
 };
@@ -66,9 +66,13 @@ impl Registry {
 			return Err("CC58 range must be 1–2027; 0 is forbidden".into());
 		}
 		let mut tokens = BTreeMap::<String, TokenType>::new();
-		let (mut formats, mut ids, mut hashes, mut variants) =
-			(BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+		let (mut formats, mut ids, mut hashes, mut variants, mut symbols) =
+			(BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
 		for row in &self.registry {
+			let parts: Vec<_> = row._description.split(" / ").collect();
+			if parts.len() != 2 || parts.iter().any(|part| part.trim().is_empty()) {
+				return Err("Invalid bilingual description".into());
+			}
 			let p = &row.properties;
 			if !text(&row.name)
 				|| !identifier(&row.id)
@@ -76,17 +80,20 @@ impl Registry {
 				|| !["Live", "Development", "Local"].contains(&row.chain_type.as_str())
 				|| row.country_code.len() != 2
 				|| !row.country_code.bytes().all(|c| c.is_ascii_uppercase())
-				|| row.genesis_hash.len() != 66
-				|| !row.genesis_hash.starts_with("0x")
-				|| !row.genesis_hash[2..]
-					.bytes()
-					.all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
-				|| !text(&row.website)
+				|| row.genesis_hash.as_ref().is_some_and(|hash| {
+					hash.len() != 66
+						|| !hash.starts_with("0x")
+						|| !hash[2..]
+							.bytes()
+							.all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+				}) || !text(&row.website)
 				|| !row.website.starts_with("https://")
 			{
 				return Err("Invalid CC58 chain identity".into());
 			}
-			if !(1..=2027).contains(&p.cc58_format) || !text(&p.token_symbol) {
+			if !(1..=2027).contains(&p.cc58_format)
+				|| p.token_symbol.as_ref().is_some_and(|symbol| !text(symbol))
+			{
 				return Err("Invalid CC58 properties".into());
 			}
 			for algorithms in
@@ -101,39 +108,34 @@ impl Registry {
 			}
 			if (p.cc58_format == 2027) != (row.id == "citizenchain-cn")
 				|| (row.id == "citizenchain-cn"
-					&& (row.name != "CitizenChainCN"
+					&& (row.genesis_hash.is_none()
+						|| row.name != "CitizenChainCN"
 						|| row.country_code != "CN"
 						|| row.protocol_id != row.id
-						|| p.token_symbol != "GMB"
-						|| p.token_decimals != 2))
+						|| p.token_symbol.as_deref() != Some("GMB")
+						|| p.token_decimals != Some(2)))
 			{
 				return Err("CitizenChainCN must retain its registered identity and 2027".into());
 			}
 			if !formats.insert(p.cc58_format)
 				|| !ids.insert(row.id.clone())
-				|| !hashes.insert(row.genesis_hash.clone())
+				|| row.genesis_hash.as_ref().is_some_and(|hash| !hashes.insert(hash.clone()))
 				|| !variants.insert(row.variant_name())
 			{
 				return Err("Duplicate CC58 identity".into());
 			}
 			is_valid_rust_identifier(&row.variant_name())?;
-			is_valid_rust_identifier(&inflector::cases::pascalcase::to_pascal_case(
-				&p.token_symbol,
-			))?;
-			match tokens.entry(p.token_symbol.clone()) {
-				Entry::Occupied(mut entry) => {
-					if entry.get().decimals != p.token_decimals {
-						return Err("Inconsistent native token precision".into());
-					}
-					entry.get_mut().chains.push(row.name.clone());
-				},
-				Entry::Vacant(entry) => {
-					entry.insert(TokenType {
-						symbol: p.token_symbol.clone(),
-						decimals: p.token_decimals,
-						chains: vec![row.name.clone()],
-					});
-				},
+			if let Some(symbol) = &p.token_symbol {
+				is_valid_rust_identifier(&inflector::cases::pascalcase::to_pascal_case(symbol))?;
+				if !symbols.insert(symbol.clone()) {
+					return Err("Duplicate tokenSymbol".into());
+				}
+			}
+			if let (Some(symbol), Some(decimals)) = (&p.token_symbol, p.token_decimals) {
+				tokens.insert(
+					symbol.clone(),
+					TokenType { symbol: symbol.clone(), decimals, chains: vec![row.name.clone()] },
+				);
 			}
 		}
 		if !ids.contains("citizenchain-cn") {
@@ -157,12 +159,15 @@ impl Registry {
 #[derive(Deserialize, Debug)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct ChainEntry {
+	#[serde(rename = "description")]
+	_description: String,
 	name: String,
 	id: String,
 	chain_type: String,
 	protocol_id: String,
 	country_code: String,
-	genesis_hash: String,
+	#[serde(deserialize_with = "Option::deserialize")]
+	genesis_hash: Option<String>,
 	properties: EntryProperties,
 	signature_algorithms: EntryAlgorithms,
 	website: String,
@@ -172,8 +177,10 @@ struct ChainEntry {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct EntryProperties {
 	cc58_format: u16,
-	token_symbol: String,
-	token_decimals: u8,
+	#[serde(deserialize_with = "Option::deserialize")]
+	token_symbol: Option<String>,
+	#[serde(deserialize_with = "Option::deserialize")]
+	token_decimals: Option<u8>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -189,7 +196,12 @@ impl ChainEntry {
 	}
 
 	fn tokens(&self) -> impl Iterator<Item = Ident> + '_ {
-		core::iter::once(token_symbol_to_variant(&self.properties.token_symbol))
+		self.properties
+			.token_symbol
+			.as_ref()
+			.filter(|_| self.properties.token_decimals.is_some())
+			.map(|symbol| token_symbol_to_variant(symbol))
+			.into_iter()
 	}
 
 	fn definition(&self) -> proc_macro2::TokenStream {
@@ -197,6 +209,13 @@ impl ChainEntry {
 			self;
 		let EntryProperties { cc58_format, token_symbol, token_decimals } = &self.properties;
 		let EntryAlgorithms { transaction, finality } = &self.signature_algorithms;
+		let genesis_hash =
+			genesis_hash.as_ref().map_or_else(|| quote!(None), |hash| quote!(Some(#hash)));
+		let token_symbol = token_symbol
+			.as_ref()
+			.map_or_else(|| quote!(None), |symbol| quote!(Some(#symbol)));
+		let token_decimals =
+			token_decimals.map_or_else(|| quote!(None), |decimals| quote!(Some(#decimals)));
 		quote! {
 			RegistryEntry {
 				name: #name, id: #id, chain_type: #chain_type, protocol_id: #protocol_id,
@@ -290,7 +309,7 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	let token_decimals = tokens.iter().map(|t| t.decimals);
 
 	Ok(quote! {
-		/// Complete entries sorted by chain id.
+		/// Entries sorted by chain id.
 		pub static REGISTRY: [RegistryEntry; #count] = [#(#entries),*];
 		/// Permanently retired CC58 numbers; never reassigned.
 		pub const RETIRED_PREFIXES: &[u16] = &[#(#retired_prefixes),*];
@@ -325,7 +344,7 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 				}
 			}
 
-			/// Tokens used on the given network.
+			/// Tokens with confirmed native precision used on the given network.
 			pub fn tokens(&self) -> &'static[TokenRegistry] {
 				match self {
 					#(Cc58AddressFormatRegistry::#identifier => &[#ident_to_tokens],)*

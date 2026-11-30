@@ -15,7 +15,7 @@
 
 use super::*;
 
-/// Complete registered chain identity and capabilities.
+/// Registered chain metadata and signature capabilities.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct RegistryEntry {
 	/// Chain spec name.
@@ -28,8 +28,8 @@ pub struct RegistryEntry {
 	pub protocol_id: &'static str,
 	/// Two-letter country code.
 	pub country_code: &'static str,
-	/// Frozen genesis hash.
-	pub genesis_hash: &'static str,
+	/// Frozen genesis hash, or None until available.
+	pub genesis_hash: Option<&'static str>,
 	/// Address and native token properties.
 	pub properties: RegistryProperties,
 	/// Signature capabilities, separated by purpose.
@@ -43,10 +43,10 @@ pub struct RegistryEntry {
 pub struct RegistryProperties {
 	/// Registered CC58 format number.
 	pub cc58_format: u16,
-	/// Native token symbol.
-	pub token_symbol: &'static str,
-	/// Native ledger decimal precision.
-	pub token_decimals: u8,
+	/// Native token symbol, or None until determined.
+	pub token_symbol: Option<&'static str>,
+	/// Native ledger decimal precision, or None until available.
+	pub token_decimals: Option<u8>,
 }
 
 /// Supported signatures; current chain state determines actual authorization.

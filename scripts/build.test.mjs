@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { validate } from './build.mjs';
 import fs from 'node:fs';
 const source = JSON.parse(fs.readFileSync(new URL('../cc58-registry.json', import.meta.url)));
-const row = number => ({ ...source.registry[0],
+const china = source.registry.find(row => row.properties.cc58Format === 2027);
+const row = number => ({ ...china,
   id: number === 2027 ? 'citizenchain-cn' : `chain-${number}`,
   genesisHash: '0x' + number.toString(16).padStart(64, '0'),
-  properties: { ...source.registry[0].properties, cc58Format: number }
+  properties: { ...china.properties, cc58Format: number, tokenSymbol: number === 2027 ? china.properties.tokenSymbol : `T${number}` }
 });
 const data = (prefixes = [], retiredPrefixes = []) => ({ ...source, allocationStart: 1, allocationEnd: 2027, reservedPrefixes: [0], retiredPrefixes, registry: [...prefixes, 2027].map(row) });
 test('consecutive allocation and permanent China exception', () => {

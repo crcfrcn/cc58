@@ -19,11 +19,11 @@ export interface RegistryEntry {
   chainType: 'Live' | 'Development' | 'Local';
   protocolId: string;
   countryCode: string;
-  genesisHash: string;
+  genesisHash: string | null;
   properties: {
     cc58Format: number;
-    tokenSymbol: string;
-    tokenDecimals: number;
+    tokenSymbol: string | null;
+    tokenDecimals: number | null;
   };
   signatureAlgorithms: {
     transaction: string[];
