@@ -14,23 +14,24 @@
 // limitations under the License.
 
 export interface RegistryEntry {
+  description: string;
   name: string;
   id: string;
   chainType: 'Live' | 'Development' | 'Local';
   protocolId: string;
-  countryCode: string;
-  countryName: CountryName;
-  genesisHash: string | null;
   properties: {
+    countryCode: string;
+    countryName: CountryName;
     cc58Format: number;
     tokenSymbol: string | null;
     tokenDecimals: number | null;
+    genesisHash: string | null;
+    signatureAlgorithms: {
+      transaction: string[];
+      finality: string[];
+    };
+    website: string;
   };
-  signatureAlgorithms: {
-    transaction: string[];
-    finality: string[];
-  };
-  website: string;
 }
 
 export type Registry = RegistryEntry[];

@@ -71,3 +71,26 @@ fn token_formatting_supports_native_two_decimal_currency() {
 	let whole = Token { name: "UNIT", decimals: 0 };
 	assert_eq!(format!("{}", whole.amount(2)), "2.000 UNIT");
 }
+
+// 以唯一登记表原文为金标，覆盖 Rust 公开模型的195条完整输出及每层顺序。 / Use the registry source as the golden for every public Rust entry and field order.
+#[cfg(feature = "serde")]
+#[test]
+fn serialized_entries_match_the_complete_registry_in_order_and_value() {
+	let source: serde_json::Value = serde_json::from_str(include_str!("../cc58.json")).unwrap();
+	let rows = source["registry"].as_array().unwrap();
+	assert_eq!(rows.len(), 195);
+	assert_eq!(super::REGISTRY.len(), rows.len());
+	for entry in &super::REGISTRY {
+		let expected = rows.iter().find(|row| row["id"] == entry.id).unwrap();
+		let actual = serde_json::to_value(entry).unwrap();
+		// Value 相等不检查键序，比较紧凑 JSON 字节才能同时锁住层级、顺序和值。 / Compact JSON bytes lock nesting, key order and values together.
+		assert_eq!(
+			serde_json::to_vec(&actual).unwrap(),
+			serde_json::to_vec(expected).unwrap(),
+			"{}",
+			entry.id
+		);
+		let format = Cc58AddressFormat::custom(entry.properties.cc58_format);
+		assert_eq!(Cc58AddressFormatRegistry::try_from(format).unwrap().entry(), entry);
+	}
+}

@@ -17,7 +17,11 @@ use super::*;
 
 /// Registered chain metadata and signature capabilities.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
 pub struct RegistryEntry {
+	/// 国家记录简介。 / Country registration description.
+	pub description: &'static str,
 	/// Chain spec name.
 	pub name: &'static str,
 	/// Chain spec identifier.
@@ -26,22 +30,13 @@ pub struct RegistryEntry {
 	pub chain_type: &'static str,
 	/// Peer protocol identifier.
 	pub protocol_id: &'static str,
-	/// Two-letter country code.
-	pub country_code: &'static str,
-	/// Complete native, Chinese and English country names.
-	pub country_name: CountryName,
-	/// Frozen genesis hash, or None until available.
-	pub genesis_hash: Option<&'static str>,
-	/// Address and native token properties.
+	/// Registered country properties.
 	pub properties: RegistryProperties,
-	/// Signature capabilities, separated by purpose.
-	pub signature_algorithms: SignatureAlgorithms,
-	/// Official website.
-	pub website: &'static str,
 }
 
 /// Country names use the same six fields as CitizenChain primitives.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct CountryName {
 	/// 本国语言全称。 / Native full name.
 	pub full_name: &'static str,
@@ -59,17 +54,30 @@ pub struct CountryName {
 
 /// Properties shared with the chain spec.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
 pub struct RegistryProperties {
+	/// Two-letter country code.
+	pub country_code: &'static str,
+	/// Complete country names.
+	pub country_name: CountryName,
 	/// Registered CC58 format number.
 	pub cc58_format: u16,
 	/// Native token symbol, or None until determined.
 	pub token_symbol: Option<&'static str>,
 	/// Native ledger decimal precision, or None until available.
 	pub token_decimals: Option<u8>,
+	/// Frozen genesis hash.
+	pub genesis_hash: Option<&'static str>,
+	/// Registered signature algorithms.
+	pub signature_algorithms: SignatureAlgorithms,
+	/// Official website.
+	pub website: &'static str,
 }
 
 /// Supported signatures; current chain state determines actual authorization.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct SignatureAlgorithms {
 	/// Native transaction algorithms.
 	pub transaction: &'static [&'static str],

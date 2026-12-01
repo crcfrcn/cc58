@@ -6,34 +6,42 @@ import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const keys = (value, expected) => {
-  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== expected.length || expected.some(key => !Object.hasOwn(value, key))) throw Error('Invalid CC58 fields');
+  if (!value || typeof value !== 'object' || Array.isArray(value) || JSON.stringify(Object.keys(value)) !== JSON.stringify(expected)) throw Error('Invalid CC58 fields');
 };
 const text = value => typeof value === 'string' && value.length > 0 && !/\s/u.test(value);
 const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u.test(value);
 const description = value => typeof value === 'string' && value.split(' / ').length === 2 && value.split(' / ').every(part => part.trim().length > 0);
+const entryFields = row => {
+  keys(row, ['description', 'name', 'id', 'chainType', 'protocolId', 'properties']);
+  keys(row.properties, ['countryCode', 'countryName', 'cc58Format', 'tokenSymbol', 'tokenDecimals', 'genesisHash', 'signatureAlgorithms', 'website']);
+  keys(row.properties.countryName, ['full_name', 'short_name', 'full_name_zh', 'short_name_zh', 'full_name_en', 'short_name_en']);
+  keys(row.properties.signatureAlgorithms, ['transaction', 'finality']);
+};
+// schema 与登记共用层级和顺序，每个叶项必须是中英说明。 / Schema and entries share field structure and order; every schema leaf is bilingual text.
+const schemaText = value => value && typeof value === 'object' && !Array.isArray(value)
+  ? Object.values(value).every(schemaText) : description(value);
 export function validate(data) {
   keys(data, ['schema', 'registry', 'reservedPrefixes', 'allocationStart', 'allocationEnd', 'retiredPrefixes']);
+  entryFields(data.schema);
+  if (!schemaText(data.schema)) throw Error('Invalid CC58 schema');
   const rows = data.registry;
   if (data.allocationStart !== 1 || data.allocationEnd !== 2027 || JSON.stringify(data.reservedPrefixes) !== '[0]') throw Error('CC58 range must be 1–2027; 0 is forbidden');
   if (!Array.isArray(rows) || !Array.isArray(data.retiredPrefixes)) throw Error('Invalid CC58 registry');
   for (const row of rows) {
-    keys(row, ['description', 'name', 'id', 'chainType', 'protocolId', 'countryCode', 'countryName', 'genesisHash', 'properties', 'signatureAlgorithms', 'website']);
-    keys(row.countryName, ['full_name', 'short_name', 'full_name_zh', 'short_name_zh', 'full_name_en', 'short_name_en']);
-    if (Object.values(row.countryName).some(value => typeof value !== 'string' || !value.trim() || value.trim() !== value || /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(value))) throw Error('Invalid complete country names');
+    entryFields(row);
+    if (Object.values(row.properties.countryName).some(value => typeof value !== 'string' || !value.trim() || value.trim() !== value || /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(value))) throw Error('Invalid complete country names');
     if (!description(row.description)) throw Error('Invalid bilingual description');
-    keys(row.properties, ['cc58Format', 'tokenSymbol', 'tokenDecimals']);
-    keys(row.signatureAlgorithms, ['transaction', 'finality']);
     const p = row.properties;
-    if (!text(row.name) || !identifier(row.id) || !identifier(row.protocolId) || !['Live', 'Development', 'Local'].includes(row.chainType) || (typeof row.countryCode !== 'string' || !/^[A-Z]{2}$/u.test(row.countryCode)) || (row.genesisHash !== null && (typeof row.genesisHash !== 'string' || !/^0x[0-9a-f]{64}$/u.test(row.genesisHash))) || !text(row.website) || !row.website.startsWith('https://')) throw Error('Invalid CC58 chain identity');
+    if (!text(row.name) || !identifier(row.id) || !identifier(row.protocolId) || !['Live', 'Development', 'Local'].includes(row.chainType) || (typeof row.properties.countryCode !== 'string' || !/^[A-Z]{2}$/u.test(row.properties.countryCode)) || (row.properties.genesisHash !== null && (typeof row.properties.genesisHash !== 'string' || !/^0x[0-9a-f]{64}$/u.test(row.properties.genesisHash))) || !text(row.properties.website) || !row.properties.website.startsWith('https://')) throw Error('Invalid CC58 chain identity');
     if (!Number.isInteger(p.cc58Format) || p.cc58Format < 1 || p.cc58Format > 2027 || (p.tokenSymbol !== null && !text(p.tokenSymbol)) || (p.tokenDecimals !== null && (!Number.isInteger(p.tokenDecimals) || p.tokenDecimals < 0 || p.tokenDecimals > 255))) throw Error('Invalid CC58 properties');
-    for (const algorithms of Object.values(row.signatureAlgorithms)) if (!Array.isArray(algorithms) || !algorithms.length || algorithms.some(value => !identifier(value)) || new Set(algorithms).size !== algorithms.length) throw Error('Invalid CC58 signature algorithms');
-    if ((p.cc58Format === 2027) !== (row.id === 'citizenchain-cn') || (row.id === 'citizenchain-cn' && (row.genesisHash === null || row.name !== 'CitizenChainCN' || row.countryCode !== 'CN' || row.protocolId !== row.id || p.tokenSymbol !== 'GMB' || p.tokenDecimals !== 2))) throw Error('CitizenChainCN must retain its registered identity and 2027');
+    for (const algorithms of Object.values(row.properties.signatureAlgorithms)) if (!Array.isArray(algorithms) || !algorithms.length || algorithms.some(value => !identifier(value)) || new Set(algorithms).size !== algorithms.length) throw Error('Invalid CC58 signature algorithms');
+    if ((p.cc58Format === 2027) !== (row.id === 'citizenchain-cn') || (row.id === 'citizenchain-cn' && (row.properties.genesisHash === null || row.name !== 'CitizenChainCN' || row.properties.countryCode !== 'CN' || row.protocolId !== row.id || p.tokenSymbol !== 'GMB' || p.tokenDecimals !== 2))) throw Error('CitizenChainCN must retain its registered identity and 2027');
   }
   if (rows.filter(row => row.id === 'citizenchain-cn').length !== 1) throw Error('CitizenChainCN is required');
-  for (const values of [rows.map(row => row.id), rows.map(row => row.properties.cc58Format)]) if (new Set(values).size !== rows.length) throw Error('Duplicate CC58 identity');
+  for (const values of [rows.map(row => row.id), rows.map(row => row.properties.cc58Format), rows.map(row => row.properties.countryCode)]) if (new Set(values).size !== rows.length) throw Error('Duplicate CC58 identity');
   const symbols = rows.map(row => row.properties.tokenSymbol).filter(symbol => symbol !== null);
   if (new Set(symbols).size !== symbols.length) throw Error('Duplicate tokenSymbol');
-  const hashes = rows.map(row => row.genesisHash).filter(hash => hash !== null);
+  const hashes = rows.map(row => row.properties.genesisHash).filter(hash => hash !== null);
   if (new Set(hashes).size !== hashes.length) throw Error('Duplicate genesisHash');
   const issued = [...rows.filter(row => row.properties.cc58Format !== 2027).map(row => row.properties.cc58Format), ...data.retiredPrefixes].sort((a, b) => a - b);
   if (issued.some((p, i) => !Number.isInteger(p) || p !== i + 1 || p >= 2027)) throw Error('CC58 formats must be consecutive from 1; retired formats stay occupied');
@@ -70,7 +78,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else if (!process.argv.includes('--check')) {
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json')));
     const out = path.join(root, 'npm_dist');
-    const registry = data.registry.map(({ description, ...entry }) => entry);
+    const registry = data.registry;
     for (const dir of ['cjs', 'esm']) fs.mkdirSync(path.join(out, dir), { recursive: true });
     for (const [dir, type, code] of [['cjs', 'commonjs', 'module.exports = '], ['esm', 'module', 'export default ']]) {
       fs.writeFileSync(path.join(out, dir, 'package.json'), JSON.stringify({ type }));

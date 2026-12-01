@@ -2,7 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate, releaseManifest } from './build.mjs';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 const source = JSON.parse(fs.readFileSync(new URL('../cc58.json', import.meta.url)));
+test('shared registration fields must retain their canonical hierarchy and order', () => {
+  const changed=structuredClone(source), row=changed.registry[0];
+  const country=row.properties.countryCode;delete row.properties.countryCode;row.properties.countryCode=country;
+  assert.throws(()=>validate(changed),/Invalid CC58 fields/);
+  const flat=structuredClone(source);flat.registry[0].countryCode=flat.registry[0].properties.countryCode;
+  assert.throws(()=>validate(flat),/Invalid CC58 fields/);
+});
 test('registry rejects the removed specification field and other unknown root fields', () => {
   assert.equal(Object.hasOwn(source, 'specification'), false);
   assert.doesNotThrow(() => validate(source));
@@ -15,24 +24,24 @@ test('registry rejects the removed specification field and other unknown root fi
 test('every registered country has exactly six complete name fields', () => {
   const fields = ['full_name', 'short_name', 'full_name_zh', 'short_name_zh', 'full_name_en', 'short_name_en'];
   for (const row of source.registry) {
-    assert.deepEqual(Object.keys(row.countryName).sort(), [...fields].sort());
+    assert.deepEqual(Object.keys(row.properties.countryName).sort(), [...fields].sort());
     for (const field of fields) {
-      assert.ok(row.countryName[field].trim(), `${row.countryCode}.${field}`);
+      assert.ok(row.properties.countryName[field].trim(), `${row.properties.countryCode}.${field}`);
     }
   }
   for (const field of fields) {
     for (const invalid of [null, '', ' ', ' invalid', 'invalid\nname', '\u200fname', 'name\u202e', '\u061cname', 'name\u2069']) {
       const changed = structuredClone(source);
-      changed.registry[0].countryName[field] = invalid;
+      changed.registry[0].properties.countryName[field] = invalid;
       assert.throws(() => validate(changed));
     }
   }
 });
 const china = source.registry.find(row => row.properties.cc58Format === 2027);
+const codes = Array.from({length: 26 * 26}, (_, i) => String.fromCharCode(65 + Math.floor(i / 26), 65 + i % 26)).filter(code => code !== 'CN');
 const row = number => ({ ...china,
   id: number === 2027 ? 'citizenchain-cn' : `chain-${number}`,
-  genesisHash: '0x' + number.toString(16).padStart(64, '0'),
-  properties: { ...china.properties, cc58Format: number, tokenSymbol: number === 2027 ? china.properties.tokenSymbol : `T${number}` }
+  properties: { ...china.properties, countryCode: number === 2027 ? 'CN' : codes[number - 1], genesisHash: '0x' + number.toString(16).padStart(64, '0'), cc58Format: number, tokenSymbol: number === 2027 ? china.properties.tokenSymbol : `T${number}` }
 });
 const data = (prefixes = [], retiredPrefixes = []) => ({ ...source, allocationStart: 1, allocationEnd: 2027, reservedPrefixes: [0], retiredPrefixes, registry: [...prefixes, 2027].map(row) });
 test('consecutive allocation and permanent China exception', () => {
@@ -40,7 +49,7 @@ test('consecutive allocation and permanent China exception', () => {
   assert.equal(validate(data([1, 2])), 3);
   assert.equal(validate(data([1, 3], [2])), 4);
   assert.equal(validate(data(Array.from({ length: 47 }, (_, i) => i + 1))), 48);
-  assert.equal(validate(data(Array.from({ length: 2026 }, (_, i) => i + 1))), null);
+  assert.equal(validate(data([], Array.from({ length: 2026 }, (_, i) => i + 1))), null);
 });
 test('reject zero, gaps, duplicates, overflow and invalid retirement', () => {
   for (const prefixes of [[0], [2], [1, 3], [1, 1], [2028], [2027]]) assert.throws(() => validate(data(prefixes)));
@@ -51,12 +60,12 @@ test('reject zero, gaps, duplicates, overflow and invalid retirement', () => {
 
 test('native spelling joiners remain valid while directional marks are rejected', () => {
   const changed = structuredClone(source);
-  changed.registry[0].countryName.short_name = 'name\u200dpart';
+  changed.registry[0].properties.countryName.short_name = 'name\u200dpart';
   assert.doesNotThrow(() => validate(changed));
-  const libya = source.registry.find(row => row.countryCode === 'LY');
-  const bahrain = source.registry.find(row => row.countryCode === 'BH');
-  assert.ok(!libya.countryName.short_name.includes('\u200f'));
-  assert.ok(!bahrain.countryName.short_name.includes('\u200f'));
+  const libya = source.registry.find(row => row.properties.countryCode === 'LY');
+  const bahrain = source.registry.find(row => row.properties.countryCode === 'BH');
+  assert.ok(!libya.properties.countryName.short_name.includes('\u200f'));
+  assert.ok(!bahrain.properties.countryName.short_name.includes('\u200f'));
 });
 
 test('release identity and actual registry assets form one complete delivery', () => {
@@ -76,5 +85,55 @@ test('release identity and actual registry assets form one complete delivery', (
     {assets: input.assets.map(asset => ({...asset, bytes: Buffer.alloc(0)}))},
     {assets: input.assets.map(asset => asset.name === 'cc58.json' ? {...asset, bytes: Buffer.from('{}')} : asset)}]) {
     assert.throws(() => releaseManifest({...input, ...change}));
+  }
+});
+
+// 直接检查交付入口，防止构建时丢字段或继续使用旧层级。 / Check actual package entry points for dropped fields or obsolete nesting.
+test('generated ESM, CommonJS and declarations deliver the full source registry', async () => {
+  execFileSync(process.execPath, ['scripts/build.mjs'], {cwd: new URL('../', import.meta.url)});
+  const esm = (await import('../npm_dist/esm/index.js')).default;
+  const cjs = createRequire(import.meta.url)('../npm_dist/cjs/index.js');
+  assert.equal(source.registry.length, 195);
+  assert.deepEqual(esm, source.registry);
+  assert.deepEqual(cjs, source.registry);
+  for (const rows of [esm, cjs]) for (const row of rows) {
+    assert.deepEqual(Object.keys(row), Object.keys(source.schema));
+    assert.deepEqual(Object.keys(row.properties), Object.keys(source.schema.properties));
+    assert.deepEqual(Object.keys(row.properties.countryName), Object.keys(source.schema.properties.countryName));
+  }
+  const pkg = JSON.parse(fs.readFileSync(new URL('../npm_dist/package.json', import.meta.url)));
+  assert.equal(pkg.exports['.'].types, './index.d.ts');
+  assert.equal(fs.readFileSync(new URL('../npm_dist/index.d.ts', import.meta.url), 'utf8'),
+    fs.readFileSync(new URL('../src/types.d.ts', import.meta.url), 'utf8') + '\ndeclare const registry: Registry;\nexport default registry;\n');
+  assert.equal(fs.readFileSync(new URL('../npm_dist/README.md', import.meta.url), 'utf8'),
+    fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'));
+});
+
+test('duplicate countries and incomplete or malformed schema are rejected', () => {
+  const duplicate = structuredClone(source);
+  duplicate.registry[2].properties.countryCode = duplicate.registry[1].properties.countryCode;
+  assert.throws(() => validate(duplicate), /Duplicate CC58 identity/);
+  for (const change of [
+    data => { data.schema = null; },
+    data => { data.schema = {}; },
+    data => { data.schema.properties.countryCode = null; },
+    data => { data.schema.properties.countryCode = 'not bilingual'; },
+    data => { delete data.schema.properties.countryName.full_name; },
+    data => { data.schema.properties.website = ''; },
+    data => { data.schema.unknown = '未知 / Unknown'; },
+  ]) {
+    const changed = structuredClone(source); change(changed);
+    assert.throws(() => validate(changed));
+  }
+});
+
+test('every registry and schema object rejects reordered fields', () => {
+  for (const path of [[], ['schema'], ['schema', 'properties'], ['schema', 'properties', 'countryName'],
+    ['schema', 'properties', 'signatureAlgorithms'], ['registry', 0], ['registry', 0, 'properties'],
+    ['registry', 0, 'properties', 'countryName'], ['registry', 0, 'properties', 'signatureAlgorithms']]) {
+    const changed = structuredClone(source);
+    const object = path.reduce((value, key) => value[key], changed);
+    const key = Object.keys(object)[0], value = object[key]; delete object[key]; object[key] = value;
+    assert.throws(() => validate(changed), /Invalid CC58 fields/, JSON.stringify(path));
   }
 });

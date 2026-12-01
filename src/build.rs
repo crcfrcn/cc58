@@ -36,6 +36,82 @@ struct Registry {
 	retired_prefixes: Vec<u16>,
 }
 
+// 字段次序也是登记合同的一部分；Rust 单独构建同样拒绝乱序。 / Field order is part of the registry contract, including standalone Rust builds.
+fn fields(value: &serde_json::Value, expected: &[&str]) -> Result<(), String> {
+	if !value
+		.as_object()
+		.is_some_and(|object| object.keys().map(String::as_str).eq(expected.iter().copied()))
+	{
+		return Err("Invalid CC58 fields".into());
+	}
+	Ok(())
+}
+
+fn entry_fields(row: &serde_json::Value) -> Result<(), String> {
+	fields(row, &["description", "name", "id", "chainType", "protocolId", "properties"])?;
+	let properties = &row["properties"];
+	fields(
+		properties,
+		&[
+			"countryCode",
+			"countryName",
+			"cc58Format",
+			"tokenSymbol",
+			"tokenDecimals",
+			"genesisHash",
+			"signatureAlgorithms",
+			"website",
+		],
+	)?;
+	fields(
+		&properties["countryName"],
+		&[
+			"full_name",
+			"short_name",
+			"full_name_zh",
+			"short_name_zh",
+			"full_name_en",
+			"short_name_en",
+		],
+	)?;
+	fields(&properties["signatureAlgorithms"], &["transaction", "finality"])
+}
+
+fn schema_text(value: &serde_json::Value) -> bool {
+	match value {
+		serde_json::Value::Object(object) => object.values().all(schema_text),
+		serde_json::Value::String(text) => {
+			let parts: Vec<_> = text.split(" / ").collect();
+			parts.len() == 2 && parts.iter().all(|part| !part.trim().is_empty())
+		},
+		_ => false,
+	}
+}
+
+fn structure(json: &str) -> Result<(), String> {
+	let value: serde_json::Value =
+		serde_json::from_str(json).map_err(|e| format!("json parsing error: {e}"))?;
+	fields(
+		&value,
+		&[
+			"schema",
+			"registry",
+			"reservedPrefixes",
+			"allocationStart",
+			"allocationEnd",
+			"retiredPrefixes",
+		],
+	)?;
+	entry_fields(&value["schema"])?;
+	if !schema_text(&value["schema"]) {
+		return Err("Invalid CC58 schema".into());
+	}
+	for row in value["registry"].as_array().ok_or("Invalid CC58 registry")? {
+		entry_fields(row)?;
+	}
+	Ok(())
+}
+
 fn is_valid_rust_identifier(id: &str) -> Result<(), String> {
 	let mut chars = id.chars();
 	if !chars.next().is_some_and(|c| c.is_xid_start()) || !chars.all(|c| c.is_xid_continue()) {
@@ -64,10 +140,11 @@ impl Registry {
 			return Err("CC58 range must be 1–2027; 0 is forbidden".into());
 		}
 		let mut tokens = BTreeMap::<String, TokenType>::new();
+		let mut countries = BTreeSet::new();
 		let (mut formats, mut ids, mut hashes, mut variants, mut symbols) =
 			(BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
 		for row in &self.registry {
-			let names = &row.country_name;
+			let names = &row.properties.country_name;
 			if [&names.full_name, &names.short_name, &names.full_name_zh, &names.short_name_zh,
 				&names.full_name_en, &names.short_name_en].iter().any(|value|
 					value.trim().is_empty() || value.trim() != value.as_str() || value.chars().any(|c| c.is_control() || matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'))) {
@@ -82,16 +159,16 @@ impl Registry {
 				|| !identifier(&row.id)
 				|| !identifier(&row.protocol_id)
 				|| !["Live", "Development", "Local"].contains(&row.chain_type.as_str())
-				|| row.country_code.len() != 2
-				|| !row.country_code.bytes().all(|c| c.is_ascii_uppercase())
-				|| row.genesis_hash.as_ref().is_some_and(|hash| {
+				|| row.properties.country_code.len() != 2
+				|| !row.properties.country_code.bytes().all(|c| c.is_ascii_uppercase())
+				|| row.properties.genesis_hash.as_ref().is_some_and(|hash| {
 					hash.len() != 66
 						|| !hash.starts_with("0x")
 						|| !hash[2..]
 							.bytes()
 							.all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
-				}) || !text(&row.website)
-				|| !row.website.starts_with("https://")
+				}) || !text(&row.properties.website)
+				|| !row.properties.website.starts_with("https://")
 			{
 				return Err("Invalid CC58 chain identity".into());
 			}
@@ -100,9 +177,10 @@ impl Registry {
 			{
 				return Err("Invalid CC58 properties".into());
 			}
-			for algorithms in
-				[&row.signature_algorithms.transaction, &row.signature_algorithms.finality]
-			{
+			for algorithms in [
+				&row.properties.signature_algorithms.transaction,
+				&row.properties.signature_algorithms.finality,
+			] {
 				if algorithms.is_empty()
 					|| algorithms.iter().any(|a| !identifier(a))
 					|| algorithms.iter().collect::<BTreeSet<_>>().len() != algorithms.len()
@@ -112,18 +190,23 @@ impl Registry {
 			}
 			if (p.cc58_format == 2027) != (row.id == "citizenchain-cn")
 				|| (row.id == "citizenchain-cn"
-					&& (row.genesis_hash.is_none()
+					&& (row.properties.genesis_hash.is_none()
 						|| row.name != "CitizenChainCN"
-						|| row.country_code != "CN"
+						|| row.properties.country_code != "CN"
 						|| row.protocol_id != row.id
 						|| p.token_symbol.as_deref() != Some("GMB")
 						|| p.token_decimals != Some(2)))
 			{
 				return Err("CitizenChainCN must retain its registered identity and 2027".into());
 			}
-			if !formats.insert(p.cc58_format)
+			if !countries.insert(p.country_code.clone())
+				|| !formats.insert(p.cc58_format)
 				|| !ids.insert(row.id.clone())
-				|| row.genesis_hash.as_ref().is_some_and(|hash| !hashes.insert(hash.clone()))
+				|| row
+					.properties
+					.genesis_hash
+					.as_ref()
+					.is_some_and(|hash| !hashes.insert(hash.clone()))
 				|| !variants.insert(row.variant_name())
 			{
 				return Err("Duplicate CC58 identity".into());
@@ -169,23 +252,23 @@ struct ChainEntry {
 	id: String,
 	chain_type: String,
 	protocol_id: String,
-	country_code: String,
-	country_name: CountryName,
-	#[serde(deserialize_with = "Option::deserialize")]
-	genesis_hash: Option<String>,
 	properties: EntryProperties,
-	signature_algorithms: EntryAlgorithms,
-	website: String,
 }
 
 #[derive(Deserialize, Debug)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct EntryProperties {
+	country_code: String,
+	country_name: CountryName,
 	cc58_format: u16,
 	#[serde(deserialize_with = "Option::deserialize")]
 	token_symbol: Option<String>,
 	#[serde(deserialize_with = "Option::deserialize")]
 	token_decimals: Option<u8>,
+	#[serde(deserialize_with = "Option::deserialize")]
+	genesis_hash: Option<String>,
+	signature_algorithms: EntryAlgorithms,
+	website: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -221,11 +304,26 @@ impl ChainEntry {
 	}
 
 	fn definition(&self) -> proc_macro2::TokenStream {
-		let Self { name, id, chain_type, protocol_id, country_code, genesis_hash, website, .. } =
-			self;
-		let EntryProperties { cc58_format, token_symbol, token_decimals } = &self.properties;
-		let EntryAlgorithms { transaction, finality } = &self.signature_algorithms;
-		let CountryName { full_name, short_name, full_name_zh, short_name_zh, full_name_en, short_name_en } = &self.country_name;
+		let Self { _description, name, id, chain_type, protocol_id, .. } = self;
+		let EntryProperties {
+			country_code,
+			country_name,
+			cc58_format,
+			token_symbol,
+			token_decimals,
+			genesis_hash,
+			signature_algorithms,
+			website,
+		} = &self.properties;
+		let EntryAlgorithms { transaction, finality } = signature_algorithms;
+		let CountryName {
+			full_name,
+			short_name,
+			full_name_zh,
+			short_name_zh,
+			full_name_en,
+			short_name_en,
+		} = country_name;
 		let genesis_hash =
 			genesis_hash.as_ref().map_or_else(|| quote!(None), |hash| quote!(Some(#hash)));
 		let token_symbol = token_symbol
@@ -235,12 +333,13 @@ impl ChainEntry {
 			token_decimals.map_or_else(|| quote!(None), |decimals| quote!(Some(#decimals)));
 		quote! {
 			RegistryEntry {
+				description: #_description,
 				name: #name, id: #id, chain_type: #chain_type, protocol_id: #protocol_id,
-				country_code: #country_code, genesis_hash: #genesis_hash,
+				properties: RegistryProperties { country_code: #country_code,
 				country_name: CountryName { full_name: #full_name, short_name: #short_name, full_name_zh: #full_name_zh, short_name_zh: #short_name_zh, full_name_en: #full_name_en, short_name_en: #short_name_en },
-				properties: RegistryProperties { cc58_format: #cc58_format, token_symbol: #token_symbol, token_decimals: #token_decimals },
+				cc58_format: #cc58_format, token_symbol: #token_symbol, token_decimals: #token_decimals, genesis_hash: #genesis_hash,
 				signature_algorithms: SignatureAlgorithms { transaction: &[#(#transaction),*], finality: &[#(#finality),*] },
-				website: #website,
+				website: #website, },
 			}
 		}
 	}
@@ -280,6 +379,7 @@ fn consecutive_runs(data: &[u16]) -> (Vec<u16>, Vec<u16>) {
 }
 
 fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
+	structure(json)?;
 	let registry: Registry =
 		serde_json::from_str(json).map_err(|e| format!("json parsing error: {}", e))?;
 
@@ -297,7 +397,7 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 	let prefix: Vec<_> = accounts.iter().map(|r| r.properties.cc58_format).collect();
 
 	let name = accounts.iter().map(|r| r.id.clone());
-	let desc = accounts.iter().map(|r| format!("{} - <{}>", r.name, r.website));
+	let desc = accounts.iter().map(|r| format!("{} - <{}>", r.name, r.properties.website));
 	let entries = accounts.iter().map(ChainEntry::definition);
 	let indices = 0..count;
 
@@ -421,5 +521,110 @@ fn main() {
 	if let Err(err) = fs::write(&dest_path, code) {
 		eprintln!("failed to write generated code to {}: {}", &dest_path.display(), err);
 		std::process::exit(-1);
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use serde_json::Value;
+
+	fn source() -> Value {
+		serde_json::from_str(include_str!("../cc58.json")).unwrap()
+	}
+	fn check(value: &Value) -> Result<proc_macro2::TokenStream, String> {
+		create_cc58(&serde_json::to_string(value).unwrap())
+	}
+
+	#[test]
+	fn complete_registry_builds() {
+		assert!(check(&source()).is_ok());
+	}
+
+	#[test]
+	fn reordered_fields_are_rejected_at_every_level() {
+		for pointer in [
+			"",
+			"/schema",
+			"/schema/properties",
+			"/schema/properties/countryName",
+			"/schema/properties/signatureAlgorithms",
+			"/registry/0",
+			"/registry/0/properties",
+			"/registry/0/properties/countryName",
+			"/registry/0/properties/signatureAlgorithms",
+		] {
+			let mut value = source();
+			let object = value.pointer_mut(pointer).unwrap().as_object_mut().unwrap();
+			let first = object.keys().next().unwrap().clone();
+			let removed = object.shift_remove(&first).unwrap();
+			object.insert(first, removed);
+			assert_eq!(check(&value).unwrap_err(), "Invalid CC58 fields", "{pointer}");
+		}
+	}
+
+	#[test]
+	fn schema_must_be_complete_and_bilingual() {
+		for pointer in [
+			"/schema",
+			"/schema/properties/countryCode",
+			"/schema/properties/countryName/full_name",
+		] {
+			for invalid in [
+				Value::Null,
+				Value::Bool(true),
+				Value::String(String::new()),
+				Value::String("not bilingual".into()),
+			] {
+				let mut value = source();
+				*value.pointer_mut(pointer).unwrap() = invalid;
+				assert!(check(&value).is_err(), "{pointer}");
+			}
+		}
+		let mut value = source();
+		value["schema"]["properties"]["countryName"]
+			.as_object_mut()
+			.unwrap()
+			.shift_remove("full_name");
+		assert!(check(&value).is_err());
+	}
+
+	#[test]
+	fn duplicate_country_is_rejected() {
+		let mut value = source();
+		value["registry"][2]["properties"]["countryCode"] =
+			value["registry"][1]["properties"]["countryCode"].clone();
+		assert_eq!(check(&value).unwrap_err(), "Duplicate CC58 identity");
+	}
+
+	#[test]
+	fn legacy_fields_incomplete_names_and_direction_marks_are_rejected() {
+		let mut value = source();
+		value["specification"] = Value::String("https://invalid.example/".into());
+		assert!(check(&value).is_err());
+		let mut value = source();
+		value["registry"][0]["countryCode"] = Value::String("CN".into());
+		assert!(check(&value).is_err());
+		for key in [
+			"full_name",
+			"short_name",
+			"full_name_zh",
+			"short_name_zh",
+			"full_name_en",
+			"short_name_en",
+		] {
+			for invalid in ["", " ", "\u{200f}name", "name\u{202e}"] {
+				let mut value = source();
+				value["registry"][0]["properties"]["countryName"][key] =
+					Value::String(invalid.into());
+				assert_eq!(check(&value).unwrap_err(), "Invalid complete country names");
+			}
+		}
+		let mut value = source();
+		value["registry"][0]["properties"]
+			.as_object_mut()
+			.unwrap()
+			.shift_remove("genesisHash");
+		assert!(check(&value).is_err());
 	}
 }
