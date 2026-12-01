@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! Enumerations of well-known CC58 account types and tokens used in the Polkadot ecosystem.
+//! 从CC58国家登记表生成Rust公开接口。 / Generate Rust interfaces from the CC58 country registry.
 use proc_macro2::Ident;
 use quote::{format_ident, quote};
 use serde::Deserialize;
@@ -27,8 +27,6 @@ use unicode_xid::UnicodeXID;
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Registry {
-	#[serde(rename = "specification")]
-	_specification: String,
 	#[serde(rename = "schema")]
 	_schema: serde_json::Value,
 	registry: Vec<ChainEntry>,
@@ -69,6 +67,12 @@ impl Registry {
 		let (mut formats, mut ids, mut hashes, mut variants, mut symbols) =
 			(BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
 		for row in &self.registry {
+			let names = &row.country_name;
+			if [&names.full_name, &names.short_name, &names.full_name_zh, &names.short_name_zh,
+				&names.full_name_en, &names.short_name_en].iter().any(|value|
+					value.trim().is_empty() || value.trim() != value.as_str() || value.chars().any(|c| c.is_control() || matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'))) {
+				return Err("Invalid complete country names".into());
+			}
 			let parts: Vec<_> = row._description.split(" / ").collect();
 			if parts.len() != 2 || parts.iter().any(|part| part.trim().is_empty()) {
 				return Err("Invalid bilingual description".into());
@@ -166,6 +170,7 @@ struct ChainEntry {
 	chain_type: String,
 	protocol_id: String,
 	country_code: String,
+	country_name: CountryName,
 	#[serde(deserialize_with = "Option::deserialize")]
 	genesis_hash: Option<String>,
 	properties: EntryProperties,
@@ -181,6 +186,17 @@ struct EntryProperties {
 	token_symbol: Option<String>,
 	#[serde(deserialize_with = "Option::deserialize")]
 	token_decimals: Option<u8>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+struct CountryName {
+	full_name: String,
+	short_name: String,
+	full_name_zh: String,
+	short_name_zh: String,
+	full_name_en: String,
+	short_name_en: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -209,6 +225,7 @@ impl ChainEntry {
 			self;
 		let EntryProperties { cc58_format, token_symbol, token_decimals } = &self.properties;
 		let EntryAlgorithms { transaction, finality } = &self.signature_algorithms;
+		let CountryName { full_name, short_name, full_name_zh, short_name_zh, full_name_en, short_name_en } = &self.country_name;
 		let genesis_hash =
 			genesis_hash.as_ref().map_or_else(|| quote!(None), |hash| quote!(Some(#hash)));
 		let token_symbol = token_symbol
@@ -220,6 +237,7 @@ impl ChainEntry {
 			RegistryEntry {
 				name: #name, id: #id, chain_type: #chain_type, protocol_id: #protocol_id,
 				country_code: #country_code, genesis_hash: #genesis_hash,
+				country_name: CountryName { full_name: #full_name, short_name: #short_name, full_name_zh: #full_name_zh, short_name_zh: #short_name_zh, full_name_en: #full_name_en, short_name_en: #short_name_en },
 				properties: RegistryProperties { cc58_format: #cc58_format, token_symbol: #token_symbol, token_decimals: #token_decimals },
 				signature_algorithms: SignatureAlgorithms { transaction: &[#(#transaction),*], finality: &[#(#finality),*] },
 				website: #website,
@@ -386,12 +404,12 @@ fn create_cc58(json: &str) -> Result<proc_macro2::TokenStream, String> {
 }
 
 fn main() {
-	println!("cargo:rerun-if-changed=build.rs");
-	println!("cargo:rerun-if-changed=cc58-registry.json");
+	println!("cargo:rerun-if-changed=src/build.rs");
+	println!("cargo:rerun-if-changed=cc58.json");
 
 	let out_dir = env::var_os("OUT_DIR").expect("OUT_DIR should exist");
 
-	let code = match create_cc58(include_str!("cc58-registry.json")) {
+	let code = match create_cc58(include_str!("../cc58.json")) {
 		Ok(result) => result.to_string(),
 		Err(msg) => {
 			eprintln!("failed to generate code from json: {}", &msg);

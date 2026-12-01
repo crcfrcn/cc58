@@ -19,6 +19,7 @@ export interface RegistryEntry {
   chainType: 'Live' | 'Development' | 'Local';
   protocolId: string;
   countryCode: string;
+  countryName: CountryName;
   genesisHash: string | null;
   properties: {
     cc58Format: number;
@@ -33,3 +34,12 @@ export interface RegistryEntry {
 }
 
 export type Registry = RegistryEntry[];
+
+export interface CountryName {
+  full_name: string;
+  short_name: string;
+  full_name_zh: string;
+  short_name_zh: string;
+  full_name_en: string;
+  short_name_en: string;
+}

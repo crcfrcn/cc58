@@ -28,6 +28,8 @@ pub struct RegistryEntry {
 	pub protocol_id: &'static str,
 	/// Two-letter country code.
 	pub country_code: &'static str,
+	/// Complete native, Chinese and English country names.
+	pub country_name: CountryName,
 	/// Frozen genesis hash, or None until available.
 	pub genesis_hash: Option<&'static str>,
 	/// Address and native token properties.
@@ -36,6 +38,23 @@ pub struct RegistryEntry {
 	pub signature_algorithms: SignatureAlgorithms,
 	/// Official website.
 	pub website: &'static str,
+}
+
+/// Country names use the same six fields as CitizenChain primitives.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CountryName {
+	/// 本国语言全称。 / Native full name.
+	pub full_name: &'static str,
+	/// 本国语言简称。 / Native short name.
+	pub short_name: &'static str,
+	/// 中文全称。 / Chinese full name.
+	pub full_name_zh: &'static str,
+	/// 中文简称。 / Chinese short name.
+	pub short_name_zh: &'static str,
+	/// 英文全称。 / English full name.
+	pub full_name_en: &'static str,
+	/// 英文简称。 / English short name.
+	pub short_name_en: &'static str,
 }
 
 /// Properties shared with the chain spec.

@@ -1,8 +1,9 @@
 [package]
 name = "cc58"
 authors = ["Parity Technologies <admin@parity.io>"]
-version = "1.53.0"
+version = "1.51.4"
 edition = "2021"
+build = "src/build.rs"
 description = "CC58 registry for CitizenChain networks; CC58-compatible wire format"
 license = "Apache-2.0"
 repository = "https://github.com/crcfrcn/cc58"
@@ -21,3 +22,7 @@ serde_json = { version = "1.0.79", default-features = false, features = ["std"] 
 proc-macro2 = "1.0.36"
 Inflector = { version = "0.11.4", default-features = false }
 unicode-xid = "0.2.2"
+
+[[bench]]
+name = "benches"
+path = "src/benches.rs"

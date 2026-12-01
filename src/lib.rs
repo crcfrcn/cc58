@@ -28,7 +28,7 @@ mod token;
 pub use address_format::{from_address_format, Cc58AddressFormat};
 pub use error::ParseError;
 pub use registry::{
-	from_known_address_format, Cc58AddressFormatRegistry, RegistryEntry, RegistryProperties,
+	from_known_address_format, Cc58AddressFormatRegistry, CountryName, RegistryEntry, RegistryProperties,
 	SignatureAlgorithms, TokenRegistry, REGISTRY, RETIRED_PREFIXES,
 };
 pub use token::{Token, TokenAmount};

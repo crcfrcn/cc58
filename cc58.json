@@ -1,5 +1,4 @@
 {
-  "specification": "https://github.com/crcfrcn/cc58#address-format",
   "schema": {
     "description": "国家记录的双语简介，仅作说明 / Bilingual country entry description, for documentation only.",
     "name": "链名称 / Chain name.",
@@ -17,7 +16,15 @@
       "transaction": "原生交易签名算法；实际权限由链上规则决定 / Native transaction signature algorithms; authorization follows on-chain rules.",
       "finality": "最终性证明签名算法 / Finality proof signature algorithms."
     },
-    "website": "关联的官方网站 / Associated official website."
+    "website": "关联的官方网站 / Associated official website.",
+    "countryName": {
+      "full_name": "本国语言全称 / Native full name.",
+      "short_name": "本国语言简称 / Native short name.",
+      "full_name_zh": "中文全称 / Chinese full name.",
+      "short_name_zh": "中文简称 / Chinese short name.",
+      "full_name_en": "英文全称 / English full name.",
+      "short_name_en": "英文简称 / English short name."
+    }
   },
   "registry": [
     {
@@ -42,7 +49,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.crcfrcn.com"
+      "website": "https://www.crcfrcn.com",
+      "countryName": {
+        "full_name": "中华民族联邦共和国",
+        "short_name": "中华联邦",
+        "full_name_zh": "中华民族联邦共和国",
+        "short_name_zh": "中华联邦",
+        "full_name_en": "Federal Republic of the Chinese Nation",
+        "short_name_en": "Chinese Federation"
+      }
     },
     {
       "description": "United States (US); CC58 1; US Dollar (USD). / 美国公民链；编号1；美元USD。",
@@ -66,7 +81,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.federalreserve.gov/"
+      "website": "https://www.federalreserve.gov/",
+      "countryName": {
+        "full_name": "United States of America",
+        "short_name": "United States",
+        "full_name_zh": "美利坚合众国",
+        "short_name_zh": "美国",
+        "full_name_en": "United States of America",
+        "short_name_en": "United States"
+      }
     },
     {
       "description": "Canada (CA); CC58 2; Canadian Dollar (CAD). / 加拿大公民链；编号2；加拿大元CAD。",
@@ -90,7 +113,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankofcanada.ca/"
+      "website": "https://www.bankofcanada.ca/",
+      "countryName": {
+        "full_name": "Canada",
+        "short_name": "Canada",
+        "full_name_zh": "加拿大",
+        "short_name_zh": "加拿大",
+        "full_name_en": "Canada",
+        "short_name_en": "Canada"
+      }
     },
     {
       "description": "United Kingdom (GB); CC58 3; British Pound (GBP). / 英国公民链；编号3；英镑GBP。",
@@ -114,7 +145,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankofengland.co.uk/"
+      "website": "https://www.bankofengland.co.uk/",
+      "countryName": {
+        "full_name": "United Kingdom of Great Britain and Northern Ireland",
+        "short_name": "United Kingdom",
+        "full_name_zh": "大不列颠及北爱尔兰联合王国",
+        "short_name_zh": "英国",
+        "full_name_en": "United Kingdom of Great Britain and Northern Ireland",
+        "short_name_en": "United Kingdom"
+      }
     },
     {
       "description": "Deutschland (DE); CC58 4; Deutsche Mark (DEM). / 德国公民链；编号4；德国马克DEM。",
@@ -138,7 +177,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bundesbank.de/en"
+      "website": "https://www.bundesbank.de/en",
+      "countryName": {
+        "full_name": "Bundesrepublik Deutschland",
+        "short_name": "Deutschland",
+        "full_name_zh": "德意志联邦共和国",
+        "short_name_zh": "德国",
+        "full_name_en": "Federal Republic of Germany",
+        "short_name_en": "Germany"
+      }
     },
     {
       "description": "France (FR); CC58 5; franc français (FRF). / 法国公民链；编号5；法国法郎FRF。",
@@ -162,7 +209,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.banque-france.fr/en"
+      "website": "https://www.banque-france.fr/en",
+      "countryName": {
+        "full_name": "République française",
+        "short_name": "France",
+        "full_name_zh": "法兰西共和国",
+        "short_name_zh": "法国",
+        "full_name_en": "French Republic",
+        "short_name_en": "France"
+      }
     },
     {
       "description": "New Zealand (NZ); CC58 6; New Zealand Dollar (NZD). / 新西兰公民链；编号6；新西兰元NZD。",
@@ -186,7 +241,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbnz.govt.nz/"
+      "website": "https://www.rbnz.govt.nz/",
+      "countryName": {
+        "full_name": "New Zealand",
+        "short_name": "New Zealand",
+        "full_name_zh": "新西兰",
+        "short_name_zh": "新西兰",
+        "full_name_en": "New Zealand",
+        "short_name_en": "New Zealand"
+      }
     },
     {
       "description": "Australia (AU); CC58 7; Australian Dollar (AUD). / 澳大利亚公民链；编号7；澳大利亚元AUD。",
@@ -210,7 +273,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rba.gov.au/"
+      "website": "https://www.rba.gov.au/",
+      "countryName": {
+        "full_name": "Commonwealth of Australia",
+        "short_name": "Australia",
+        "full_name_zh": "澳大利亚联邦",
+        "short_name_zh": "澳大利亚",
+        "full_name_en": "Commonwealth of Australia",
+        "short_name_en": "Australia"
+      }
     },
     {
       "description": "日本 (JP); CC58 8; 日本円 (JPY). / 日本公民链；编号8；日元JPY。",
@@ -234,7 +305,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.boj.or.jp/en/"
+      "website": "https://www.boj.or.jp/en/",
+      "countryName": {
+        "full_name": "日本",
+        "short_name": "日本",
+        "full_name_zh": "日本国",
+        "short_name_zh": "日本",
+        "full_name_en": "Japan",
+        "short_name_en": "Japan"
+      }
     },
     {
       "description": "대한민국 (KR); CC58 9; 대한민국 원 (KRW). / 韩国公民链；编号9；韩元KRW。",
@@ -258,7 +337,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bok.or.kr/eng/main/main.do"
+      "website": "https://www.bok.or.kr/eng/main/main.do",
+      "countryName": {
+        "full_name": "대한민국",
+        "short_name": "한국",
+        "full_name_zh": "大韩民国",
+        "short_name_zh": "韩国",
+        "full_name_en": "Republic of Korea",
+        "short_name_en": "South Korea"
+      }
     },
     {
       "description": "Singapore (SG); CC58 10; Singapore Dollar (SGD). / 新加坡公民链；编号10；新加坡元SGD。",
@@ -282,7 +369,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.mas.gov.sg/"
+      "website": "https://www.mas.gov.sg/",
+      "countryName": {
+        "full_name": "Republic of Singapore",
+        "short_name": "Singapore",
+        "full_name_zh": "新加坡共和国",
+        "short_name_zh": "新加坡",
+        "full_name_en": "Republic of Singapore",
+        "short_name_en": "Singapore"
+      }
     },
     {
       "description": "Brasil (BR); CC58 11; Real brasileiro (BRL). / 巴西公民链；编号11；巴西雷亚尔BRL。",
@@ -306,7 +401,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcb.gov.br/en"
+      "website": "https://www.bcb.gov.br/en",
+      "countryName": {
+        "full_name": "República Federativa do Brasil",
+        "short_name": "Brasil",
+        "full_name_zh": "巴西联邦共和国",
+        "short_name_zh": "巴西",
+        "full_name_en": "Federative Republic of Brazil",
+        "short_name_en": "Brazil"
+      }
     },
     {
       "description": "Chile (CL); CC58 12; peso chileno (CLP). / 智利公民链；编号12；智利比索CLP。",
@@ -330,7 +433,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcentral.cl/en/"
+      "website": "https://www.bcentral.cl/en/",
+      "countryName": {
+        "full_name": "República de Chile",
+        "short_name": "Chile",
+        "full_name_zh": "智利共和国",
+        "short_name_zh": "智利",
+        "full_name_en": "Republic of Chile",
+        "short_name_en": "Chile"
+      }
     },
     {
       "description": "Argentina (AR); CC58 13; peso argentino (ARS). / 阿根廷公民链；编号13；阿根廷比索ARS。",
@@ -354,7 +465,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcra.gob.ar/"
+      "website": "https://www.bcra.gob.ar/",
+      "countryName": {
+        "full_name": "República Argentina",
+        "short_name": "Argentina",
+        "full_name_zh": "阿根廷共和国",
+        "short_name_zh": "阿根廷",
+        "full_name_en": "Argentine Republic",
+        "short_name_en": "Argentina"
+      }
     },
     {
       "description": "भारत (IN); CC58 14; भारतीय रुपया (INR). / 印度公民链；编号14；印度卢比INR。",
@@ -378,7 +497,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbi.org.in/"
+      "website": "https://www.rbi.org.in/",
+      "countryName": {
+        "full_name": "भारत गणराज्य",
+        "short_name": "भारत",
+        "full_name_zh": "印度共和国",
+        "short_name_zh": "印度",
+        "full_name_en": "Republic of India",
+        "short_name_en": "India"
+      }
     },
     {
       "description": "ไทย (TH); CC58 15; บาท (THB). / 泰国公民链；编号15；泰铢THB。",
@@ -402,7 +529,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bot.or.th/en/home.html"
+      "website": "https://www.bot.or.th/en/home.html",
+      "countryName": {
+        "full_name": "ราชอาณาจักรไทย",
+        "short_name": "ประเทศไทย",
+        "full_name_zh": "泰王国",
+        "short_name_zh": "泰国",
+        "full_name_en": "Kingdom of Thailand",
+        "short_name_en": "Thailand"
+      }
     },
     {
       "description": "Indonesia (ID); CC58 16; Rupiah Indonesia (IDR). / 印度尼西亚公民链；编号16；印度尼西亚盾IDR。",
@@ -426,7 +561,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bi.go.id/en/"
+      "website": "https://www.bi.go.id/en/",
+      "countryName": {
+        "full_name": "Republik Indonesia",
+        "short_name": "Indonesia",
+        "full_name_zh": "印度尼西亚共和国",
+        "short_name_zh": "印度尼西亚",
+        "full_name_en": "Republic of Indonesia",
+        "short_name_en": "Indonesia"
+      }
     },
     {
       "description": "المملكة العربية السعودية (SA); CC58 17; ريال سعودي (SAR). / 沙特阿拉伯公民链；编号17；沙特里亚尔SAR。",
@@ -450,7 +593,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.sama.gov.sa/en-US/Pages/default.aspx"
+      "website": "https://www.sama.gov.sa/en-US/Pages/default.aspx",
+      "countryName": {
+        "full_name": "المملكة العربية السعودية",
+        "short_name": "العربية السعودية",
+        "full_name_zh": "沙特阿拉伯王国",
+        "short_name_zh": "沙特阿拉伯",
+        "full_name_en": "Kingdom of Saudi Arabia",
+        "short_name_en": "Saudi Arabia"
+      }
     },
     {
       "description": "ایران (IR); CC58 18; ریال ایران (IRR). / 伊朗公民链；编号18；伊朗里亚尔IRR。",
@@ -474,7 +625,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbi.ir/default_en.aspx"
+      "website": "https://www.cbi.ir/default_en.aspx",
+      "countryName": {
+        "full_name": "جمهوری اسلامی ایران",
+        "short_name": "ایران",
+        "full_name_zh": "伊朗伊斯兰共和国",
+        "short_name_zh": "伊朗",
+        "full_name_en": "Islamic Republic of Iran",
+        "short_name_en": "Iran"
+      }
     },
     {
       "description": "الإمارات العربية المتحدة (AE); CC58 19; درهم إماراتي (AED). / 阿拉伯联合酋长国公民链；编号19；阿联酋迪拉姆AED。",
@@ -498,7 +657,15 @@
           "ed25519"
         ]
       },
-      "website": "https://centralbank.ae/en/"
+      "website": "https://centralbank.ae/en/",
+      "countryName": {
+        "full_name": "الإمارات العربية المتحدة",
+        "short_name": "دولة الإمارات العربية المتحدة",
+        "full_name_zh": "阿拉伯联合酋长国",
+        "short_name_zh": "阿拉伯联合酋长国",
+        "full_name_en": "United Arab Emirates",
+        "short_name_en": "United Arab Emirates"
+      }
     },
     {
       "description": "مصر (EG); CC58 20; جنيه مصري (EGP). / 埃及公民链；编号20；埃及镑EGP。",
@@ -522,7 +689,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbe.org.eg/en/"
+      "website": "https://www.cbe.org.eg/en/",
+      "countryName": {
+        "full_name": "جمهورية مصر العربية",
+        "short_name": "مصر",
+        "full_name_zh": "阿拉伯埃及共和国",
+        "short_name_zh": "埃及",
+        "full_name_en": "Arab Republic of Egypt",
+        "short_name_en": "Egypt"
+      }
     },
     {
       "description": "iNingizimu Afrika (ZA); CC58 21; i-South African Rand (ZAR). / 南非公民链；编号21；南非兰特ZAR。",
@@ -546,7 +721,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.resbank.co.za/en/home"
+      "website": "https://www.resbank.co.za/en/home",
+      "countryName": {
+        "full_name": "Republic of South Africa",
+        "short_name": "South Africa",
+        "full_name_zh": "南非共和国",
+        "short_name_zh": "南非",
+        "full_name_en": "Republic of South Africa",
+        "short_name_en": "South Africa"
+      }
     },
     {
       "description": "المغرب (MA); CC58 22; درهم مغربي (MAD). / 摩洛哥公民链；编号22；摩洛哥迪拉姆MAD。",
@@ -570,7 +753,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bkam.ma/"
+      "website": "https://www.bkam.ma/",
+      "countryName": {
+        "full_name": "المملكة المغربية",
+        "short_name": "المغرب",
+        "full_name_zh": "摩洛哥王国",
+        "short_name_zh": "摩洛哥",
+        "full_name_en": "Kingdom of Morocco",
+        "short_name_en": "Morocco"
+      }
     },
     {
       "description": "Andorra (AD); CC58 23; pesseta andorrana (ADP). / 安道尔公民链；编号23；安道尔比塞塔ADP。",
@@ -594,7 +785,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.afa.ad/"
+      "website": "https://www.afa.ad/",
+      "countryName": {
+        "full_name": "Principat d'Andorra",
+        "short_name": "Andorra",
+        "full_name_zh": "安道尔公国",
+        "short_name_zh": "安道尔",
+        "full_name_en": "Principality of Andorra",
+        "short_name_en": "Andorra"
+      }
     },
     {
       "description": "افغانستان (AF); CC58 24; افغانۍ (AFN). / 阿富汗公民链；编号24；阿富汗尼AFN。",
@@ -618,7 +817,15 @@
           "ed25519"
         ]
       },
-      "website": "https://dab.gov.af/"
+      "website": "https://dab.gov.af/",
+      "countryName": {
+        "full_name": "جمهوری اسلامی افغانستان",
+        "short_name": "افغانستان",
+        "full_name_zh": "阿富汗伊斯兰共和国",
+        "short_name_zh": "阿富汗",
+        "full_name_en": "Islamic Republic of Afghanistan",
+        "short_name_en": "Afghanistan"
+      }
     },
     {
       "description": "Shqipëri (AL); CC58 25; Leku shqiptar (ALL). / 阿尔巴尼亚公民链；编号25；阿尔巴尼亚列克ALL。",
@@ -642,7 +849,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankofalbania.org/"
+      "website": "https://www.bankofalbania.org/",
+      "countryName": {
+        "full_name": "Republika e Shqipërisë",
+        "short_name": "Shqipëria",
+        "full_name_zh": "阿尔巴尼亚共和国",
+        "short_name_zh": "阿尔巴尼亚",
+        "full_name_en": "Republic of Albania",
+        "short_name_en": "Albania"
+      }
     },
     {
       "description": "Հայաստան (AM); CC58 26; հայկական դրամ (AMD). / 亚美尼亚公民链；编号26；亚美尼亚德拉姆AMD。",
@@ -666,7 +881,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cba.am/"
+      "website": "https://www.cba.am/",
+      "countryName": {
+        "full_name": "Հայաստանի Հանրապետություն",
+        "short_name": "Հայաստան",
+        "full_name_zh": "亚美尼亚共和国",
+        "short_name_zh": "亚美尼亚",
+        "full_name_en": "Republic of Armenia",
+        "short_name_en": "Armenia"
+      }
     },
     {
       "description": "Angola (AO); CC58 27; Kwanza angolano (AOA). / 安哥拉公民链；编号27；安哥拉宽扎AOA。",
@@ -690,7 +913,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bna.ao/"
+      "website": "https://www.bna.ao/",
+      "countryName": {
+        "full_name": "República de Angola",
+        "short_name": "Angola",
+        "full_name_zh": "安哥拉共和国",
+        "short_name_zh": "安哥拉",
+        "full_name_en": "Republic of Angola",
+        "short_name_en": "Angola"
+      }
     },
     {
       "description": "Österreich (AT); CC58 28; Österreichischer Schilling (ATS). / 奥地利公民链；编号28；奥地利先令ATS。",
@@ -714,7 +945,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.oenb.at/"
+      "website": "https://www.oenb.at/",
+      "countryName": {
+        "full_name": "Republik Österreich",
+        "short_name": "Österreich",
+        "full_name_zh": "奥地利共和国",
+        "short_name_zh": "奥地利",
+        "full_name_en": "Republic of Austria",
+        "short_name_en": "Austria"
+      }
     },
     {
       "description": "Azərbaycan (AZ); CC58 29; Azərbaycan Manatı (AZN). / 阿塞拜疆公民链；编号29；阿塞拜疆马纳特AZN。",
@@ -738,7 +977,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbar.az/"
+      "website": "https://www.cbar.az/",
+      "countryName": {
+        "full_name": "Azərbaycan Respublikası",
+        "short_name": "Azərbaycan",
+        "full_name_zh": "阿塞拜疆共和国",
+        "short_name_zh": "阿塞拜疆",
+        "full_name_en": "Republic of Azerbaijan",
+        "short_name_en": "Azerbaijan"
+      }
     },
     {
       "description": "Bosna i Hercegovina (BA); CC58 30; Bosanskohercegovačka konvertibilna marka (BAM). / 波斯尼亚和黑塞哥维那公民链；编号30；波斯尼亚-黑塞哥维那可兑换马克BAM。",
@@ -762,7 +1009,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbbh.ba/"
+      "website": "https://www.cbbh.ba/",
+      "countryName": {
+        "full_name": "Bosna i Hercegovina",
+        "short_name": "Bosna i Hercegovina",
+        "full_name_zh": "波斯尼亚和黑塞哥维那",
+        "short_name_zh": "波斯尼亚和黑塞哥维那",
+        "full_name_en": "Bosnia and Herzegovina",
+        "short_name_en": "Bosnia and Herzegovina"
+      }
     },
     {
       "description": "Barbados (BB); CC58 31; Barbadian Dollar (BBD). / 巴巴多斯公民链；编号31；巴巴多斯元BBD。",
@@ -786,7 +1041,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.org.bb/"
+      "website": "https://www.centralbank.org.bb/",
+      "countryName": {
+        "full_name": "Barbados",
+        "short_name": "Barbados",
+        "full_name_zh": "巴巴多斯",
+        "short_name_zh": "巴巴多斯",
+        "full_name_en": "Barbados",
+        "short_name_en": "Barbados"
+      }
     },
     {
       "description": "বাংলাদেশ (BD); CC58 32; বাংলাদেশী টাকা (BDT). / 孟加拉国公民链；编号32；孟加拉塔卡BDT。",
@@ -810,7 +1073,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bb.org.bd/"
+      "website": "https://www.bb.org.bd/",
+      "countryName": {
+        "full_name": "বাংলাদেশ গণপ্রজাতন্ত্রী",
+        "short_name": "বাংলাদেশ",
+        "full_name_zh": "孟加拉人民共和国",
+        "short_name_zh": "孟加拉国",
+        "full_name_en": "People's Republic of Bangladesh",
+        "short_name_en": "Bangladesh"
+      }
     },
     {
       "description": "België (BE); CC58 33; Belgische frank (BEF). / 比利时公民链；编号33；比利时法郎BEF。",
@@ -834,7 +1105,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbb.be/"
+      "website": "https://www.nbb.be/",
+      "countryName": {
+        "full_name": "Koninkrijk België",
+        "short_name": "België",
+        "full_name_zh": "比利时王国",
+        "short_name_zh": "比利时",
+        "full_name_en": "Kingdom of Belgium",
+        "short_name_en": "Belgium"
+      }
     },
     {
       "description": "България (BG); CC58 34; Български лев (BGN). / 保加利亚公民链；编号34；保加利亚列弗BGN。",
@@ -858,7 +1137,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bnb.bg/"
+      "website": "https://www.bnb.bg/",
+      "countryName": {
+        "full_name": "Република България",
+        "short_name": "България",
+        "full_name_zh": "保加利亚共和国",
+        "short_name_zh": "保加利亚",
+        "full_name_en": "Republic of Bulgaria",
+        "short_name_en": "Bulgaria"
+      }
     },
     {
       "description": "البحرين (BH); CC58 35; دينار بحريني (BHD). / 巴林公民链；编号35；巴林第纳尔BHD。",
@@ -882,7 +1169,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbb.gov.bh/"
+      "website": "https://www.cbb.gov.bh/",
+      "countryName": {
+        "full_name": "مملكة البحرين",
+        "short_name": "البحرين",
+        "full_name_zh": "巴林王国",
+        "short_name_zh": "巴林",
+        "full_name_en": "Kingdom of Bahrain",
+        "short_name_en": "Bahrain"
+      }
     },
     {
       "description": "Uburundi (BI); CC58 36; Ifaranga ry’Uburundi (BIF). / 布隆迪公民链；编号36；布隆迪法郎BIF。",
@@ -906,7 +1201,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.brb.bi/"
+      "website": "https://www.brb.bi/",
+      "countryName": {
+        "full_name": "Republika y'Uburundi",
+        "short_name": "Uburundi",
+        "full_name_zh": "布隆迪共和国",
+        "short_name_zh": "布隆迪",
+        "full_name_en": "Republic of Burundi",
+        "short_name_en": "Burundi"
+      }
     },
     {
       "description": "Brunei (BN); CC58 37; Dolar Brunei (BND). / 文莱公民链；编号37；文莱元BND。",
@@ -930,7 +1233,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bdcb.gov.bn/"
+      "website": "https://www.bdcb.gov.bn/",
+      "countryName": {
+        "full_name": "Nation of Brunei, Abode Damai",
+        "short_name": "Negara Brunei Darussalam",
+        "full_name_zh": "文莱和平之国",
+        "short_name_zh": "文莱",
+        "full_name_en": "Nation of Brunei, Abode of Peace",
+        "short_name_en": "Brunei"
+      }
     },
     {
       "description": "Bolivia (BO); CC58 38; boliviano (BOB). / 玻利维亚公民链；编号38；玻利维亚诺BOB。",
@@ -954,7 +1265,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcb.gob.bo/"
+      "website": "https://www.bcb.gob.bo/",
+      "countryName": {
+        "full_name": "Estado Plurinacional de Bolivia",
+        "short_name": "Bolivia",
+        "full_name_zh": "多民族玻利维亚国",
+        "short_name_zh": "玻利维亚",
+        "full_name_en": "Plurinational State of Bolivia",
+        "short_name_en": "Bolivia"
+      }
     },
     {
       "description": "Bahamas (BS); CC58 39; Bahamian Dollar (BSD). / 巴哈马公民链；编号39；巴哈马元BSD。",
@@ -978,7 +1297,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbankbahamas.com/"
+      "website": "https://www.centralbankbahamas.com/",
+      "countryName": {
+        "full_name": "Commonwealth of the Bahamas",
+        "short_name": "Bahamas",
+        "full_name_zh": "巴哈马联邦",
+        "short_name_zh": "巴哈马",
+        "full_name_en": "Commonwealth of the Bahamas",
+        "short_name_en": "Bahamas"
+      }
     },
     {
       "description": "འབྲུག (BT); CC58 40; དངུལ་ཀྲམ (BTN). / 不丹公民链；编号40；不丹努尔特鲁姆BTN。",
@@ -1002,7 +1329,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rma.org.bt/"
+      "website": "https://www.rma.org.bt/",
+      "countryName": {
+        "full_name": "འབྲུག་རྒྱལ་ཁབ་",
+        "short_name": "འབྲུག་ཡུལ་",
+        "full_name_zh": "不丹王国",
+        "short_name_zh": "不丹",
+        "full_name_en": "Kingdom of Bhutan",
+        "short_name_en": "Bhutan"
+      }
     },
     {
       "description": "Botswana (BW); CC58 41; BWP. / 博茨瓦纳公民链；编号41；博茨瓦纳普拉BWP。",
@@ -1026,7 +1361,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankofbotswana.bw/"
+      "website": "https://www.bankofbotswana.bw/",
+      "countryName": {
+        "full_name": "Lefatshe la Botswana",
+        "short_name": "Botswana",
+        "full_name_zh": "博茨瓦纳共和国",
+        "short_name_zh": "博茨瓦纳",
+        "full_name_en": "Republic of Botswana",
+        "short_name_en": "Botswana"
+      }
     },
     {
       "description": "Беларусь (BY); CC58 42; беларускі рубель (BYN). / 白俄罗斯公民链；编号42；白俄罗斯卢布BYN。",
@@ -1050,7 +1393,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbrb.by/"
+      "website": "https://www.nbrb.by/",
+      "countryName": {
+        "full_name": "Рэспубліка Беларусь",
+        "short_name": "Белару́сь",
+        "full_name_zh": "白俄罗斯共和国",
+        "short_name_zh": "白俄罗斯",
+        "full_name_en": "Republic of Belarus",
+        "short_name_en": "Belarus"
+      }
     },
     {
       "description": "Belize (BZ); CC58 43; Belize Dollar (BZD). / 伯利兹公民链；编号43；伯利兹元BZD。",
@@ -1074,7 +1425,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.org.bz/"
+      "website": "https://www.centralbank.org.bz/",
+      "countryName": {
+        "full_name": "Belize",
+        "short_name": "Belize",
+        "full_name_zh": "伯利兹",
+        "short_name_zh": "伯利兹",
+        "full_name_en": "Belize",
+        "short_name_en": "Belize"
+      }
     },
     {
       "description": "Congo-Kinshasa (CD); CC58 44; franc congolais (CDF). / 刚果（金）公民链；编号44；刚果法郎CDF。",
@@ -1098,7 +1457,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcc.cd/"
+      "website": "https://www.bcc.cd/",
+      "countryName": {
+        "full_name": "République démocratique du Congo",
+        "short_name": "RD Congo",
+        "full_name_zh": "刚果民主共和国",
+        "short_name_zh": "民主刚果",
+        "full_name_en": "Democratic Republic of the Congo",
+        "short_name_en": "DR Congo"
+      }
     },
     {
       "description": "Schweiz (CH); CC58 45; Schweizer Franken (CHF). / 瑞士公民链；编号45；瑞士法郎CHF。",
@@ -1122,7 +1489,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.snb.ch/"
+      "website": "https://www.snb.ch/",
+      "countryName": {
+        "full_name": "Schweizerische Eidgenossenschaft",
+        "short_name": "Schweiz",
+        "full_name_zh": "瑞士联邦",
+        "short_name_zh": "瑞士",
+        "full_name_en": "Swiss Confederation",
+        "short_name_en": "Switzerland"
+      }
     },
     {
       "description": "Colombia (CO); CC58 46; peso colombiano (COP). / 哥伦比亚公民链；编号46；哥伦比亚比索COP。",
@@ -1146,7 +1521,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.banrep.gov.co/"
+      "website": "https://www.banrep.gov.co/",
+      "countryName": {
+        "full_name": "República de Colombia",
+        "short_name": "Colombia",
+        "full_name_zh": "哥伦比亚共和国",
+        "short_name_zh": "哥伦比亚",
+        "full_name_en": "Republic of Colombia",
+        "short_name_en": "Colombia"
+      }
     },
     {
       "description": "Costa Rica (CR); CC58 47; colón costarricense (CRC). / 哥斯达黎加公民链；编号47；哥斯达黎加科朗CRC。",
@@ -1170,7 +1553,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bccr.fi.cr/"
+      "website": "https://www.bccr.fi.cr/",
+      "countryName": {
+        "full_name": "República de Costa Rica",
+        "short_name": "Costa Rica",
+        "full_name_zh": "哥斯达黎加共和国",
+        "short_name_zh": "哥斯达黎加",
+        "full_name_en": "Republic of Costa Rica",
+        "short_name_en": "Costa Rica"
+      }
     },
     {
       "description": "Cuba (CU); CC58 48; peso cubano (CUP). / 古巴公民链；编号48；古巴比索CUP。",
@@ -1194,7 +1585,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bc.gob.cu/"
+      "website": "https://www.bc.gob.cu/",
+      "countryName": {
+        "full_name": "República de Cuba",
+        "short_name": "Cuba",
+        "full_name_zh": "古巴共和国",
+        "short_name_zh": "古巴",
+        "full_name_en": "Republic of Cuba",
+        "short_name_en": "Cuba"
+      }
     },
     {
       "description": "Cabo Verde (CV); CC58 49; Escudo cabo-verdiano (CVE). / 佛得角公民链；编号49；佛得角埃斯库多CVE。",
@@ -1218,7 +1617,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcv.cv/"
+      "website": "https://www.bcv.cv/",
+      "countryName": {
+        "full_name": "República de Cabo Verde",
+        "short_name": "Cabo Verde",
+        "full_name_zh": "佛得角共和国",
+        "short_name_zh": "佛得角",
+        "full_name_en": "Republic of Cabo Verde",
+        "short_name_en": "Cape Verde"
+      }
     },
     {
       "description": "Κύπρος (CY); CC58 50; Λίρα Κύπρου (CYP). / 塞浦路斯公民链；编号50；塞浦路斯镑CYP。",
@@ -1242,7 +1649,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.cy/"
+      "website": "https://www.centralbank.cy/",
+      "countryName": {
+        "full_name": "Δημοκρατία της Κύπρος",
+        "short_name": "Κύπρος",
+        "full_name_zh": "塞浦路斯共和国",
+        "short_name_zh": "塞浦路斯",
+        "full_name_en": "Republic of Cyprus",
+        "short_name_en": "Cyprus"
+      }
     },
     {
       "description": "Česko (CZ); CC58 51; česká koruna (CZK). / 捷克公民链；编号51；捷克克朗CZK。",
@@ -1266,7 +1681,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cnb.cz/"
+      "website": "https://www.cnb.cz/",
+      "countryName": {
+        "full_name": "Česká republika",
+        "short_name": "Česko",
+        "full_name_zh": "捷克共和国",
+        "short_name_zh": "捷克",
+        "full_name_en": "Czech Republic",
+        "short_name_en": "Czechia"
+      }
     },
     {
       "description": "Djibouti (DJ); CC58 52; franc djiboutien (DJF). / 吉布提公民链；编号52；吉布提法郎DJF。",
@@ -1290,7 +1713,15 @@
           "ed25519"
         ]
       },
-      "website": "https://banque-centrale.dj/"
+      "website": "https://banque-centrale.dj/",
+      "countryName": {
+        "full_name": "République de Djibouti",
+        "short_name": "Djibouti",
+        "full_name_zh": "吉布提共和国",
+        "short_name_zh": "吉布提",
+        "full_name_en": "Republic of Djibouti",
+        "short_name_en": "Djibouti"
+      }
     },
     {
       "description": "Danmark (DK); CC58 53; dansk krone (DKK). / 丹麦公民链；编号53；丹麦克朗DKK。",
@@ -1314,7 +1745,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nationalbanken.dk/"
+      "website": "https://www.nationalbanken.dk/",
+      "countryName": {
+        "full_name": "Kongeriget Danmark",
+        "short_name": "Danmark",
+        "full_name_zh": "丹麦王国",
+        "short_name_zh": "丹麦",
+        "full_name_en": "Kingdom of Denmark",
+        "short_name_en": "Denmark"
+      }
     },
     {
       "description": "República Dominicana (DO); CC58 54; peso dominicano (DOP). / 多米尼加共和国公民链；编号54；多米尼加比索DOP。",
@@ -1338,7 +1777,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bancentral.gov.do/"
+      "website": "https://www.bancentral.gov.do/",
+      "countryName": {
+        "full_name": "República Dominicana",
+        "short_name": "República Dominicana",
+        "full_name_zh": "多明尼加共和国",
+        "short_name_zh": "多明尼加",
+        "full_name_en": "Dominican Republic",
+        "short_name_en": "Dominican Republic"
+      }
     },
     {
       "description": "الجزائر (DZ); CC58 55; دينار جزائري (DZD). / 阿尔及利亚公民链；编号55；阿尔及利亚第纳尔DZD。",
@@ -1362,7 +1809,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bank-of-algeria.dz/"
+      "website": "https://www.bank-of-algeria.dz/",
+      "countryName": {
+        "full_name": "الجمهورية الديمقراطية الشعبية الجزائرية",
+        "short_name": "الجزائر",
+        "full_name_zh": "阿尔及利亚人民民主共和国",
+        "short_name_zh": "阿尔及利亚",
+        "full_name_en": "People's Democratic Republic of Algeria",
+        "short_name_en": "Algeria"
+      }
     },
     {
       "description": "Ecuador (EC); CC58 56; sucre ecuatoriano (ECS). / 厄瓜多尔公民链；编号56；厄瓜多尔苏克雷ECS。",
@@ -1386,7 +1841,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bce.fin.ec/"
+      "website": "https://www.bce.fin.ec/",
+      "countryName": {
+        "full_name": "República del Ecuador",
+        "short_name": "Ecuador",
+        "full_name_zh": "厄瓜多尔共和国",
+        "short_name_zh": "厄瓜多尔",
+        "full_name_en": "Republic of Ecuador",
+        "short_name_en": "Ecuador"
+      }
     },
     {
       "description": "Eesti (EE); CC58 57; Eesti kroon (EEK). / 爱沙尼亚公民链；编号57；爱沙尼亚克朗EEK。",
@@ -1410,7 +1873,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eestipank.ee/"
+      "website": "https://www.eestipank.ee/",
+      "countryName": {
+        "full_name": "Eesti Vabariik",
+        "short_name": "Eesti",
+        "full_name_zh": "爱沙尼亚共和国",
+        "short_name_zh": "爱沙尼亚",
+        "full_name_en": "Republic of Estonia",
+        "short_name_en": "Estonia"
+      }
     },
     {
       "description": "ኤርትራ (ER); CC58 58; ኤርትራዊ ናቕፋ (ERN). / 厄立特里亚公民链；编号58；厄立特里亚纳克法ERN。",
@@ -1434,7 +1905,15 @@
           "ed25519"
         ]
       },
-      "website": "https://shabait.com/"
+      "website": "https://shabait.com/",
+      "countryName": {
+        "full_name": "ሃገረ ኤርትራ",
+        "short_name": "ኤርትራ",
+        "full_name_zh": "厄立特里亚",
+        "short_name_zh": "厄立特里亚",
+        "full_name_en": "State of Eritrea",
+        "short_name_en": "Eritrea"
+      }
     },
     {
       "description": "España (ES); CC58 59; peseta española (ESP). / 西班牙公民链；编号59；西班牙比塞塔ESP。",
@@ -1458,7 +1937,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bde.es/"
+      "website": "https://www.bde.es/",
+      "countryName": {
+        "full_name": "Reino de España",
+        "short_name": "España",
+        "full_name_zh": "西班牙王国",
+        "short_name_zh": "西班牙",
+        "full_name_en": "Kingdom of Spain",
+        "short_name_en": "Spain"
+      }
     },
     {
       "description": "ኢትዮጵያ (ET); CC58 60; የኢትዮጵያ ብር (ETB). / 埃塞俄比亚公民链；编号60；埃塞俄比亚比尔ETB。",
@@ -1482,7 +1969,15 @@
           "ed25519"
         ]
       },
-      "website": "https://nbe.gov.et/"
+      "website": "https://nbe.gov.et/",
+      "countryName": {
+        "full_name": "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ",
+        "short_name": "ኢትዮጵያ",
+        "full_name_zh": "埃塞俄比亚联邦民主共和国",
+        "short_name_zh": "埃塞俄比亚",
+        "full_name_en": "Federal Democratic Republic of Ethiopia",
+        "short_name_en": "Ethiopia"
+      }
     },
     {
       "description": "Suomi (FI); CC58 61; Suomen markka (FIM). / 芬兰公民链；编号61；芬兰马克FIM。",
@@ -1506,7 +2001,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.suomenpankki.fi/"
+      "website": "https://www.suomenpankki.fi/",
+      "countryName": {
+        "full_name": "Suomen tasavalta",
+        "short_name": "Suomi",
+        "full_name_zh": "芬兰共和国",
+        "short_name_zh": "芬兰",
+        "full_name_en": "Republic of Finland",
+        "short_name_en": "Finland"
+      }
     },
     {
       "description": "Fiji (FJ); CC58 62; Fijian Dollar (FJD). / 斐济公民链；编号62；斐济元FJD。",
@@ -1530,7 +2033,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbf.gov.fj/"
+      "website": "https://www.rbf.gov.fj/",
+      "countryName": {
+        "full_name": "Matanitu Tugalala o Viti",
+        "short_name": "Viti",
+        "full_name_zh": "斐济共和国",
+        "short_name_zh": "斐济",
+        "full_name_en": "Republic of Fiji",
+        "short_name_en": "Fiji"
+      }
     },
     {
       "description": "საქართველო (GE); CC58 63; ქართული ლარი (GEL). / 格鲁吉亚公民链；编号63；格鲁吉亚拉里GEL。",
@@ -1554,7 +2065,15 @@
           "ed25519"
         ]
       },
-      "website": "https://nbg.gov.ge/"
+      "website": "https://nbg.gov.ge/",
+      "countryName": {
+        "full_name": "საქართველო",
+        "short_name": "საქართველო",
+        "full_name_zh": "格鲁吉亚",
+        "short_name_zh": "格鲁吉亚",
+        "full_name_en": "Georgia",
+        "short_name_en": "Georgia"
+      }
     },
     {
       "description": "Ghana (GH); CC58 64; Ghanaian Cedi (GHS). / 加纳公民链；编号64；加纳塞地GHS。",
@@ -1578,7 +2097,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bog.gov.gh/"
+      "website": "https://www.bog.gov.gh/",
+      "countryName": {
+        "full_name": "Republic of Ghana",
+        "short_name": "Ghana",
+        "full_name_zh": "加纳共和国",
+        "short_name_zh": "加纳",
+        "full_name_en": "Republic of Ghana",
+        "short_name_en": "Ghana"
+      }
     },
     {
       "description": "Gambia (GM); CC58 65; Gambian Dalasi (GMD). / 冈比亚公民链；编号65；冈比亚达拉西GMD。",
@@ -1602,7 +2129,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbg.gm/"
+      "website": "https://www.cbg.gm/",
+      "countryName": {
+        "full_name": "Republic of the Gambia",
+        "short_name": "Gambia",
+        "full_name_zh": "冈比亚共和国",
+        "short_name_zh": "冈比亚",
+        "full_name_en": "Republic of the Gambia",
+        "short_name_en": "Gambia"
+      }
     },
     {
       "description": "Guinée (GN); CC58 66; franc guinéen (GNF). / 几内亚公民链；编号66；几内亚法郎GNF。",
@@ -1626,7 +2161,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcrg-guinee.org/"
+      "website": "https://www.bcrg-guinee.org/",
+      "countryName": {
+        "full_name": "République de Guinée",
+        "short_name": "Guinée",
+        "full_name_zh": "几内亚共和国",
+        "short_name_zh": "几内亚",
+        "full_name_en": "Republic of Guinea",
+        "short_name_en": "Guinea"
+      }
     },
     {
       "description": "Guinea Ecuatorial (GQ); CC58 67; ekuele de Guinea Ecuatorial (GQE). / 赤道几内亚公民链；编号67；赤道几内亚埃奎勒GQE。",
@@ -1650,7 +2193,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "República de Guinea Ecuatorial",
+        "short_name": "Guinea Ecuatorial",
+        "full_name_zh": "赤道几内亚共和国",
+        "short_name_zh": "赤道几内亚",
+        "full_name_en": "Republic of Equatorial Guinea",
+        "short_name_en": "Equatorial Guinea"
+      }
     },
     {
       "description": "Ελλάδα (GR); CC58 68; Δραχμή Ελλάδας (GRD). / 希腊公民链；编号68；希腊德拉克马GRD。",
@@ -1674,7 +2225,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankofgreece.gr/"
+      "website": "https://www.bankofgreece.gr/",
+      "countryName": {
+        "full_name": "Ελληνική Δημοκρατία",
+        "short_name": "Ελλάδα",
+        "full_name_zh": "希腊共和国",
+        "short_name_zh": "希腊",
+        "full_name_en": "Hellenic Republic",
+        "short_name_en": "Greece"
+      }
     },
     {
       "description": "Guatemala (GT); CC58 69; quetzal guatemalteco (GTQ). / 危地马拉公民链；编号69；危地马拉格查尔GTQ。",
@@ -1698,7 +2257,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.banguat.gob.gt/"
+      "website": "https://www.banguat.gob.gt/",
+      "countryName": {
+        "full_name": "República de Guatemala",
+        "short_name": "Guatemala",
+        "full_name_zh": "危地马拉共和国",
+        "short_name_zh": "危地马拉",
+        "full_name_en": "Republic of Guatemala",
+        "short_name_en": "Guatemala"
+      }
     },
     {
       "description": "Guiné-Bissau (GW); CC58 70; Peso da Guiné-Bissau (GWP). / 几内亚比绍公民链；编号70；几内亚比绍比索GWP。",
@@ -1722,7 +2289,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "República da Guiné-Bissau",
+        "short_name": "Guiné-Bissau",
+        "full_name_zh": "几内亚比绍共和国",
+        "short_name_zh": "几内亚比绍",
+        "full_name_en": "Republic of Guinea-Bissau",
+        "short_name_en": "Guinea-Bissau"
+      }
     },
     {
       "description": "Guyana (GY); CC58 71; Guyanaese Dollar (GYD). / 圭亚那公民链；编号71；圭亚那元GYD。",
@@ -1746,7 +2321,15 @@
           "ed25519"
         ]
       },
-      "website": "https://bankofguyana.org.gy/"
+      "website": "https://bankofguyana.org.gy/",
+      "countryName": {
+        "full_name": "Co-operative Republic of Guyana",
+        "short_name": "Guyana",
+        "full_name_zh": "圭亚那共和国",
+        "short_name_zh": "圭亚那",
+        "full_name_en": "Co-operative Republic of Guyana",
+        "short_name_en": "Guyana"
+      }
     },
     {
       "description": "Honduras (HN); CC58 72; lempira hondureño (HNL). / 洪都拉斯公民链；编号72；洪都拉斯伦皮拉HNL。",
@@ -1770,7 +2353,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bch.hn/"
+      "website": "https://www.bch.hn/",
+      "countryName": {
+        "full_name": "República de Honduras",
+        "short_name": "Honduras",
+        "full_name_zh": "洪都拉斯共和国",
+        "short_name_zh": "洪都拉斯",
+        "full_name_en": "Republic of Honduras",
+        "short_name_en": "Honduras"
+      }
     },
     {
       "description": "Hrvatska (HR); CC58 73; hrvatska kuna (HRK). / 克罗地亚公民链；编号73；克罗地亚库纳HRK。",
@@ -1794,7 +2385,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.hnb.hr/"
+      "website": "https://www.hnb.hr/",
+      "countryName": {
+        "full_name": "Republika Hrvatska",
+        "short_name": "Hrvatska",
+        "full_name_zh": "克罗地亚共和国",
+        "short_name_zh": "克罗地亚",
+        "full_name_en": "Republic of Croatia",
+        "short_name_en": "Croatia"
+      }
     },
     {
       "description": "Haïti (HT); CC58 74; gourde haïtienne (HTG). / 海地公民链；编号74；海地古德HTG。",
@@ -1818,7 +2417,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.brh.ht/"
+      "website": "https://www.brh.ht/",
+      "countryName": {
+        "full_name": "Repiblik Ayiti",
+        "short_name": "Ayiti",
+        "full_name_zh": "海地共和国",
+        "short_name_zh": "海地",
+        "full_name_en": "Republic of Haiti",
+        "short_name_en": "Haiti"
+      }
     },
     {
       "description": "Magyarország (HU); CC58 75; magyar forint (HUF). / 匈牙利公民链；编号75；匈牙利福林HUF。",
@@ -1842,7 +2449,15 @@
           "ed25519"
         ]
       },
-      "website": "https://english.mnb.hu/"
+      "website": "https://english.mnb.hu/",
+      "countryName": {
+        "full_name": "Magyarország",
+        "short_name": "Magyarország",
+        "full_name_zh": "匈牙利",
+        "short_name_zh": "匈牙利",
+        "full_name_en": "Hungary",
+        "short_name_en": "Hungary"
+      }
     },
     {
       "description": "Éire (IE); CC58 76; Punt Éireannach (IEP). / 爱尔兰公民链；编号76；爱尔兰镑IEP。",
@@ -1866,7 +2481,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.ie/"
+      "website": "https://www.centralbank.ie/",
+      "countryName": {
+        "full_name": "Poblacht na hÉireann",
+        "short_name": "Éire",
+        "full_name_zh": "爱尔兰共和国",
+        "short_name_zh": "爱尔兰",
+        "full_name_en": "Republic of Ireland",
+        "short_name_en": "Ireland"
+      }
     },
     {
       "description": "ישראל (IL); CC58 77; שקל חדש (ILS). / 以色列公民链；编号77；以色列新谢克尔ILS。",
@@ -1890,7 +2513,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.boi.org.il/"
+      "website": "https://www.boi.org.il/",
+      "countryName": {
+        "full_name": "מדינת ישראל",
+        "short_name": "ישראל",
+        "full_name_zh": "以色列国",
+        "short_name_zh": "以色列",
+        "full_name_en": "State of Israel",
+        "short_name_en": "Israel"
+      }
     },
     {
       "description": "العراق (IQ); CC58 78; دينار عراقي (IQD). / 伊拉克公民链；编号78；伊拉克第纳尔IQD。",
@@ -1914,7 +2545,15 @@
           "ed25519"
         ]
       },
-      "website": "https://cbi.iq/"
+      "website": "https://cbi.iq/",
+      "countryName": {
+        "full_name": "جمهورية العراق",
+        "short_name": "العراق",
+        "full_name_zh": "伊拉克共和国",
+        "short_name_zh": "伊拉克",
+        "full_name_en": "Republic of Iraq",
+        "short_name_en": "Iraq"
+      }
     },
     {
       "description": "Ísland (IS); CC58 79; íslensk króna (ISK). / 冰岛公民链；编号79；冰岛克朗ISK。",
@@ -1938,7 +2577,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cb.is/"
+      "website": "https://www.cb.is/",
+      "countryName": {
+        "full_name": "Ísland",
+        "short_name": "Ísland",
+        "full_name_zh": "冰岛",
+        "short_name_zh": "冰岛",
+        "full_name_en": "Iceland",
+        "short_name_en": "Iceland"
+      }
     },
     {
       "description": "Italia (IT); CC58 80; lira italiana (ITL). / 意大利公民链；编号80；意大利里拉ITL。",
@@ -1962,7 +2609,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bancaditalia.it/"
+      "website": "https://www.bancaditalia.it/",
+      "countryName": {
+        "full_name": "Repubblica italiana",
+        "short_name": "Italia",
+        "full_name_zh": "意大利共和国",
+        "short_name_zh": "意大利",
+        "full_name_en": "Italian Republic",
+        "short_name_en": "Italy"
+      }
     },
     {
       "description": "Jamaica (JM); CC58 81; Jamaican Dollar (JMD). / 牙买加公民链；编号81；牙买加元JMD。",
@@ -1986,7 +2641,15 @@
           "ed25519"
         ]
       },
-      "website": "https://boj.org.jm/"
+      "website": "https://boj.org.jm/",
+      "countryName": {
+        "full_name": "Jamaica",
+        "short_name": "Jamaica",
+        "full_name_zh": "牙买加",
+        "short_name_zh": "牙买加",
+        "full_name_en": "Jamaica",
+        "short_name_en": "Jamaica"
+      }
     },
     {
       "description": "الأردن (JO); CC58 82; دينار أردني (JOD). / 约旦公民链；编号82；约旦第纳尔JOD。",
@@ -2010,7 +2673,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbj.gov.jo/"
+      "website": "https://www.cbj.gov.jo/",
+      "countryName": {
+        "full_name": "المملكة الأردنية الهاشمية",
+        "short_name": "الأردن",
+        "full_name_zh": "约旦哈希姆王国",
+        "short_name_zh": "约旦",
+        "full_name_en": "Hashemite Kingdom of Jordan",
+        "short_name_en": "Jordan"
+      }
     },
     {
       "description": "Kenya (KE); CC58 83; Shilingi ya Kenya (KES). / 肯尼亚公民链；编号83；肯尼亚先令KES。",
@@ -2034,7 +2705,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.go.ke/"
+      "website": "https://www.centralbank.go.ke/",
+      "countryName": {
+        "full_name": "Republic of Kenya",
+        "short_name": "Kenya",
+        "full_name_zh": "肯尼亚共和国",
+        "short_name_zh": "肯尼亚",
+        "full_name_en": "Republic of Kenya",
+        "short_name_en": "Kenya"
+      }
     },
     {
       "description": "Кыргызстан (KG); CC58 84; Кыргызстан сому (KGS). / 吉尔吉斯斯坦公民链；编号84；吉尔吉斯斯坦索姆KGS。",
@@ -2058,7 +2737,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbkr.kg/"
+      "website": "https://www.nbkr.kg/",
+      "countryName": {
+        "full_name": "Кыргыз Республикасы",
+        "short_name": "Кыргызстан",
+        "full_name_zh": "吉尔吉斯斯坦共和国",
+        "short_name_zh": "吉尔吉斯斯坦",
+        "full_name_en": "Kyrgyz Republic",
+        "short_name_en": "Kyrgyzstan"
+      }
     },
     {
       "description": "កម្ពុជា (KH); CC58 85; រៀល​កម្ពុជា (KHR). / 柬埔寨公民链；编号85；柬埔寨瑞尔KHR。",
@@ -2082,7 +2769,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbc.gov.kh/"
+      "website": "https://www.nbc.gov.kh/",
+      "countryName": {
+        "full_name": "ព្រះរាជាណាចក្រកម្ពុជា",
+        "short_name": "Kâmpŭchéa",
+        "full_name_zh": "柬埔寨王国",
+        "short_name_zh": "柬埔寨",
+        "full_name_en": "Kingdom of Cambodia",
+        "short_name_en": "Cambodia"
+      }
     },
     {
       "description": "Comores (KM); CC58 86; franc comorien (KMF). / 科摩罗公民链；编号86；科摩罗法郎KMF。",
@@ -2106,7 +2801,15 @@
           "ed25519"
         ]
       },
-      "website": "https://banque-comores.km/"
+      "website": "https://banque-comores.km/",
+      "countryName": {
+        "full_name": "Udzima wa Komori",
+        "short_name": "Komori",
+        "full_name_zh": "科摩罗联盟",
+        "short_name_zh": "科摩罗",
+        "full_name_en": "Union of the Comoros",
+        "short_name_en": "Comoros"
+      }
     },
     {
       "description": "조선민주주의인민공화국 (KP); CC58 87; 조선 민주주의 인민 공화국 원 (KPW). / 朝鲜公民链；编号87；朝鲜元KPW。",
@@ -2130,7 +2833,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.mfa.gov.kp/"
+      "website": "https://www.mfa.gov.kp/",
+      "countryName": {
+        "full_name": "조선민주주의인민공화국",
+        "short_name": "조선",
+        "full_name_zh": "朝鲜人民民主共和国",
+        "short_name_zh": "朝鲜",
+        "full_name_en": "Democratic People's Republic of Korea",
+        "short_name_en": "North Korea"
+      }
     },
     {
       "description": "الكويت (KW); CC58 88; دينار كويتي (KWD). / 科威特公民链；编号88；科威特第纳尔KWD。",
@@ -2154,7 +2865,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbk.gov.kw/"
+      "website": "https://www.cbk.gov.kw/",
+      "countryName": {
+        "full_name": "دولة الكويت",
+        "short_name": "الكويت",
+        "full_name_zh": "科威特国",
+        "short_name_zh": "科威特",
+        "full_name_en": "State of Kuwait",
+        "short_name_en": "Kuwait"
+      }
     },
     {
       "description": "Қазақстан (KZ); CC58 89; Қазақстан теңгесі (KZT). / 哈萨克斯坦公民链；编号89；哈萨克斯坦坚戈KZT。",
@@ -2178,7 +2897,15 @@
           "ed25519"
         ]
       },
-      "website": "https://nationalbank.kz/"
+      "website": "https://nationalbank.kz/",
+      "countryName": {
+        "full_name": "Қазақстан Республикасы",
+        "short_name": "Қазақстан",
+        "full_name_zh": "哈萨克斯坦共和国",
+        "short_name_zh": "哈萨克斯坦",
+        "full_name_en": "Republic of Kazakhstan",
+        "short_name_en": "Kazakhstan"
+      }
     },
     {
       "description": "ລາວ (LA); CC58 90; ລາວ ກີບ (LAK). / 老挝公民链；编号90；老挝基普LAK。",
@@ -2202,7 +2929,15 @@
           "ed25519"
         ]
       },
-      "website": "https://bol.gov.la/en/"
+      "website": "https://bol.gov.la/en/",
+      "countryName": {
+        "full_name": "ສາທາລະນະ ຊາທິປະໄຕ ຄົນລາວ ຂອງ",
+        "short_name": "ສປປລາວ",
+        "full_name_zh": "老挝人民民主共和国",
+        "short_name_zh": "老挝",
+        "full_name_en": "Lao People's Democratic Republic",
+        "short_name_en": "Laos"
+      }
     },
     {
       "description": "لبنان (LB); CC58 91; ليرة لبنانية (LBP). / 黎巴嫩公民链；编号91；黎巴嫩镑LBP。",
@@ -2226,7 +2961,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bdl.gov.lb/"
+      "website": "https://www.bdl.gov.lb/",
+      "countryName": {
+        "full_name": "الجمهورية اللبنانية",
+        "short_name": "لبنان",
+        "full_name_zh": "黎巴嫩共和国",
+        "short_name_zh": "黎巴嫩",
+        "full_name_en": "Lebanese Republic",
+        "short_name_en": "Lebanon"
+      }
     },
     {
       "description": "ශ්‍රී ලංකාව (LK); CC58 92; ශ්‍රී ලංකා රුපියල (LKR). / 斯里兰卡公民链；编号92；斯里兰卡卢比LKR。",
@@ -2250,7 +2993,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbsl.gov.lk/"
+      "website": "https://www.cbsl.gov.lk/",
+      "countryName": {
+        "full_name": "ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය",
+        "short_name": "ශ්‍රී ලංකාව",
+        "full_name_zh": "斯里兰卡民主社会主义共和国",
+        "short_name_zh": "斯里兰卡",
+        "full_name_en": "Democratic Socialist Republic of Sri Lanka",
+        "short_name_en": "Sri Lanka"
+      }
     },
     {
       "description": "Liberia (LR); CC58 93; Liberian Dollar (LRD). / 利比里亚公民链；编号93；利比里亚元LRD。",
@@ -2274,7 +3025,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbl.org.lr/"
+      "website": "https://www.cbl.org.lr/",
+      "countryName": {
+        "full_name": "Republic of Liberia",
+        "short_name": "Liberia",
+        "full_name_zh": "利比里亚共和国",
+        "short_name_zh": "利比里亚",
+        "full_name_en": "Republic of Liberia",
+        "short_name_en": "Liberia"
+      }
     },
     {
       "description": "Lesotho (LS); CC58 94; LSL. / 莱索托公民链；编号94；莱索托洛蒂LSL。",
@@ -2298,7 +3057,15 @@
           "ed25519"
         ]
       },
-      "website": "https://centralbank.org.ls/"
+      "website": "https://centralbank.org.ls/",
+      "countryName": {
+        "full_name": "Kingdom of Lesotho",
+        "short_name": "Lesotho",
+        "full_name_zh": "莱索托王国",
+        "short_name_zh": "莱索托",
+        "full_name_en": "Kingdom of Lesotho",
+        "short_name_en": "Lesotho"
+      }
     },
     {
       "description": "Lietuva (LT); CC58 95; Lietuvos litas (LTL). / 立陶宛公民链；编号95；立陶宛立特LTL。",
@@ -2322,7 +3089,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.lb.lt/"
+      "website": "https://www.lb.lt/",
+      "countryName": {
+        "full_name": "Lietuvos Respublikos",
+        "short_name": "Lietuva",
+        "full_name_zh": "立陶宛共和国",
+        "short_name_zh": "立陶宛",
+        "full_name_en": "Republic of Lithuania",
+        "short_name_en": "Lithuania"
+      }
     },
     {
       "description": "Lëtzebuerg (LU); CC58 96; Lëtzebuerger Frang (LUF). / 卢森堡公民链；编号96；卢森堡法郎LUF。",
@@ -2346,7 +3121,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcl.lu/"
+      "website": "https://www.bcl.lu/",
+      "countryName": {
+        "full_name": "Groussherzogtum Lëtzebuerg",
+        "short_name": "Lëtzebuerg",
+        "full_name_zh": "卢森堡大公国",
+        "short_name_zh": "卢森堡",
+        "full_name_en": "Grand Duchy of Luxembourg",
+        "short_name_en": "Luxembourg"
+      }
     },
     {
       "description": "Latvija (LV); CC58 97; Latvijas lats (LVL). / 拉脱维亚公民链；编号97；拉脱维亚拉特LVL。",
@@ -2370,7 +3153,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bank.lv/"
+      "website": "https://www.bank.lv/",
+      "countryName": {
+        "full_name": "Latvijas Republikas",
+        "short_name": "Latvija",
+        "full_name_zh": "拉脱维亚共和国",
+        "short_name_zh": "拉脱维亚",
+        "full_name_en": "Republic of Latvia",
+        "short_name_en": "Latvia"
+      }
     },
     {
       "description": "ليبيا (LY); CC58 98; دينار ليبي (LYD). / 利比亚公民链；编号98；利比亚第纳尔LYD。",
@@ -2394,7 +3185,15 @@
           "ed25519"
         ]
       },
-      "website": "https://cbl.gov.ly/"
+      "website": "https://cbl.gov.ly/",
+      "countryName": {
+        "full_name": "الدولة ليبيا",
+        "short_name": "ليبيا",
+        "full_name_zh": "利比亚国",
+        "short_name_zh": "利比亚",
+        "full_name_en": "State of Libya",
+        "short_name_en": "Libya"
+      }
     },
     {
       "description": "Republica Moldova (MD); CC58 99; leu moldovenesc (MDL). / 摩尔多瓦公民链；编号99；摩尔多瓦列伊MDL。",
@@ -2418,7 +3217,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bnm.md/"
+      "website": "https://www.bnm.md/",
+      "countryName": {
+        "full_name": "Republica Moldova",
+        "short_name": "Moldova",
+        "full_name_zh": "摩尔多瓦共和国",
+        "short_name_zh": "摩尔多瓦",
+        "full_name_en": "Republic of Moldova",
+        "short_name_en": "Moldova"
+      }
     },
     {
       "description": "Madagasikara (MG); CC58 100; Ariary (MGA). / 马达加斯加公民链；编号100；马达加斯加阿里亚里MGA。",
@@ -2442,7 +3249,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.banky-foibe.mg/"
+      "website": "https://www.banky-foibe.mg/",
+      "countryName": {
+        "full_name": "Repoblikan'i Madagasikara",
+        "short_name": "Madagasikara",
+        "full_name_zh": "马达加斯加共和国",
+        "short_name_zh": "马达加斯加",
+        "full_name_en": "Republic of Madagascar",
+        "short_name_en": "Madagascar"
+      }
     },
     {
       "description": "Северна Македонија (MK); CC58 101; Македонски денар (MKD). / 北马其顿公民链；编号101；马其顿第纳尔MKD。",
@@ -2466,7 +3281,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbrm.mk/"
+      "website": "https://www.nbrm.mk/",
+      "countryName": {
+        "full_name": "Република Северна Македонија",
+        "short_name": "Македонија",
+        "full_name_zh": "北馬其頓共和國",
+        "short_name_zh": "北馬其頓",
+        "full_name_en": "Republic of North Macedonia",
+        "short_name_en": "North Macedonia"
+      }
     },
     {
       "description": "Mali (ML); CC58 102; franc malien (MLF). / 马里公民链；编号102；马里法郎MLF。",
@@ -2490,7 +3313,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République du Mali",
+        "short_name": "Mali",
+        "full_name_zh": "马里共和国",
+        "short_name_zh": "马里",
+        "full_name_en": "Republic of Mali",
+        "short_name_en": "Mali"
+      }
     },
     {
       "description": "မြန်မာ (MM); CC58 103; မြန်မာ ကျပ် (MMK). / 缅甸公民链；编号103；缅甸元MMK。",
@@ -2514,7 +3345,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbm.gov.mm/"
+      "website": "https://www.cbm.gov.mm/",
+      "countryName": {
+        "full_name": "ပြည်ထောင်စု သမ္မတ မြန်မာနိုင်ငံတော်",
+        "short_name": "မြန်မာ",
+        "full_name_zh": "缅甸联邦共和国",
+        "short_name_zh": "缅甸",
+        "full_name_en": "Republic of the Union of Myanmar",
+        "short_name_en": "Myanmar"
+      }
     },
     {
       "description": "Монгол (MN); CC58 104; Монгол төгрөг (MNT). / 蒙古公民链；编号104；蒙古图格里克MNT。",
@@ -2538,7 +3377,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.mongolbank.mn/"
+      "website": "https://www.mongolbank.mn/",
+      "countryName": {
+        "full_name": "Монгол улс",
+        "short_name": "Монгол улс",
+        "full_name_zh": "蒙古",
+        "short_name_zh": "蒙古",
+        "full_name_en": "Mongolia",
+        "short_name_en": "Mongolia"
+      }
     },
     {
       "description": "موريتانيا (MR); CC58 105; أوقية موريتانية (MRU). / 毛里塔尼亚公民链；编号105；毛里塔尼亚乌吉亚MRU。",
@@ -2562,7 +3409,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcm.mr/"
+      "website": "https://www.bcm.mr/",
+      "countryName": {
+        "full_name": "الجمهورية الإسلامية الموريتانية",
+        "short_name": "موريتانيا",
+        "full_name_zh": "毛里塔尼亚伊斯兰共和国",
+        "short_name_zh": "毛里塔尼亚",
+        "full_name_en": "Islamic Republic of Mauritania",
+        "short_name_en": "Mauritania"
+      }
     },
     {
       "description": "Malta (MT); CC58 106; Lira Maltija (MTL). / 马耳他公民链；编号106；马耳他里拉MTL。",
@@ -2586,7 +3441,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbankmalta.org/"
+      "website": "https://www.centralbankmalta.org/",
+      "countryName": {
+        "full_name": "Repubblika ta ' Malta",
+        "short_name": "Malta",
+        "full_name_zh": "马耳他共和国",
+        "short_name_zh": "马耳他",
+        "full_name_en": "Republic of Malta",
+        "short_name_en": "Malta"
+      }
     },
     {
       "description": "Moris (MU); CC58 107; roupi morisien (MUR). / 毛里求斯公民链；编号107；毛里求斯卢比MUR。",
@@ -2610,7 +3473,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bom.mu/"
+      "website": "https://www.bom.mu/",
+      "countryName": {
+        "full_name": "Republik Moris",
+        "short_name": "Moris",
+        "full_name_zh": "毛里求斯共和国",
+        "short_name_zh": "毛里求斯",
+        "full_name_en": "Republic of Mauritius",
+        "short_name_en": "Mauritius"
+      }
     },
     {
       "description": "ދިވެހިރާއްޖެ (MV); CC58 108; MVR. / 马尔代夫公民链；编号108；马尔代夫卢菲亚MVR。",
@@ -2634,7 +3505,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.mma.gov.mv/"
+      "website": "https://www.mma.gov.mv/",
+      "countryName": {
+        "full_name": "ދިވެހިރާއްޖޭގެ ޖުމްހޫރިއްޔާ",
+        "short_name": "ދިވެހިރާއްޖޭގެ",
+        "full_name_zh": "马尔代夫共和国",
+        "short_name_zh": "马尔代夫",
+        "full_name_en": "Republic of the Maldives",
+        "short_name_en": "Maldives"
+      }
     },
     {
       "description": "Malawi (MW); CC58 109; Malawian Kwacha (MWK). / 马拉维公民链；编号109；马拉维克瓦查MWK。",
@@ -2658,7 +3537,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbm.mw/"
+      "website": "https://www.rbm.mw/",
+      "countryName": {
+        "full_name": "Chalo cha Malawi, Dziko la Malaŵi",
+        "short_name": "Malaŵi",
+        "full_name_zh": "马拉维共和国",
+        "short_name_zh": "马拉维",
+        "full_name_en": "Republic of Malawi",
+        "short_name_en": "Malawi"
+      }
     },
     {
       "description": "México (MX); CC58 110; peso mexicano (MXN). / 墨西哥公民链；编号110；墨西哥比索MXN。",
@@ -2682,7 +3569,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.banxico.org.mx/"
+      "website": "https://www.banxico.org.mx/",
+      "countryName": {
+        "full_name": "Estados Unidos Mexicanos",
+        "short_name": "México",
+        "full_name_zh": "墨西哥合众国",
+        "short_name_zh": "墨西哥",
+        "full_name_en": "United Mexican States",
+        "short_name_en": "Mexico"
+      }
     },
     {
       "description": "Malaysia (MY); CC58 111; Ringgit Malaysia (MYR). / 马来西亚公民链；编号111；马来西亚林吉特MYR。",
@@ -2706,7 +3601,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bnm.gov.my/"
+      "website": "https://www.bnm.gov.my/",
+      "countryName": {
+        "full_name": "مليسيا",
+        "short_name": "مليسيا",
+        "full_name_zh": "马来西亚",
+        "short_name_zh": "马来西亚",
+        "full_name_en": "Malaysia",
+        "short_name_en": "Malaysia"
+      }
     },
     {
       "description": "Moçambique (MZ); CC58 112; Metical moçambicano (MZN). / 莫桑比克公民链；编号112；莫桑比克美提卡MZN。",
@@ -2730,7 +3633,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bancomoc.mz/"
+      "website": "https://www.bancomoc.mz/",
+      "countryName": {
+        "full_name": "República de Moçambique",
+        "short_name": "Moçambique",
+        "full_name_zh": "莫桑比克共和国",
+        "short_name_zh": "莫桑比克",
+        "full_name_en": "Republic of Mozambique",
+        "short_name_en": "Mozambique"
+      }
     },
     {
       "description": "Namibia (NA); CC58 113; Namibian Dollar (NAD). / 纳米比亚公民链；编号113；纳米比亚元NAD。",
@@ -2754,7 +3665,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bon.com.na/"
+      "website": "https://www.bon.com.na/",
+      "countryName": {
+        "full_name": "Republic of Namibia",
+        "short_name": "Namibia",
+        "full_name_zh": "纳米比亚共和国",
+        "short_name_zh": "纳米比亚",
+        "full_name_en": "Republic of Namibia",
+        "short_name_en": "Namibia"
+      }
     },
     {
       "description": "Nigeria (NG); CC58 114; Nigerian Naira (NGN). / 尼日利亚公民链；编号114；尼日利亚奈拉NGN。",
@@ -2778,7 +3697,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbn.gov.ng/"
+      "website": "https://www.cbn.gov.ng/",
+      "countryName": {
+        "full_name": "Federal Republic of Nigeria",
+        "short_name": "Nigeria",
+        "full_name_zh": "尼日利亚联邦共和国",
+        "short_name_zh": "尼日利亚",
+        "full_name_en": "Federal Republic of Nigeria",
+        "short_name_en": "Nigeria"
+      }
     },
     {
       "description": "Nicaragua (NI); CC58 115; córdoba oro (NIO). / 尼加拉瓜公民链；编号115；尼加拉瓜科多巴NIO。",
@@ -2802,7 +3729,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcn.gob.ni/"
+      "website": "https://www.bcn.gob.ni/",
+      "countryName": {
+        "full_name": "República de Nicaragua",
+        "short_name": "Nicaragua",
+        "full_name_zh": "尼加拉瓜共和国",
+        "short_name_zh": "尼加拉瓜",
+        "full_name_en": "Republic of Nicaragua",
+        "short_name_en": "Nicaragua"
+      }
     },
     {
       "description": "Nederland (NL); CC58 116; Nederlandse gulden (NLG). / 荷兰公民链；编号116；荷兰盾NLG。",
@@ -2826,7 +3761,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.dnb.nl/"
+      "website": "https://www.dnb.nl/",
+      "countryName": {
+        "full_name": "Koninkrijk der Nederlanden",
+        "short_name": "Nederland",
+        "full_name_zh": "荷兰",
+        "short_name_zh": "荷兰",
+        "full_name_en": "Kingdom of the Netherlands",
+        "short_name_en": "Netherlands"
+      }
     },
     {
       "description": "Norge (NO); CC58 117; norske kroner (NOK). / 挪威公民链；编号117；挪威克朗NOK。",
@@ -2850,7 +3793,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.norges-bank.no/"
+      "website": "https://www.norges-bank.no/",
+      "countryName": {
+        "full_name": "Kongeriket Norge",
+        "short_name": "Norge",
+        "full_name_zh": "挪威王国",
+        "short_name_zh": "挪威",
+        "full_name_en": "Kingdom of Norway",
+        "short_name_en": "Norway"
+      }
     },
     {
       "description": "नेपाल (NP); CC58 118; नेपाली रूपैयाँ (NPR). / 尼泊尔公民链；编号118；尼泊尔卢比NPR。",
@@ -2874,7 +3825,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nrb.org.np/"
+      "website": "https://www.nrb.org.np/",
+      "countryName": {
+        "full_name": "नेपाल संघीय लोकतान्त्रिक गणतन्त्र",
+        "short_name": "नेपाल",
+        "full_name_zh": "尼泊尔联邦民主共和国",
+        "short_name_zh": "尼泊尔",
+        "full_name_en": "Federal Democratic Republic of Nepal",
+        "short_name_en": "Nepal"
+      }
     },
     {
       "description": "عُمان (OM); CC58 119; ريال عماني (OMR). / 阿曼公民链；编号119；阿曼里亚尔OMR。",
@@ -2898,7 +3857,15 @@
           "ed25519"
         ]
       },
-      "website": "https://cbo.gov.om/"
+      "website": "https://cbo.gov.om/",
+      "countryName": {
+        "full_name": "سلطنة عمان",
+        "short_name": "عمان",
+        "full_name_zh": "阿曼苏丹国",
+        "short_name_zh": "阿曼",
+        "full_name_en": "Sultanate of Oman",
+        "short_name_en": "Oman"
+      }
     },
     {
       "description": "Panamá (PA); CC58 120; balboa panameño (PAB). / 巴拿马公民链；编号120；巴拿马巴波亚PAB。",
@@ -2922,7 +3889,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.superbancos.gob.pa/"
+      "website": "https://www.superbancos.gob.pa/",
+      "countryName": {
+        "full_name": "República de Panamá",
+        "short_name": "Panamá",
+        "full_name_zh": "巴拿马共和国",
+        "short_name_zh": "巴拿马",
+        "full_name_en": "Republic of Panama",
+        "short_name_en": "Panama"
+      }
     },
     {
       "description": "Perú (PE); CC58 121; sol peruano (PEN). / 秘鲁公民链；编号121；秘鲁索尔PEN。",
@@ -2946,7 +3921,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcrp.gob.pe/"
+      "website": "https://www.bcrp.gob.pe/",
+      "countryName": {
+        "full_name": "República del Perú",
+        "short_name": "Perú",
+        "full_name_zh": "秘鲁共和国",
+        "short_name_zh": "秘鲁",
+        "full_name_en": "Republic of Peru",
+        "short_name_en": "Peru"
+      }
     },
     {
       "description": "Papua New Guinea (PG); CC58 122; Papua New Guinean Kina (PGK). / 巴布亚新几内亚公民链；编号122；巴布亚新几内亚基那PGK。",
@@ -2970,7 +3953,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankpng.gov.pg/"
+      "website": "https://www.bankpng.gov.pg/",
+      "countryName": {
+        "full_name": "Independen Stet bilong Papua Niugini",
+        "short_name": "Papua Niugini",
+        "full_name_zh": "巴布亚新几内亚",
+        "short_name_zh": "巴布亚新几内亚",
+        "full_name_en": "Independent State of Papua New Guinea",
+        "short_name_en": "Papua New Guinea"
+      }
     },
     {
       "description": "Pilipinas (PH); CC58 123; Piso ng Pilipinas (PHP). / 菲律宾公民链；编号123；菲律宾比索PHP。",
@@ -2994,7 +3985,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bsp.gov.ph/"
+      "website": "https://www.bsp.gov.ph/",
+      "countryName": {
+        "full_name": "Republic of the Philippines",
+        "short_name": "Pilipinas",
+        "full_name_zh": "菲律宾共和国",
+        "short_name_zh": "菲律宾",
+        "full_name_en": "Republic of the Philippines",
+        "short_name_en": "Philippines"
+      }
     },
     {
       "description": "پاکستان (PK); CC58 124; پاکستانی روپیہ (PKR). / 巴基斯坦公民链；编号124；巴基斯坦卢比PKR。",
@@ -3018,7 +4017,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.sbp.org.pk/"
+      "website": "https://www.sbp.org.pk/",
+      "countryName": {
+        "full_name": "اسلامی جمہوریۂ پاكستان",
+        "short_name": "پاكستان",
+        "full_name_zh": "巴基斯坦伊斯兰共和国",
+        "short_name_zh": "巴基斯坦",
+        "full_name_en": "Islamic Republic of Pakistan",
+        "short_name_en": "Pakistan"
+      }
     },
     {
       "description": "Polska (PL); CC58 125; złoty polski (PLN). / 波兰公民链；编号125；波兰兹罗提PLN。",
@@ -3042,7 +4049,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbp.pl/"
+      "website": "https://www.nbp.pl/",
+      "countryName": {
+        "full_name": "Rzeczpospolita Polska",
+        "short_name": "Polska",
+        "full_name_zh": "波兰共和国",
+        "short_name_zh": "波兰",
+        "full_name_en": "Republic of Poland",
+        "short_name_en": "Poland"
+      }
     },
     {
       "description": "Portugal (PT); CC58 126; Escudo português (PTE). / 葡萄牙公民链；编号126；葡萄牙埃斯库多PTE。",
@@ -3066,7 +4081,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bportugal.pt/"
+      "website": "https://www.bportugal.pt/",
+      "countryName": {
+        "full_name": "República Portuguesa",
+        "short_name": "Portugal",
+        "full_name_zh": "葡萄牙共和国",
+        "short_name_zh": "葡萄牙",
+        "full_name_en": "Portuguese Republic",
+        "short_name_en": "Portugal"
+      }
     },
     {
       "description": "Paraguay (PY); CC58 127; guaraní paraguayo (PYG). / 巴拉圭公民链；编号127；巴拉圭瓜拉尼PYG。",
@@ -3090,7 +4113,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcp.gov.py/"
+      "website": "https://www.bcp.gov.py/",
+      "countryName": {
+        "full_name": "República de Paraguay",
+        "short_name": "Paraguay",
+        "full_name_zh": "巴拉圭共和国",
+        "short_name_zh": "巴拉圭",
+        "full_name_en": "Republic of Paraguay",
+        "short_name_en": "Paraguay"
+      }
     },
     {
       "description": "قطر (QA); CC58 128; ريال قطري (QAR). / 卡塔尔公民链；编号128；卡塔尔里亚尔QAR。",
@@ -3114,7 +4145,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.qcb.gov.qa/"
+      "website": "https://www.qcb.gov.qa/",
+      "countryName": {
+        "full_name": "دولة قطر",
+        "short_name": "قطر",
+        "full_name_zh": "卡塔尔国",
+        "short_name_zh": "卡塔尔",
+        "full_name_en": "State of Qatar",
+        "short_name_en": "Qatar"
+      }
     },
     {
       "description": "România (RO); CC58 129; leu românesc (RON). / 罗马尼亚公民链；编号129；罗马尼亚列伊RON。",
@@ -3138,7 +4177,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bnro.ro/"
+      "website": "https://www.bnro.ro/",
+      "countryName": {
+        "full_name": "România",
+        "short_name": "România",
+        "full_name_zh": "罗马尼亚",
+        "short_name_zh": "罗马尼亚",
+        "full_name_en": "Romania",
+        "short_name_en": "Romania"
+      }
     },
     {
       "description": "Србија (RS); CC58 130; српски динар (RSD). / 塞尔维亚公民链；编号130；塞尔维亚第纳尔RSD。",
@@ -3162,7 +4209,15 @@
           "ed25519"
         ]
       },
-      "website": "https://nbs.rs/"
+      "website": "https://nbs.rs/",
+      "countryName": {
+        "full_name": "Република Србија",
+        "short_name": "Србија",
+        "full_name_zh": "塞尔维亚共和国",
+        "short_name_zh": "塞尔维亚",
+        "full_name_en": "Republic of Serbia",
+        "short_name_en": "Serbia"
+      }
     },
     {
       "description": "Россия (RU); CC58 131; российский рубль (RUB). / 俄罗斯公民链；编号131；俄罗斯卢布RUB。",
@@ -3186,7 +4241,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbr.ru/"
+      "website": "https://www.cbr.ru/",
+      "countryName": {
+        "full_name": "Российская Федерация",
+        "short_name": "Россия",
+        "full_name_zh": "俄罗斯联邦",
+        "short_name_zh": "俄罗斯",
+        "full_name_en": "Russian Federation",
+        "short_name_en": "Russia"
+      }
     },
     {
       "description": "U Rwanda (RW); CC58 132; RWF. / 卢旺达公民链；编号132；卢旺达法郎RWF。",
@@ -3210,7 +4273,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bnr.rw/"
+      "website": "https://www.bnr.rw/",
+      "countryName": {
+        "full_name": "Repubulika y'u Rwanda",
+        "short_name": "Rwanda",
+        "full_name_zh": "卢旺达共和国",
+        "short_name_zh": "卢旺达",
+        "full_name_en": "Republic of Rwanda",
+        "short_name_en": "Rwanda"
+      }
     },
     {
       "description": "Solomon Islands (SB); CC58 133; Solomon Islands Dollar (SBD). / 所罗门群岛公民链；编号133；所罗门群岛元SBD。",
@@ -3234,7 +4305,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbsi.com.sb/"
+      "website": "https://www.cbsi.com.sb/",
+      "countryName": {
+        "full_name": "Solomon Islands",
+        "short_name": "Solomon Islands",
+        "full_name_zh": "所罗门群岛",
+        "short_name_zh": "所罗门群岛",
+        "full_name_en": "Solomon Islands",
+        "short_name_en": "Solomon Islands"
+      }
     },
     {
       "description": "Seychelles (SC); CC58 134; Seychellois Rupee (SCR). / 塞舌尔公民链；编号134；塞舌尔卢比SCR。",
@@ -3258,7 +4337,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbs.sc/"
+      "website": "https://www.cbs.sc/",
+      "countryName": {
+        "full_name": "Repiblik Sesel",
+        "short_name": "Sesel",
+        "full_name_zh": "塞舌尔共和国",
+        "short_name_zh": "塞舌尔",
+        "full_name_en": "Republic of Seychelles",
+        "short_name_en": "Seychelles"
+      }
     },
     {
       "description": "السودان (SD); CC58 135; جنيه سوداني (SDG). / 苏丹公民链；编号135；苏丹镑SDG。",
@@ -3282,7 +4369,15 @@
           "ed25519"
         ]
       },
-      "website": "https://cbos.gov.sd/"
+      "website": "https://cbos.gov.sd/",
+      "countryName": {
+        "full_name": "جمهورية السودان",
+        "short_name": "السودان",
+        "full_name_zh": "苏丹共和国",
+        "short_name_zh": "苏丹",
+        "full_name_en": "Republic of the Sudan",
+        "short_name_en": "Sudan"
+      }
     },
     {
       "description": "Sverige (SE); CC58 136; svensk krona (SEK). / 瑞典公民链；编号136；瑞典克朗SEK。",
@@ -3306,7 +4401,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.riksbank.se/"
+      "website": "https://www.riksbank.se/",
+      "countryName": {
+        "full_name": "Konungariket Sverige",
+        "short_name": "Sverige",
+        "full_name_zh": "瑞典王国",
+        "short_name_zh": "瑞典",
+        "full_name_en": "Kingdom of Sweden",
+        "short_name_en": "Sweden"
+      }
     },
     {
       "description": "Slovenija (SI); CC58 137; slovenski tolar (SIT). / 斯洛文尼亚公民链；编号137；斯洛文尼亚托拉尔SIT。",
@@ -3330,7 +4433,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bsi.si/"
+      "website": "https://www.bsi.si/",
+      "countryName": {
+        "full_name": "Republika Slovenija",
+        "short_name": "Slovenija",
+        "full_name_zh": "斯洛文尼亚共和国",
+        "short_name_zh": "斯洛文尼亚",
+        "full_name_en": "Republic of Slovenia",
+        "short_name_en": "Slovenia"
+      }
     },
     {
       "description": "Slovensko (SK); CC58 138; slovenská koruna (SKK). / 斯洛伐克公民链；编号138；斯洛伐克克朗SKK。",
@@ -3354,7 +4465,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbs.sk/"
+      "website": "https://www.nbs.sk/",
+      "countryName": {
+        "full_name": "Slovenská republika",
+        "short_name": "Slovensko",
+        "full_name_zh": "斯洛伐克共和国",
+        "short_name_zh": "斯洛伐克",
+        "full_name_en": "Slovak Republic",
+        "short_name_en": "Slovakia"
+      }
     },
     {
       "description": "Sierra Leone (SL); CC58 139; Sierra Leonean Leone (SLE). / 塞拉利昂公民链；编号139；塞拉利昂新利昂SLE。",
@@ -3378,7 +4497,15 @@
           "ed25519"
         ]
       },
-      "website": "https://bsl.gov.sl/"
+      "website": "https://bsl.gov.sl/",
+      "countryName": {
+        "full_name": "Republic of Sierra Leone",
+        "short_name": "Sierra Leone",
+        "full_name_zh": "塞拉利昂共和国",
+        "short_name_zh": "塞拉利昂",
+        "full_name_en": "Republic of Sierra Leone",
+        "short_name_en": "Sierra Leone"
+      }
     },
     {
       "description": "Soomaaliya (SO); CC58 140; Shilingka Soomaaliya (SOS). / 索马里公民链；编号140；索马里先令SOS。",
@@ -3402,7 +4529,15 @@
           "ed25519"
         ]
       },
-      "website": "https://centralbank.gov.so/"
+      "website": "https://centralbank.gov.so/",
+      "countryName": {
+        "full_name": "Jamhuuriyadda Federaalka Soomaaliya",
+        "short_name": "Soomaaliya",
+        "full_name_zh": "索马里共和国",
+        "short_name_zh": "索马里",
+        "full_name_en": "Federal Republic of Somalia",
+        "short_name_en": "Somalia"
+      }
     },
     {
       "description": "Suriname (SR); CC58 141; Surinaamse dollar (SRD). / 苏里南公民链；编号141；苏里南元SRD。",
@@ -3426,7 +4561,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbvs.sr/"
+      "website": "https://www.cbvs.sr/",
+      "countryName": {
+        "full_name": "Republiek Suriname",
+        "short_name": "Suriname",
+        "full_name_zh": "苏里南共和国",
+        "short_name_zh": "苏里南",
+        "full_name_en": "Republic of Suriname",
+        "short_name_en": "Suriname"
+      }
     },
     {
       "description": "South Sudan (SS); CC58 142; South Sudanese Pound (SSP). / 南苏丹公民链；编号142；南苏丹镑SSP。",
@@ -3450,7 +4593,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.boss.gov.ss/"
+      "website": "https://www.boss.gov.ss/",
+      "countryName": {
+        "full_name": "Republic of South Sudan",
+        "short_name": "South Sudan",
+        "full_name_zh": "南苏丹共和国",
+        "short_name_zh": "南苏丹",
+        "full_name_en": "Republic of South Sudan",
+        "short_name_en": "South Sudan"
+      }
     },
     {
       "description": "São Tomé e Príncipe (ST); CC58 143; Dobra de São Tomé e Príncipe (STN). / 圣多美和普林西比公民链；编号143；圣多美和普林西比多布拉STN。",
@@ -3474,7 +4625,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcstp.st/"
+      "website": "https://www.bcstp.st/",
+      "countryName": {
+        "full_name": "República Democrática do São Tomé e Príncipe",
+        "short_name": "São Tomé e Príncipe",
+        "full_name_zh": "圣多美和普林西比民主共和国",
+        "short_name_zh": "圣多美和普林西比",
+        "full_name_en": "Democratic Republic of São Tomé and Príncipe",
+        "short_name_en": "São Tomé and Príncipe"
+      }
     },
     {
       "description": "El Salvador (SV); CC58 144; colón salvadoreño (SVC). / 萨尔瓦多公民链；编号144；萨尔瓦多科朗SVC。",
@@ -3498,7 +4657,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcr.gob.sv/"
+      "website": "https://www.bcr.gob.sv/",
+      "countryName": {
+        "full_name": "República de El Salvador",
+        "short_name": "El Salvador",
+        "full_name_zh": "萨尔瓦多共和国",
+        "short_name_zh": "萨尔瓦多",
+        "full_name_en": "Republic of El Salvador",
+        "short_name_en": "El Salvador"
+      }
     },
     {
       "description": "سوريا (SY); CC58 145; ليرة سورية (SYP). / 叙利亚公民链；编号145；叙利亚镑SYP。",
@@ -3522,7 +4689,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cb.gov.sy/"
+      "website": "https://www.cb.gov.sy/",
+      "countryName": {
+        "full_name": "الجمهورية العربية السورية",
+        "short_name": "سوريا",
+        "full_name_zh": "叙利亚阿拉伯共和国",
+        "short_name_zh": "叙利亚",
+        "full_name_en": "Syrian Arab Republic",
+        "short_name_en": "Syria"
+      }
     },
     {
       "description": "Eswatini (SZ); CC58 146; Swazi Lilangeni (SZL). / 斯威士兰公民链；编号146；斯威士兰里兰吉尼SZL。",
@@ -3546,7 +4721,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.centralbank.org.sz/"
+      "website": "https://www.centralbank.org.sz/",
+      "countryName": {
+        "full_name": "Umbuso weSwatini",
+        "short_name": "eSwatini",
+        "full_name_zh": "斯威士兰王国",
+        "short_name_zh": "斯威士兰",
+        "full_name_en": "Kingdom of Eswatini",
+        "short_name_en": "Eswatini"
+      }
     },
     {
       "description": "Тоҷикистон (TJ); CC58 147; Сомонии Тоҷикистон (TJS). / 塔吉克斯坦公民链；编号147；塔吉克斯坦索莫尼TJS。",
@@ -3570,7 +4753,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nbt.tj/"
+      "website": "https://www.nbt.tj/",
+      "countryName": {
+        "full_name": "Ҷумҳурии Тоҷикистон",
+        "short_name": "Тоҷикистон",
+        "full_name_zh": "塔吉克斯坦共和国",
+        "short_name_zh": "塔吉克斯坦",
+        "full_name_en": "Republic of Tajikistan",
+        "short_name_en": "Tajikistan"
+      }
     },
     {
       "description": "Timor-Leste (TL); CC58 148; Escudo timorense (TPE). / 东帝汶公民链；编号148；帝汶埃斯库多TPE。",
@@ -3594,7 +4785,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bancocentral.tl/"
+      "website": "https://www.bancocentral.tl/",
+      "countryName": {
+        "full_name": "Repúblika Demokrátika Timór-Leste",
+        "short_name": "Timór-Leste",
+        "full_name_zh": "东帝汶民主共和国",
+        "short_name_zh": "东帝汶",
+        "full_name_en": "Democratic Republic of Timor-Leste",
+        "short_name_en": "Timor-Leste"
+      }
     },
     {
       "description": "Türkmenistan (TM); CC58 149; Türkmen manady (TMT). / 土库曼斯坦公民链；编号149；土库曼斯坦马纳特TMT。",
@@ -3618,7 +4817,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbt.tm/"
+      "website": "https://www.cbt.tm/",
+      "countryName": {
+        "full_name": "Türkmenistan",
+        "short_name": "Türkmenistan",
+        "full_name_zh": "土库曼斯坦",
+        "short_name_zh": "土库曼斯坦",
+        "full_name_en": "Turkmenistan",
+        "short_name_en": "Turkmenistan"
+      }
     },
     {
       "description": "تونس (TN); CC58 150; دينار تونسي (TND). / 突尼斯公民链；编号150；突尼斯第纳尔TND。",
@@ -3642,7 +4849,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bct.gov.tn/"
+      "website": "https://www.bct.gov.tn/",
+      "countryName": {
+        "full_name": "الجمهورية التونسية",
+        "short_name": "تونس",
+        "full_name_zh": "突尼斯共和国",
+        "short_name_zh": "突尼斯",
+        "full_name_en": "Tunisian Republic",
+        "short_name_en": "Tunisia"
+      }
     },
     {
       "description": "Tonga (TO); CC58 151; Paʻanga fakatonga (TOP). / 汤加公民链；编号151；汤加潘加TOP。",
@@ -3666,7 +4881,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.reservebank.to/"
+      "website": "https://www.reservebank.to/",
+      "countryName": {
+        "full_name": "Kingdom of Tonga",
+        "short_name": "Tonga",
+        "full_name_zh": "汤加王国",
+        "short_name_zh": "汤加",
+        "full_name_en": "Kingdom of Tonga",
+        "short_name_en": "Tonga"
+      }
     },
     {
       "description": "Türkiye (TR); CC58 152; Türk lirası (TRY). / 土耳其公民链；编号152；土耳其里拉TRY。",
@@ -3690,7 +4913,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.tcmb.gov.tr/"
+      "website": "https://www.tcmb.gov.tr/",
+      "countryName": {
+        "full_name": "Türkiye Cumhuriyeti",
+        "short_name": "Türkiye",
+        "full_name_zh": "土耳其共和国",
+        "short_name_zh": "土耳其",
+        "full_name_en": "Republic of Turkey",
+        "short_name_en": "Turkey"
+      }
     },
     {
       "description": "Trinidad & Tobago (TT); CC58 153; Trinidad & Tobago Dollar (TTD). / 特立尼达和多巴哥公民链；编号153；特立尼达和多巴哥元TTD。",
@@ -3714,7 +4945,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.central-bank.org.tt/"
+      "website": "https://www.central-bank.org.tt/",
+      "countryName": {
+        "full_name": "Republic of Trinidad and Tobago",
+        "short_name": "Trinidad and Tobago",
+        "full_name_zh": "特立尼达和多巴哥共和国",
+        "short_name_zh": "特立尼达和多巴哥",
+        "full_name_en": "Republic of Trinidad and Tobago",
+        "short_name_en": "Trinidad and Tobago"
+      }
     },
     {
       "description": "Tanzania (TZ); CC58 154; Shilingi ya Tanzania (TZS). / 坦桑尼亚公民链；编号154；坦桑尼亚先令TZS。",
@@ -3738,7 +4977,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bot.go.tz/"
+      "website": "https://www.bot.go.tz/",
+      "countryName": {
+        "full_name": "Jamhuri ya Muungano wa Tanzania",
+        "short_name": "Tanzania",
+        "full_name_zh": "坦桑尼亚联合共和国",
+        "short_name_zh": "坦桑尼亚",
+        "full_name_en": "United Republic of Tanzania",
+        "short_name_en": "Tanzania"
+      }
     },
     {
       "description": "Україна (UA); CC58 155; українська гривня (UAH). / 乌克兰公民链；编号155；乌克兰格里夫纳UAH。",
@@ -3762,7 +5009,15 @@
           "ed25519"
         ]
       },
-      "website": "https://bank.gov.ua/"
+      "website": "https://bank.gov.ua/",
+      "countryName": {
+        "full_name": "Україна",
+        "short_name": "Україна",
+        "full_name_zh": "乌克兰",
+        "short_name_zh": "乌克兰",
+        "full_name_en": "Ukraine",
+        "short_name_en": "Ukraine"
+      }
     },
     {
       "description": "Uganda (UG); CC58 156; Shilingi ya Uganda (UGX). / 乌干达公民链；编号156；乌干达先令UGX。",
@@ -3786,7 +5041,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bou.or.ug/"
+      "website": "https://www.bou.or.ug/",
+      "countryName": {
+        "full_name": "Republic of Uganda",
+        "short_name": "Uganda",
+        "full_name_zh": "乌干达共和国",
+        "short_name_zh": "乌干达",
+        "full_name_en": "Republic of Uganda",
+        "short_name_en": "Uganda"
+      }
     },
     {
       "description": "Uruguay (UY); CC58 157; peso uruguayo (UYU). / 乌拉圭公民链；编号157；乌拉圭比索UYU。",
@@ -3810,7 +5073,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcu.gub.uy/"
+      "website": "https://www.bcu.gub.uy/",
+      "countryName": {
+        "full_name": "República Oriental del Uruguay",
+        "short_name": "Uruguay",
+        "full_name_zh": "乌拉圭东岸共和国",
+        "short_name_zh": "乌拉圭",
+        "full_name_en": "Oriental Republic of Uruguay",
+        "short_name_en": "Uruguay"
+      }
     },
     {
       "description": "Oʻzbekiston (UZ); CC58 158; O‘zbekiston so‘mi (UZS). / 乌兹别克斯坦公民链；编号158；乌兹别克斯坦苏姆UZS。",
@@ -3834,7 +5105,15 @@
           "ed25519"
         ]
       },
-      "website": "https://cbu.uz/"
+      "website": "https://cbu.uz/",
+      "countryName": {
+        "full_name": "O'zbekiston Respublikasi",
+        "short_name": "O‘zbekiston",
+        "full_name_zh": "乌兹别克斯坦共和国",
+        "short_name_zh": "乌兹别克斯坦",
+        "full_name_en": "Republic of Uzbekistan",
+        "short_name_en": "Uzbekistan"
+      }
     },
     {
       "description": "Venezuela (VE); CC58 159; bolívar venezolano (VES). / 委内瑞拉公民链；编号159；委内瑞拉玻利瓦尔VES。",
@@ -3858,7 +5137,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcv.org.ve/"
+      "website": "https://www.bcv.org.ve/",
+      "countryName": {
+        "full_name": "República Bolivariana de Venezuela",
+        "short_name": "Venezuela",
+        "full_name_zh": "委内瑞拉玻利瓦尔共和国",
+        "short_name_zh": "委内瑞拉",
+        "full_name_en": "Bolivarian Republic of Venezuela",
+        "short_name_en": "Venezuela"
+      }
     },
     {
       "description": "Việt Nam (VN); CC58 160; Đồng Việt Nam (VND). / 越南公民链；编号160；越南盾VND。",
@@ -3882,7 +5169,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.sbv.gov.vn/"
+      "website": "https://www.sbv.gov.vn/",
+      "countryName": {
+        "full_name": "Cộng hòa xã hội chủ nghĩa Việt Nam",
+        "short_name": "Việt Nam",
+        "full_name_zh": "越南社会主义共和国",
+        "short_name_zh": "越南",
+        "full_name_en": "Socialist Republic of Vietnam",
+        "short_name_en": "Vietnam"
+      }
     },
     {
       "description": "Vanuatu (VU); CC58 161; Vanuatu Vatu (VUV). / 瓦努阿图公民链；编号161；瓦努阿图瓦图VUV。",
@@ -3906,7 +5201,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbv.gov.vu/"
+      "website": "https://www.rbv.gov.vu/",
+      "countryName": {
+        "full_name": "Ripablik blong Vanuatu",
+        "short_name": "Vanuatu",
+        "full_name_zh": "瓦努阿图共和国",
+        "short_name_zh": "瓦努阿图",
+        "full_name_en": "Republic of Vanuatu",
+        "short_name_en": "Vanuatu"
+      }
     },
     {
       "description": "Samoa (WS); CC58 162; Samoan Tala (WST). / 萨摩亚公民链；编号162；萨摩亚塔拉WST。",
@@ -3930,7 +5233,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbs.gov.ws/"
+      "website": "https://www.cbs.gov.ws/",
+      "countryName": {
+        "full_name": "Malo Saʻoloto Tutoʻatasi o Sāmoa",
+        "short_name": "Sāmoa",
+        "full_name_zh": "萨摩亚独立国",
+        "short_name_zh": "萨摩亚",
+        "full_name_en": "Independent State of Samoa",
+        "short_name_en": "Samoa"
+      }
     },
     {
       "description": "اليمن (YE); CC58 163; ريال يمني (YER). / 也门公民链；编号163；也门里亚尔YER。",
@@ -3954,7 +5265,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cby-ye.com/"
+      "website": "https://www.cby-ye.com/",
+      "countryName": {
+        "full_name": "الجمهورية اليمنية",
+        "short_name": "اليَمَن",
+        "full_name_zh": "也门共和国",
+        "short_name_zh": "也门",
+        "full_name_en": "Republic of Yemen",
+        "short_name_en": "Yemen"
+      }
     },
     {
       "description": "Zambia (ZM); CC58 164; Zambian Kwacha (ZMW). / 赞比亚公民链；编号164；赞比亚克瓦查ZMW。",
@@ -3978,7 +5297,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.boz.zm/"
+      "website": "https://www.boz.zm/",
+      "countryName": {
+        "full_name": "Republic of Zambia",
+        "short_name": "Zambia",
+        "full_name_zh": "赞比亚共和国",
+        "short_name_zh": "赞比亚",
+        "full_name_en": "Republic of Zambia",
+        "short_name_en": "Zambia"
+      }
     },
     {
       "description": "Zimbabwe (ZW); CC58 165; ZWG. / 津巴布韦公民链；编号165；津巴布韦金元ZWG。",
@@ -4002,7 +5329,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.rbz.co.zw/"
+      "website": "https://www.rbz.co.zw/",
+      "countryName": {
+        "full_name": "Republic of Zimbabwe",
+        "short_name": "Zimbabwe",
+        "full_name_zh": "津巴布韦共和国",
+        "short_name_zh": "津巴布韦",
+        "full_name_en": "Republic of Zimbabwe",
+        "short_name_en": "Zimbabwe"
+      }
     },
     {
       "description": "Antigua & Barbuda (AG); CC58 166; Token code pending. / 安提瓜和巴布达公民链；编号166；独立币种代码待补充。",
@@ -4026,7 +5361,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Antigua and Barbuda",
+        "short_name": "Antigua and Barbuda",
+        "full_name_zh": "安提瓜和巴布达",
+        "short_name_zh": "安提瓜和巴布达",
+        "full_name_en": "Antigua and Barbuda",
+        "short_name_en": "Antigua and Barbuda"
+      }
     },
     {
       "description": "Burkina Faso (BF); CC58 167; Code monétaire à préciser. / 布基纳法索公民链；编号167；独立币种代码待补充。",
@@ -4050,7 +5393,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République du Burkina",
+        "short_name": "Burkina Faso",
+        "full_name_zh": "布基纳法索",
+        "short_name_zh": "布基纳法索",
+        "full_name_en": "Burkina Faso",
+        "short_name_en": "Burkina Faso"
+      }
     },
     {
       "description": "Bénin (BJ); CC58 168; Code monétaire à préciser. / 贝宁公民链；编号168；独立币种代码待补充。",
@@ -4074,7 +5425,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République du Bénin",
+        "short_name": "Bénin",
+        "full_name_zh": "贝宁共和国",
+        "short_name_zh": "贝宁",
+        "full_name_en": "Republic of Benin",
+        "short_name_en": "Benin"
+      }
     },
     {
       "description": "République centrafricaine (CF); CC58 169; Code monétaire à préciser. / 中非共和国公民链；编号169；独立币种代码待补充。",
@@ -4098,7 +5457,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "Ködörösêse tî Bêafrîka",
+        "short_name": "Bêafrîka",
+        "full_name_zh": "中非共和国",
+        "short_name_zh": "中非共和国",
+        "full_name_en": "Central African Republic",
+        "short_name_en": "Central African Republic"
+      }
     },
     {
       "description": "Congo-Brazzaville (CG); CC58 170; Code monétaire à préciser. / 刚果（布）公民链；编号170；独立币种代码待补充。",
@@ -4122,7 +5489,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "République du Congo",
+        "short_name": "République du Congo",
+        "full_name_zh": "刚果共和国",
+        "short_name_zh": "刚果",
+        "full_name_en": "Republic of the Congo",
+        "short_name_en": "Republic of the Congo"
+      }
     },
     {
       "description": "Côte d’Ivoire (CI); CC58 171; Code monétaire à préciser. / 科特迪瓦公民链；编号171；独立币种代码待补充。",
@@ -4146,7 +5521,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République de Côte d'Ivoire",
+        "short_name": "Côte d'Ivoire",
+        "full_name_zh": "科特迪瓦共和国",
+        "short_name_zh": "科特迪瓦",
+        "full_name_en": "Republic of Côte d'Ivoire",
+        "short_name_en": "Ivory Coast"
+      }
     },
     {
       "description": "Cameroun (CM); CC58 172; Code monétaire à préciser. / 喀麦隆公民链；编号172；独立币种代码待补充。",
@@ -4170,7 +5553,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "République du Cameroun",
+        "short_name": "Cameroun",
+        "full_name_zh": "喀麦隆共和国",
+        "short_name_zh": "喀麦隆",
+        "full_name_en": "Republic of Cameroon",
+        "short_name_en": "Cameroon"
+      }
     },
     {
       "description": "Dominica (DM); CC58 173; Token code pending. / 多米尼克公民链；编号173；独立币种代码待补充。",
@@ -4194,7 +5585,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Commonwealth of Dominica",
+        "short_name": "Dominica",
+        "full_name_zh": "多米尼加共和国",
+        "short_name_zh": "多米尼加",
+        "full_name_en": "Commonwealth of Dominica",
+        "short_name_en": "Dominica"
+      }
     },
     {
       "description": "Micronesia (FM); CC58 174; Token code pending. / 密克罗尼西亚公民链；编号174；独立币种代码待补充。",
@@ -4218,7 +5617,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bankingboard.gov.fm/"
+      "website": "https://www.bankingboard.gov.fm/",
+      "countryName": {
+        "full_name": "Federated States of Micronesia",
+        "short_name": "Micronesia",
+        "full_name_zh": "密克罗尼西亚联邦",
+        "short_name_zh": "密克罗尼西亚",
+        "full_name_en": "Federated States of Micronesia",
+        "short_name_en": "Micronesia"
+      }
     },
     {
       "description": "Gabon (GA); CC58 175; Code monétaire à préciser. / 加蓬公民链；编号175；独立币种代码待补充。",
@@ -4242,7 +5649,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "République gabonaise",
+        "short_name": "Gabon",
+        "full_name_zh": "加蓬共和国",
+        "short_name_zh": "加蓬",
+        "full_name_en": "Gabonese Republic",
+        "short_name_en": "Gabon"
+      }
     },
     {
       "description": "Grenada (GD); CC58 176; Token code pending. / 格林纳达公民链；编号176；独立币种代码待补充。",
@@ -4266,7 +5681,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Grenada",
+        "short_name": "Grenada",
+        "full_name_zh": "格林纳达",
+        "short_name_zh": "格林纳达",
+        "full_name_en": "Grenada",
+        "short_name_en": "Grenada"
+      }
     },
     {
       "description": "Kiribati (KI); CC58 177; Token code pending. / 基里巴斯公民链；编号177；独立币种代码待补充。",
@@ -4290,7 +5713,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.mfed.gov.ki/"
+      "website": "https://www.mfed.gov.ki/",
+      "countryName": {
+        "full_name": "Ribaberiki Kiribati",
+        "short_name": "Kiribati",
+        "full_name_zh": "基里巴斯共和国",
+        "short_name_zh": "基里巴斯",
+        "full_name_en": "Independent and Sovereign Republic of Kiribati",
+        "short_name_en": "Kiribati"
+      }
     },
     {
       "description": "St. Kitts & Nevis (KN); CC58 178; Token code pending. / 圣基茨和尼维斯公民链；编号178；独立币种代码待补充。",
@@ -4314,7 +5745,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Federation of Saint Christopher and Nevis",
+        "short_name": "Saint Kitts and Nevis",
+        "full_name_zh": "圣克里斯托弗和尼维斯联邦",
+        "short_name_zh": "圣基茨和尼维斯",
+        "full_name_en": "Federation of Saint Christopher and Nevis",
+        "short_name_en": "Saint Kitts and Nevis"
+      }
     },
     {
       "description": "St. Lucia (LC); CC58 179; Token code pending. / 圣卢西亚公民链；编号179；独立币种代码待补充。",
@@ -4338,7 +5777,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Saint Lucia",
+        "short_name": "Saint Lucia",
+        "full_name_zh": "圣卢西亚",
+        "short_name_zh": "圣卢西亚",
+        "full_name_en": "Saint Lucia",
+        "short_name_en": "Saint Lucia"
+      }
     },
     {
       "description": "Liechtenstein (LI); CC58 180; Währungscode noch offen. / 列支敦士登公民链；编号180；独立币种代码待补充。",
@@ -4362,7 +5809,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.fma-li.li/"
+      "website": "https://www.fma-li.li/",
+      "countryName": {
+        "full_name": "Fürstentum Liechtenstein",
+        "short_name": "Liechtenstein",
+        "full_name_zh": "列支敦士登公国",
+        "short_name_zh": "列支敦士登",
+        "full_name_en": "Principality of Liechtenstein",
+        "short_name_en": "Liechtenstein"
+      }
     },
     {
       "description": "Monaco (MC); CC58 181; Code monétaire à préciser. / 摩纳哥公民链；编号181；独立币种代码待补充。",
@@ -4386,7 +5841,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.gouv.mc/"
+      "website": "https://www.gouv.mc/",
+      "countryName": {
+        "full_name": "Principauté de Monaco",
+        "short_name": "Monaco",
+        "full_name_zh": "摩纳哥公国",
+        "short_name_zh": "摩纳哥",
+        "full_name_en": "Principality of Monaco",
+        "short_name_en": "Monaco"
+      }
     },
     {
       "description": "Crna Gora (ME); CC58 182; Oznaka valute još nije određena. / 黑山公民链；编号182；独立币种代码待补充。",
@@ -4410,7 +5873,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.cbcg.me/"
+      "website": "https://www.cbcg.me/",
+      "countryName": {
+        "full_name": "Црна Гора",
+        "short_name": "Црна Гора",
+        "full_name_zh": "黑山",
+        "short_name_zh": "黑山",
+        "full_name_en": "Montenegro",
+        "short_name_en": "Montenegro"
+      }
     },
     {
       "description": "Marshall Islands (MH); CC58 183; Token code pending. / 马绍尔群岛公民链；编号183；独立币种代码待补充。",
@@ -4434,7 +5905,15 @@
           "ed25519"
         ]
       },
-      "website": "https://mof.gov.mh/"
+      "website": "https://mof.gov.mh/",
+      "countryName": {
+        "full_name": "Republic of the Marshall Islands",
+        "short_name": "M̧ajeļ",
+        "full_name_zh": "马绍尔群岛共和国",
+        "short_name_zh": "马绍尔群岛",
+        "full_name_en": "Republic of the Marshall Islands",
+        "short_name_en": "Marshall Islands"
+      }
     },
     {
       "description": "Nijar (NE); CC58 184; Har yanzu ba a tantance lambar kuɗin ba. / 尼日尔公民链；编号184；独立币种代码待补充。",
@@ -4458,7 +5937,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République du Niger",
+        "short_name": "Niger",
+        "full_name_zh": "尼日尔共和国",
+        "short_name_zh": "尼日尔",
+        "full_name_en": "Republic of Niger",
+        "short_name_en": "Niger"
+      }
     },
     {
       "description": "Naoero (NR); CC58 185; Token code pending. / 瑙鲁公民链；编号185；独立币种代码待补充。",
@@ -4482,7 +5969,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.nauru.gov.nr/"
+      "website": "https://www.nauru.gov.nr/",
+      "countryName": {
+        "full_name": "Republic of Nauru",
+        "short_name": "Nauru",
+        "full_name_zh": "瑙鲁共和国",
+        "short_name_zh": "瑙鲁",
+        "full_name_en": "Republic of Nauru",
+        "short_name_en": "Nauru"
+      }
     },
     {
       "description": "الأراضي الفلسطينية (PS); CC58 186; رمز العملة قيد التحديد. / 巴勒斯坦领土公民链；编号186；独立币种代码待补充。",
@@ -4506,7 +6001,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.pma.ps/"
+      "website": "https://www.pma.ps/",
+      "countryName": {
+        "full_name": "دولة فلسطين",
+        "short_name": "فلسطين",
+        "full_name_zh": "巴勒斯坦国",
+        "short_name_zh": "巴勒斯坦",
+        "full_name_en": "State of Palestine",
+        "short_name_en": "Palestine"
+      }
     },
     {
       "description": "Palau (PW); CC58 187; Token code pending. / 帕劳公民链；编号187；独立币种代码待补充。",
@@ -4530,7 +6033,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.palaugov.pw/"
+      "website": "https://www.palaugov.pw/",
+      "countryName": {
+        "full_name": "Beluu er a Belau",
+        "short_name": "Belau",
+        "full_name_zh": "帕劳共和国",
+        "short_name_zh": "帕劳",
+        "full_name_en": "Republic of Palau",
+        "short_name_en": "Palau"
+      }
     },
     {
       "description": "San Marino (SM); CC58 188; Codice valuta da definire. / 圣马力诺公民链；编号188；独立币种代码待补充。",
@@ -4554,7 +6065,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bcsm.sm/"
+      "website": "https://www.bcsm.sm/",
+      "countryName": {
+        "full_name": "Repubblica di San Marino",
+        "short_name": "San Marino",
+        "full_name_zh": "圣马力诺共和国",
+        "short_name_zh": "圣马力诺",
+        "full_name_en": "Republic of San Marino",
+        "short_name_en": "San Marino"
+      }
     },
     {
       "description": "Sénégal (SN); CC58 189; Code monétaire à préciser. / 塞内加尔公民链；编号189；独立币种代码待补充。",
@@ -4578,7 +6097,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République du Sénégal",
+        "short_name": "Sénégal",
+        "full_name_zh": "塞内加尔共和国",
+        "short_name_zh": "塞内加尔",
+        "full_name_en": "Republic of Senegal",
+        "short_name_en": "Senegal"
+      }
     },
     {
       "description": "تشاد (TD); CC58 190; رمز العملة قيد التحديد. / 乍得公民链；编号190；独立币种代码待补充。",
@@ -4602,7 +6129,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.beac.int/"
+      "website": "https://www.beac.int/",
+      "countryName": {
+        "full_name": "République du Tchad",
+        "short_name": "Tchad",
+        "full_name_zh": "乍得共和国",
+        "short_name_zh": "乍得",
+        "full_name_en": "Republic of Chad",
+        "short_name_en": "Chad"
+      }
     },
     {
       "description": "Togo (TG); CC58 191; Code monétaire à préciser. / 多哥公民链；编号191；独立币种代码待补充。",
@@ -4626,7 +6161,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.bceao.int/"
+      "website": "https://www.bceao.int/",
+      "countryName": {
+        "full_name": "République togolaise",
+        "short_name": "Togo",
+        "full_name_zh": "多哥共和国",
+        "short_name_zh": "多哥",
+        "full_name_en": "Togolese Republic",
+        "short_name_en": "Togo"
+      }
     },
     {
       "description": "Tuvalu (TV); CC58 192; Token code pending. / 图瓦卢公民链；编号192；独立币种代码待补充。",
@@ -4650,7 +6193,15 @@
           "ed25519"
         ]
       },
-      "website": "https://finance.gov.tv/"
+      "website": "https://finance.gov.tv/",
+      "countryName": {
+        "full_name": "Tuvalu",
+        "short_name": "Tuvalu",
+        "full_name_zh": "图瓦卢",
+        "short_name_zh": "图瓦卢",
+        "full_name_en": "Tuvalu",
+        "short_name_en": "Tuvalu"
+      }
     },
     {
       "description": "Santa Sede (VA); CC58 193; Codice valuta da definire. / 圣座（梵蒂冈）公民链；编号193；独立币种代码待补充。",
@@ -4674,7 +6225,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.vatican.va/"
+      "website": "https://www.vatican.va/",
+      "countryName": {
+        "full_name": "Status Civitatis Vaticanæ",
+        "short_name": "Vaticanæ",
+        "full_name_zh": "梵蒂冈城国",
+        "short_name_zh": "梵蒂冈",
+        "full_name_en": "Vatican City State",
+        "short_name_en": "Vatican City"
+      }
     },
     {
       "description": "St. Vincent & Grenadines (VC); CC58 194; Token code pending. / 圣文森特和格林纳丁斯公民链；编号194；独立币种代码待补充。",
@@ -4698,7 +6257,15 @@
           "ed25519"
         ]
       },
-      "website": "https://www.eccb-centralbank.org/"
+      "website": "https://www.eccb-centralbank.org/",
+      "countryName": {
+        "full_name": "Saint Vincent and the Grenadines",
+        "short_name": "Saint Vincent and the Grenadines",
+        "full_name_zh": "圣文森特和格林纳丁斯",
+        "short_name_zh": "圣文森特和格林纳丁斯",
+        "full_name_en": "Saint Vincent and the Grenadines",
+        "short_name_en": "Saint Vincent and the Grenadines"
+      }
     }
   ],
   "reservedPrefixes": [
