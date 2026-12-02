@@ -94,3 +94,16 @@ fn serialized_entries_match_the_complete_registry_in_order_and_value() {
 		assert_eq!(Cc58AddressFormatRegistry::try_from(format).unwrap().entry(), entry);
 	}
 }
+
+/// 195条真实登记即国家身份金标，产品软件名不进入国家链标识。 / All real records are national identity goldens, independent of the software display name.
+#[test]
+fn every_country_has_canonical_network_identity() {
+	for entry in super::REGISTRY.iter() {
+		assert_eq!(entry.name, format!("CitizenChain{}", entry.properties.country_code));
+		assert_eq!(
+			entry.id,
+			format!("citizenchain-{}", entry.properties.country_code.to_ascii_lowercase())
+		);
+		assert_eq!(entry.protocol_id, entry.id);
+	}
+}

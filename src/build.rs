@@ -61,6 +61,7 @@ fn entry_fields(row: &serde_json::Value) -> Result<(), String> {
 			"genesisHash",
 			"signatureAlgorithms",
 			"website",
+			"rpcUrl",
 		],
 	)?;
 	fields(
@@ -155,6 +156,14 @@ impl Registry {
 				return Err("Invalid bilingual description".into());
 			}
 			let p = &row.properties;
+			// 所有国家使用同一命名标准；protocolId等于已唯一的id。 / Every country follows one naming standard; protocolId equals the already unique id.
+			let expected_id = format!("citizenchain-{}", p.country_code.to_ascii_lowercase());
+			if row.name != format!("CitizenChain{}", p.country_code)
+				|| row.id != expected_id
+				|| row.protocol_id != row.id
+			{
+				return Err("CC58 name, id and protocolId must match countryCode".into());
+			}
 			if !text(&row.name)
 				|| !identifier(&row.id)
 				|| !identifier(&row.protocol_id)
@@ -169,6 +178,7 @@ impl Registry {
 							.all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
 				}) || !text(&row.properties.website)
 				|| !row.properties.website.starts_with("https://")
+				|| p.rpc_url.as_ref().is_some_and(|url| !text(url) || !url.starts_with("https://") || url.len() <= 8)
 			{
 				return Err("Invalid CC58 chain identity".into());
 			}
@@ -269,6 +279,8 @@ struct EntryProperties {
 	genesis_hash: Option<String>,
 	signature_algorithms: EntryAlgorithms,
 	website: String,
+	#[serde(deserialize_with = "Option::deserialize")]
+	rpc_url: Option<String>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -314,6 +326,7 @@ impl ChainEntry {
 			genesis_hash,
 			signature_algorithms,
 			website,
+			rpc_url,
 		} = &self.properties;
 		let EntryAlgorithms { transaction, finality } = signature_algorithms;
 		let CountryName {
@@ -326,6 +339,7 @@ impl ChainEntry {
 		} = country_name;
 		let genesis_hash =
 			genesis_hash.as_ref().map_or_else(|| quote!(None), |hash| quote!(Some(#hash)));
+		let rpc_url = rpc_url.as_ref().map_or_else(|| quote!(None), |url| quote!(Some(#url)));
 		let token_symbol = token_symbol
 			.as_ref()
 			.map_or_else(|| quote!(None), |symbol| quote!(Some(#symbol)));
@@ -339,7 +353,7 @@ impl ChainEntry {
 				country_name: CountryName { full_name: #full_name, short_name: #short_name, full_name_zh: #full_name_zh, short_name_zh: #short_name_zh, full_name_en: #full_name_en, short_name_en: #short_name_en },
 				cc58_format: #cc58_format, token_symbol: #token_symbol, token_decimals: #token_decimals, genesis_hash: #genesis_hash,
 				signature_algorithms: SignatureAlgorithms { transaction: &[#(#transaction),*], finality: &[#(#finality),*] },
-				website: #website, },
+				website: #website, rpc_url: #rpc_url, },
 			}
 		}
 	}
@@ -542,6 +556,25 @@ mod tests {
 	}
 
 	#[test]
+	fn public_rpc_is_required_and_nullable_until_deployment() {
+		let source = source();
+		assert_eq!(source["registry"][0]["properties"]["rpcUrl"], "https://nrcrpc.crcfrcn.com/");
+		for value in [Value::Null, Value::String("https://rpc.example/".into())] {
+			let mut changed = source.clone();
+			changed["registry"][0]["properties"]["rpcUrl"] = value;
+			assert!(check(&changed).is_ok());
+		}
+		for value in ["", "https://", "http://rpc.example/", "https://rpc. example/"] {
+			let mut changed = source.clone();
+			changed["registry"][0]["properties"]["rpcUrl"] = Value::String(value.into());
+			assert!(check(&changed).is_err());
+		}
+		let mut missing = source.clone();
+		missing["registry"][0]["properties"].as_object_mut().unwrap().remove("rpcUrl");
+		assert!(check(&missing).is_err());
+	}
+
+	#[test]
 	fn reordered_fields_are_rejected_at_every_level() {
 		for pointer in [
 			"",
@@ -590,10 +623,31 @@ mod tests {
 	}
 
 	#[test]
+	fn every_country_requires_canonical_network_names() {
+		for (key, bad) in [
+			("name", "CitizenChain US"),
+			("name", "CitizenChainCN"),
+			("id", "citizenchain"),
+			("id", "citizenchain-cn"),
+			("protocolId", "citizenchain-cn"),
+		] {
+			let mut value = source();
+			value["registry"][1][key] = Value::String(bad.into());
+			assert_eq!(
+				check(&value).unwrap_err(),
+				"CC58 name, id and protocolId must match countryCode"
+			);
+		}
+	}
+
+	#[test]
 	fn duplicate_country_is_rejected() {
 		let mut value = source();
 		value["registry"][2]["properties"]["countryCode"] =
 			value["registry"][1]["properties"]["countryCode"].clone();
+		for key in ["name", "id", "protocolId"] {
+			value["registry"][2][key] = value["registry"][1][key].clone();
+		}
 		assert_eq!(check(&value).unwrap_err(), "Duplicate CC58 identity");
 	}
 

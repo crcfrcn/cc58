@@ -8,7 +8,11 @@ CC58 is maintained by crcfrcn. It provides consistent country registrations and 
 
 [cc58.json](https://github.com/crcfrcn/cc58/blob/main/cc58.json) 是国家登记的唯一根源，共有195条国家记录，每国一条。记录包含简介、链名称与标识、国家代码、本国语言及中英文的全称和简称、地址编号、原生币种参数、创世哈希、签名算法与官网。简介 `description` 位于每条记录首项。
 
-[cc58.json](https://github.com/crcfrcn/cc58/blob/main/cc58.json) is the single root source for country registrations, containing 195 entries, one per country. Each entry includes a description, chain name and identifiers, country code, full and short names in the native language, Chinese and English, address prefix, native token parameters, genesis hash, signature algorithms and website. The `description` field comes first in every entry.
+[cc58.json](https://github.com/crcfrcn/cc58/blob/main/cc58.json) is the single root source for country registrations, containing 195 entries, one per country. Each entry includes a description, chain name and identifiers, country code, full and short names in the native language, Chinese and English, address prefix, native token parameters, genesis hash, signature algorithms, website and public RPC. The `description` field comes first in every entry.
+
+国家链名称统一为 `CitizenChainXX`，链ID为 `citizenchain-xx`，`protocolId` 必须等于链ID；XX/xx是国家代码的大写／小写。所有国家使用同一规则，软件显示名独立保持“公民链”。已有ID唯一性同时保证协议ID唯一，不维护第二套国家名单。
+
+National chain names use `CitizenChainXX`, IDs use `citizenchain-xx`, and `protocolId` must equal the ID, using uppercase/lowercase country codes. One rule applies to every country, independently of the software display name 公民链. Existing ID uniqueness also guarantees protocol-ID uniqueness without another country list.
 
 每个国家在公民链仓库中只保留一份完整链规 JSON，创世二进制直接包含在该文件内。全节点、轻节点与手机软件共用这份完整文件；登记表与链规的共有字段保持相同名称、层级、顺序和值。各国静态机构设计与名称归本国常量库；动态机构名称归链上登记，均使用六个标准名称字段。
 
@@ -17,6 +21,10 @@ Each country has one complete chain specification JSON in the CitizenChain repos
 中国公民链地址编号固定为 **2027**，原生币为 **GMB**，账本精度为 **2**。其它国家编号从 **1—2026** 依次分配，**0 禁用**，已注销编号永久占位。尚未确定的币种参数和创世哈希保留为 `null`。
 
 China's CitizenChain address prefix is permanently **2027**, with **GMB** as its native token and **2** ledger decimal places. Other countries receive consecutive prefixes from **1–2026**. Prefix **0 is forbidden**, and retired prefixes remain permanently occupied. Undetermined token parameters and genesis hashes remain `null`.
+
+`properties.rpcUrl` 紧接 `website`，表示国家链公开的HTTPS RPC地址；尚未部署或未提供地址时为 `null`，不得猜测或使用示例服务代替。中国登记为 `https://nrcrpc.crcfrcn.com/`。此字段提供连接信息，不证明服务可达或链身份；实际接入仍须核对块0哈希。
+
+`properties.rpcUrl` follows `website` and holds the national chain’s public HTTPS RPC URL. Use `null` until deployed or an endpoint is provided; never invent or substitute example services. China registers `https://nrcrpc.crcfrcn.com/`. The field supplies connection information, not proof of reachability or chain identity; actual admission still checks block 0.
 
 ## 2. 使用入口<br>Usage
 

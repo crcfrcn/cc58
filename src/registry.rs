@@ -73,6 +73,8 @@ pub struct RegistryProperties {
 	pub signature_algorithms: SignatureAlgorithms,
 	/// Official website.
 	pub website: &'static str,
+	/// 国家链公共HTTPS RPC；未部署时为None。 / National chain public HTTPS RPC; None until deployed.
+	pub rpc_url: Option<&'static str>,
 }
 
 /// Supported signatures; current chain state determines actual authorization.

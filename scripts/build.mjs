@@ -13,7 +13,7 @@ const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9]*(?:-[a-
 const description = value => typeof value === 'string' && value.split(' / ').length === 2 && value.split(' / ').every(part => part.trim().length > 0);
 const entryFields = row => {
   keys(row, ['description', 'name', 'id', 'chainType', 'protocolId', 'properties']);
-  keys(row.properties, ['countryCode', 'countryName', 'cc58Format', 'tokenSymbol', 'tokenDecimals', 'genesisHash', 'signatureAlgorithms', 'website']);
+  keys(row.properties, ['countryCode', 'countryName', 'cc58Format', 'tokenSymbol', 'tokenDecimals', 'genesisHash', 'signatureAlgorithms', 'website', 'rpcUrl']);
   keys(row.properties.countryName, ['full_name', 'short_name', 'full_name_zh', 'short_name_zh', 'full_name_en', 'short_name_en']);
   keys(row.properties.signatureAlgorithms, ['transaction', 'finality']);
 };
@@ -32,6 +32,9 @@ export function validate(data) {
     if (Object.values(row.properties.countryName).some(value => typeof value !== 'string' || !value.trim() || value.trim() !== value || /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(value))) throw Error('Invalid complete country names');
     if (!description(row.description)) throw Error('Invalid bilingual description');
     const p = row.properties;
+    if (p.rpcUrl !== null && (!text(p.rpcUrl) || !p.rpcUrl.startsWith('https://') || p.rpcUrl.length <= 8)) throw Error('Invalid CC58 public RPC URL');
+    // 公共登记统一国别命名；既有id去重同时保证protocolId唯一。 / Registry naming is national; existing id uniqueness also guarantees protocolId uniqueness.
+    if (row.name !== `CitizenChain${p.countryCode}` || row.id !== `citizenchain-${String(p.countryCode).toLowerCase()}` || row.protocolId !== row.id) throw Error('CC58 name, id and protocolId must match countryCode');
     if (!text(row.name) || !identifier(row.id) || !identifier(row.protocolId) || !['Live', 'Development', 'Local'].includes(row.chainType) || (typeof row.properties.countryCode !== 'string' || !/^[A-Z]{2}$/u.test(row.properties.countryCode)) || (row.properties.genesisHash !== null && (typeof row.properties.genesisHash !== 'string' || !/^0x[0-9a-f]{64}$/u.test(row.properties.genesisHash))) || !text(row.properties.website) || !row.properties.website.startsWith('https://')) throw Error('Invalid CC58 chain identity');
     if (!Number.isInteger(p.cc58Format) || p.cc58Format < 1 || p.cc58Format > 2027 || (p.tokenSymbol !== null && !text(p.tokenSymbol)) || (p.tokenDecimals !== null && (!Number.isInteger(p.tokenDecimals) || p.tokenDecimals < 0 || p.tokenDecimals > 255))) throw Error('Invalid CC58 properties');
     for (const algorithms of Object.values(row.properties.signatureAlgorithms)) if (!Array.isArray(algorithms) || !algorithms.length || algorithms.some(value => !identifier(value)) || new Set(algorithms).size !== algorithms.length) throw Error('Invalid CC58 signature algorithms');

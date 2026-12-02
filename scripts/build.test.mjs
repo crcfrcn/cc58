@@ -38,9 +38,28 @@ test('every registered country has exactly six complete name fields', () => {
   }
 });
 const china = source.registry.find(row => row.properties.cc58Format === 2027);
+test('public RPC follows website, is required, and remains null until deployed', () => {
+  for (const entry of [source.schema, ...source.registry]) {
+    const fields = Object.keys(entry.properties);
+    assert.equal(fields.indexOf('rpcUrl'), fields.indexOf('website') + 1);
+  }
+  assert.equal(china.properties.rpcUrl, 'https://nrcrpc.crcfrcn.com/');
+  for (const value of [null, 'https://rpc.example/']) {
+    const changed = structuredClone(source); changed.registry[0].properties.rpcUrl = value;
+    assert.doesNotThrow(() => validate(changed));
+  }
+  for (const value of ['', 'https://', 'http://rpc.example/', 'https://rpc. example/', 123]) {
+    const changed = structuredClone(source); changed.registry[0].properties.rpcUrl = value;
+    assert.throws(() => validate(changed), /Invalid CC58 public RPC/);
+  }
+  const missing = structuredClone(source); delete missing.registry[0].properties.rpcUrl;
+  assert.throws(() => validate(missing), /Invalid CC58 fields/);
+});
 const codes = Array.from({length: 26 * 26}, (_, i) => String.fromCharCode(65 + Math.floor(i / 26), 65 + i % 26)).filter(code => code !== 'CN');
 const row = number => ({ ...china,
-  id: number === 2027 ? 'citizenchain-cn' : `chain-${number}`,
+  name: `CitizenChain${number===2027?'CN':codes[number-1]}`,
+  id: `citizenchain-${number===2027?'cn':codes[number-1].toLowerCase()}`,
+  protocolId: `citizenchain-${number===2027?'cn':codes[number-1].toLowerCase()}`,
   properties: { ...china.properties, countryCode: number === 2027 ? 'CN' : codes[number - 1], genesisHash: '0x' + number.toString(16).padStart(64, '0'), cc58Format: number, tokenSymbol: number === 2027 ? china.properties.tokenSymbol : `T${number}` }
 });
 const data = (prefixes = [], retiredPrefixes = []) => ({ ...source, allocationStart: 1, allocationEnd: 2027, reservedPrefixes: [0], retiredPrefixes, registry: [...prefixes, 2027].map(row) });
@@ -112,6 +131,7 @@ test('generated ESM, CommonJS and declarations deliver the full source registry'
 test('duplicate countries and incomplete or malformed schema are rejected', () => {
   const duplicate = structuredClone(source);
   duplicate.registry[2].properties.countryCode = duplicate.registry[1].properties.countryCode;
+  for(const key of ['name','id','protocolId'])duplicate.registry[2][key]=duplicate.registry[1][key];
   assert.throws(() => validate(duplicate), /Duplicate CC58 identity/);
   for (const change of [
     data => { data.schema = null; },
@@ -135,5 +155,15 @@ test('every registry and schema object rejects reordered fields', () => {
     const object = path.reduce((value, key) => value[key], changed);
     const key = Object.keys(object)[0], value = object[key]; delete object[key]; object[key] = value;
     assert.throws(() => validate(changed), /Invalid CC58 fields/, JSON.stringify(path));
+  }
+});
+
+
+test('every country uses canonical chain names and one id for P2P',()=>{
+  assert.doesNotThrow(()=>validate(source));
+  const index=source.registry.findIndex(row=>row.properties.countryCode==='US');
+  for(const [key,value] of [['name','CitizenChain US'],['name','CitizenChainCN'],['id','citizenchain'],['id','citizenchain-cn'],['protocolId','citizenchain-cn']]) {
+    const changed=structuredClone(source);changed.registry[index][key]=value;
+    assert.throws(()=>validate(changed),/must match countryCode/);
   }
 });

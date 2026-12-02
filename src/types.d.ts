@@ -31,6 +31,8 @@ export interface RegistryEntry {
       finality: string[];
     };
     website: string;
+    /** 国家链公共HTTPS RPC；未部署时为null。 / National chain public HTTPS RPC; null until deployed. */
+    rpcUrl: string | null;
   };
 }
 
